@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Birch or aspen woodland and parkland",
+  "include_tags": [
+    "regional_ecology:forest/birch_aspen"
+  ]
+}

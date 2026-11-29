@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:mediterranean_river",
+      "required": false
+    },
+    {
+      "id": "still_life:savanna_river",
+      "required": false
+    },
+    {
+      "id": "still_life:warm_temperate_river",
+      "required": false
+    }
+  ]
+}

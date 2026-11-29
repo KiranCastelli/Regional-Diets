@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Cold steppe and boreal fields",
+  "include_tags": [
+    "regional_ecology:grassland/cold_steppe"
+  ]
+}

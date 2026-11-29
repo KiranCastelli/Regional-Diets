@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Temperate freshwater river and ordinary stream",
+  "include_tags": [
+    "regional_ecology:river/temperate"
+  ]
+}

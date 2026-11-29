@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Muskeg and arctic wetlands",
+  "include_tags": [
+    "regional_ecology:wetland/cold"
+  ]
+}

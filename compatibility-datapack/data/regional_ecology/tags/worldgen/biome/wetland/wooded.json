@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:flooded_tropical_deciduous_rainforest",
+      "required": false
+    },
+    {
+      "id": "still_life:mediterranean_swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_rainforest_wetlands",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_swamp",
+      "required": false
+    }
+  ]
+}

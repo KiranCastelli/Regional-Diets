@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Savanna or open tropical woodland",
+  "include_tags": [
+    "regional_ecology:grassland/savanna"
+  ]
+}

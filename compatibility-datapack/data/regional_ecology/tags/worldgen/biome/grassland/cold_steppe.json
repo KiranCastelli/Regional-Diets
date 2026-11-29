@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:boreal_fields",
+      "required": false
+    },
+    {
+      "id": "still_life:cold_steppe",
+      "required": false
+    },
+    {
+      "id": "still_life:dry_cold_steppe",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_boreal_fields",
+      "required": false
+    }
+  ]
+}

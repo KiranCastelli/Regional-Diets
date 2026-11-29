@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Specific habitat needs review before broad rules apply",
+  "include_tags": [
+    "regional_ecology:special/other"
+  ]
+}

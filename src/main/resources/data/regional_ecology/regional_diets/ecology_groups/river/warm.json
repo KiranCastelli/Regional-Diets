@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Mediterranean, warm temperate or savanna river",
+  "include_tags": [
+    "regional_ecology:river/warm"
+  ]
+}

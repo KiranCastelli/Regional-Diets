@@ -43,9 +43,7 @@ def compatibilityDatapack = tasks.register('compatibilityDatapack', Zip) {
     group = 'build'
     archiveBaseName = 'regional-diets-compatibility-datapack'
     archiveVersion = project.version
-    from('compatibility-datapack') {
-        exclude '**/.gitkeep'
-    }
+    from('compatibility-datapack')
 }
 
 tasks.named('assemble') {

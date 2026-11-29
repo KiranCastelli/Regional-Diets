@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Hot arid desert and badlands",
+  "include_tags": [
+    "regional_ecology:desert/hot"
+  ]
+}

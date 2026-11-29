@@ -2,6 +2,7 @@ package com.kirancastelli.regionaldiets;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -28,6 +29,9 @@ public final class RegionalDiets {
 
     private static void registerReloadListener(AddReloadListenerEvent event) {
         event.addListener(new RegionalDietsDataReloadListener());
+        var ecology = new EcologyDataReloadListener(event.getRegistryAccess().registryOrThrow(Registries.BIOME));
+        EcologyCommands.register(event.getServerResources().getCommands().getDispatcher(), ecology::snapshot);
+        event.addListener(ecology);
     }
 
     private static void registerCommands(RegisterCommandsEvent event) {

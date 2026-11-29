@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:aspen_parkland",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:birch_forest",
+      "required": false
+    },
+    {
+      "id": "youkaisfeasts:sakura_birch_forest",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Open hills or highlands",
+  "include_tags": [
+    "regional_ecology:upland/open"
+  ]
+}

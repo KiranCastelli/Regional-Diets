@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Mediterranean or subtropical woodland",
+  "include_tags": [
+    "regional_ecology:forest/warm_woodland"
+  ]
+}

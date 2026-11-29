@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:arctic_wetlands",
+      "required": false
+    },
+    {
+      "id": "still_life:frozen_muskeg",
+      "required": false
+    },
+    {
+      "id": "still_life:muskeg",
+      "required": false
+    },
+    {
+      "id": "still_life:snowy_muskeg",
+      "required": false
+    }
+  ]
+}

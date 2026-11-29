@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Surface mushroom island",
+  "include_tags": [
+    "regional_ecology:island/mushroom"
+  ]
+}

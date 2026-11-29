@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:arctic_river",
+      "required": false
+    },
+    {
+      "id": "still_life:tundra_river",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:aspen_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:lush_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:marl_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:prairie_highlands",
+      "required": false
+    },
+    {
+      "id": "still_life:prairie_lowlands",
+      "required": false
+    }
+  ]
+}

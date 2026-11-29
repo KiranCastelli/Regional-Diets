@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Desert wetland",
+  "include_tags": [
+    "regional_ecology:wetland/arid"
+  ]
+}

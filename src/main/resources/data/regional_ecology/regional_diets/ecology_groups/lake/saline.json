@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Salt lake, no freshwater by default",
+  "include_tags": [
+    "regional_ecology:lake/saline"
+  ]
+}

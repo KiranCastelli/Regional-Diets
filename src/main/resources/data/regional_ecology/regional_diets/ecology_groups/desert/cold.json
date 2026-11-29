@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Cold arid or arctic desert",
+  "include_tags": [
+    "regional_ecology:desert/cold"
+  ]
+}

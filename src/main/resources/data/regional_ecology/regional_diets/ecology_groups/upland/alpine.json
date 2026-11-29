@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Alpine or exposed high peak",
+  "include_tags": [
+    "regional_ecology:upland/alpine"
+  ]
+}

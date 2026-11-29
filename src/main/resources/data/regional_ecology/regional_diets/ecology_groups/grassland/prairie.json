@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Open temperate plains and prairie",
+  "include_tags": [
+    "regional_ecology:grassland/prairie"
+  ]
+}

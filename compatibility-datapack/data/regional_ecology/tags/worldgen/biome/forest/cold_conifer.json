@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:cold_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:cold_taiga_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:frozen_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:frozen_taiga_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:snowy_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:snowy_taiga_clearings",
+      "required": false
+    }
+  ]
+}

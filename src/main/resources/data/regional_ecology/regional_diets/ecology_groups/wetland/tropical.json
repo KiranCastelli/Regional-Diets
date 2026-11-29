@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Tropical wetlands, bayou and flooded savanna",
+  "include_tags": [
+    "regional_ecology:wetland/tropical"
+  ]
+}

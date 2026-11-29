@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Bog, mire and fen",
+  "include_tags": [
+    "regional_ecology:wetland/bog_fen"
+  ]
+}

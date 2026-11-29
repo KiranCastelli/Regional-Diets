@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:temperate_river",
+      "required": false
+    },
+    {
+      "id": "streamsreflowing:stream",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Open, barren or lightly vegetated tundra",
+  "include_tags": [
+    "regional_ecology:tundra/open"
+  ]
+}

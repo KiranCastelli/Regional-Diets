@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Cherry or sakura forest",
+  "include_tags": [
+    "regional_ecology:forest/cherry"
+  ]
+}

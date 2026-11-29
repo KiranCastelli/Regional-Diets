@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:tropical_broadleaf_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_deciduous_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_dry_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_thorn_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_thorn_forest",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:arid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:blooming_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:painted_arid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:painted_basin",
+      "required": false
+    },
+    {
+      "id": "still_life:semiarid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_semiarid_desert",
+      "required": false
+    }
+  ]
+}

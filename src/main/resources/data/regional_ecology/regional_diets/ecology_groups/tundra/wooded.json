@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Wooded tundra",
+  "include_tags": [
+    "regional_ecology:tundra/wooded"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Frozen, arctic or tundra river",
+  "include_tags": [
+    "regional_ecology:river/arctic"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Temperate shore including rocky shore",
+  "include_tags": [
+    "regional_ecology:shore/temperate"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Seasonally dry, thorn or dry broadleaf tropical forest",
+  "include_tags": [
+    "regional_ecology:forest/tropical_dry"
+  ]
+}

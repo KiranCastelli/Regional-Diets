@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Youkai biome where exact source selectors may apply",
+  "include_tags": [
+    "regional_ecology:special/youkai"
+  ]
+}

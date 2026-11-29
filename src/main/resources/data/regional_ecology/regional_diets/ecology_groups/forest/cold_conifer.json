@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Snowy and frozen conifer forest",
+  "include_tags": [
+    "regional_ecology:forest/cold_conifer"
+  ]
+}

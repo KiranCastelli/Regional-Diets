@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "cold shallow saltwater biome",
+  "include_tags": [
+    "regional_ecology:ocean/cold_shallow"
+  ]
+}

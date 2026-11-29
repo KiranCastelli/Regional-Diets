@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Frozen or tundra shore and cold strand",
+  "include_tags": [
+    "regional_ecology:shore/arctic"
+  ]
+}

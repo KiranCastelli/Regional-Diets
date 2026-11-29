@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reason": "The workbook marks these modpack biomes outside scope or as internal placeholders.",
+  "exclude_biomes": [
+    {
+      "id": "dimdungeons:biome_dungeon",
+      "required": false
+    },
+    {
+      "id": "terrablender:deferred_placeholder",
+      "required": false
+    }
+  ]
+}

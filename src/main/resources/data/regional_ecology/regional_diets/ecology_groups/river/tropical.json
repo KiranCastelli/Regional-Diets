@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Tropical rainforest river",
+  "include_tags": [
+    "regional_ecology:river/tropical"
+  ]
+}

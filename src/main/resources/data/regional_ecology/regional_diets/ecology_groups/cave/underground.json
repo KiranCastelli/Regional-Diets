@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Underground biome reserved for explicit rules",
+  "include_tags": [
+    "regional_ecology:cave/underground"
+  ]
+}

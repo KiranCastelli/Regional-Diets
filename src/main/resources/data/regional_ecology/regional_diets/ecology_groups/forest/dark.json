@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Dark forest and pale woodland",
+  "include_tags": [
+    "regional_ecology:forest/dark"
+  ]
+}

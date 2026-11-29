@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Dry steppe and semiarid prairie",
+  "include_tags": [
+    "regional_ecology:grassland/steppe"
+  ]
+}

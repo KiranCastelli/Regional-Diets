@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Dry xeric scrubland",
+  "include_tags": [
+    "regional_ecology:scrub/xeric"
+  ]
+}

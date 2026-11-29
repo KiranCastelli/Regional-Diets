@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "tropical shallow saltwater biome",
+  "include_tags": [
+    "regional_ecology:ocean/tropical_shallow"
+  ]
+}

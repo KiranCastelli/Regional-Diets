@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Mixed and broadleaf temperate forest",
+  "include_tags": [
+    "regional_ecology:forest/temperate"
+  ]
+}
