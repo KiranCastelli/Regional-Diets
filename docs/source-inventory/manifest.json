@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "title": "Regional Diets source inventory",
+  "recordFormat": {
+    "encoding": "UTF-8",
+    "fileFormat": "JSON Lines",
+    "recordUnit": "One assertion or source row per line",
+    "keys": {
+      "status": "One of verified, observed, proposed, or unresolved",
+      "kind": "Type of assertion",
+      "source": "Source ID and line, sheet row, or installed path",
+      "id": "Exact identifier or literal when available",
+      "namespace": "Namespace as written, or null for non-namespaced identifiers",
+      "references": "Exact referenced identifiers with role or field path where known",
+      "cells": "Original workbook values keyed by the original headers",
+      "behavior": "Observed behavior or relevant fields from the evidence"
+    },
+    "identity": "The same identifier may have multiple assertions across sources or statuses. Provenance and assertion kind are part of identity.",
+    "nullHandling": "Null namespaces indicate literals or keys without a resource namespace. An optional leading # is preserved for tag references."
+  },
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.265",
+    "java": 21
+  },
+  "scope": "Regional Diets planning inputs, all populated rows of the linked workbook, and installed files checked for this inventory. A verified resource reference records what the file declares and does not establish a separate target's runtime registration. Effective registries and resource priority are tracked as unresolved.",
+  "source": [
+    {
+      "id": "README.md",
+      "kind": "github_markdown",
+      "ref": "c393be5474a7fb7a5657325d891beb7c2ab90c02",
+      "url": "https://github.com/KiranCastelli/Regional-Diets/blob/c393be5474a7fb7a5657325d891beb7c2ab90c02/README.md"
+    },
+    {
+      "id": "docs/REGIONAL_DIET_CODEX_REFERENCE.md",
+      "kind": "github_markdown",
+      "ref": "c393be5474a7fb7a5657325d891beb7c2ab90c02",
+      "url": "https://github.com/KiranCastelli/Regional-Diets/blob/c393be5474a7fb7a5657325d891beb7c2ab90c02/docs/REGIONAL_DIET_CODEX_REFERENCE.md"
+    },
+    {
+      "id": "workbook",
+      "kind": "google_sheets",
+      "url": "https://docs.google.com/spreadsheets/d/1qBerHKG5GI_Nb5vSMtJr6OaKuFoUOmZf3WTripjyvcc/edit",
+      "tabs": [
+        {
+          "tab": "Handoff",
+          "rows": 12,
+          "sheetId": 429282388
+        },
+        {
+          "tab": "Biomes",
+          "rows": 246,
+          "sheetId": 457469841
+        },
+        {
+          "tab": "Ecology Groups",
+          "rows": 59,
+          "sheetId": 919864098
+        },
+        {
+          "tab": "Animal Rules",
+          "rows": 41,
+          "sheetId": 576041198
+        },
+        {
+          "tab": "Spawn Evidence",
+          "rows": 1230,
+          "sheetId": 202384823
+        },
+        {
+          "tab": "Ingredient Sources",
+          "rows": 34,
+          "sheetId": 1542900633
+        },
+        {
+          "tab": "Crop Unification",
+          "rows": 6,
+          "sheetId": 540792832
+        },
+        {
+          "tab": "Dish Rules",
+          "rows": 31,
+          "sheetId": 2120840363
+        },
+        {
+          "tab": "Source Selectors",
+          "rows": 108,
+          "sheetId": 1393565705
+        },
+        {
+          "tab": "Source Biome Tags",
+          "rows": 151,
+          "sheetId": 547142719
+        },
+        {
+          "tab": "Decisions",
+          "rows": 10,
+          "sheetId": 559496949
+        }
+      ]
+    },
+    {
+      "id": "installed_profile",
+      "kind": "modrinth_profile",
+      "profile": "modpacks mine",
+      "save": "New World (6)",
+      "locationConvention": "Profile-relative paths. An entry is a path within its JAR or ZIP, or an NBT field path in level.dat."
+    },
+    {
+      "id": "inventory",
+      "kind": "inventory_synthesis",
+      "locationConvention": "A cross-source verification gap."
+    }
+  ],
+  "categories": {
+    "verified": {
+      "meaning": "Exact identifier or literal key and declared behavior checked directly in an installed file, archive, directory, save field, or bytecode. Cross-referenced workbook or reference records are included only at the scope of matched evidence. File reads establish packaged declarations, stored assignments, or saved selection.",
+      "records": 4027,
+      "files": [
+        {
+          "path": "verified-01.jsonl",
+          "records": 130
+        },
+        {
+          "path": "verified-02.jsonl",
+          "records": 209
+        },
+        {
+          "path": "verified-03.jsonl",
+          "records": 79
+        },
+        {
+          "path": "verified-04.jsonl",
+          "records": 71
+        },
+        {
+          "path": "verified-05.jsonl",
+          "records": 342
+        },
+        {
+          "path": "verified-06.jsonl",
+          "records": 218
+        },
+        {
+          "path": "verified-07.jsonl",
+          "records": 224
+        },
+        {
+          "path": "verified-08.jsonl",
+          "records": 220
+        },
+        {
+          "path": "verified-09.jsonl",
+          "records": 188
+        },
+        {
+          "path": "verified-10.jsonl",
+          "records": 333
+        },
+        {
+          "path": "verified-11.jsonl",
+          "records": 261
+        },
+        {
+          "path": "verified-12.jsonl",
+          "records": 258
+        },
+        {
+          "path": "verified-13.jsonl",
+          "records": 258
+        },
+        {
+          "path": "verified-14.jsonl",
+          "records": 259
+        },
+        {
+          "path": "verified-15.jsonl",
+          "records": 221
+        },
+        {
+          "path": "verified-16.jsonl",
+          "records": 123
+        },
+        {
+          "path": "verified-17.jsonl",
+          "records": 101
+        },
+        {
+          "path": "verified-18.jsonl",
+          "records": 321
+        },
+        {
+          "path": "verified-19.jsonl",
+          "records": 211
+        }
+      ]
+    },
+    "observed": {
+      "meaning": "Reported or proposed-source evidence where the corresponding exact behavior was not independently verified at that scope. Archive discovery, biome candidacy, item mentions, and reported recipe outputs do not establish current runtime behavior.",
+      "records": 360,
+      "files": [
+        {
+          "path": "observed.jsonl",
+          "records": 360
+        }
+      ]
+    },
+    "proposed": {
+      "meaning": "Regional Diets design, including explicit user direction, workbook defaults, and candidate implementation mappings. The original decision status is preserved when the source provides one.",
+      "records": 440,
+      "files": [
+        {
+          "path": "proposed-01.jsonl",
+          "records": 134
+        },
+        {
+          "path": "proposed-02.jsonl",
+          "records": 144
+        },
+        {
+          "path": "proposed-03.jsonl",
+          "records": 162
+        }
+      ]
+    },
+    "unresolved": {
+      "meaning": "Missing evidence, malformed literals, ambiguous or unsupported mappings, or runtime and integration checks still required.",
+      "records": 50,
+      "files": [
+        {
+          "path": "unresolved.jsonl",
+          "records": 50
+        }
+      ]
+    }
+  }
+}
