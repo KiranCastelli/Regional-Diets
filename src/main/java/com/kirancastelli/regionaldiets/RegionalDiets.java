@@ -20,9 +20,11 @@ public final class RegionalDiets {
 
     public RegionalDiets(ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, RegionalDietsConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, RegionalDietsConfig.REGION_SPEC);
         NeoForge.EVENT_BUS.addListener(RegionalDiets::registerReloadListener);
         NeoForge.EVENT_BUS.addListener(RegionalDiets::registerCommands);
         NeoForge.EVENT_BUS.addListener(RegionalDiets::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(RegionSampling::onPlayerTick);
 
         LOGGER.info("Regional Diets initialized");
     }
@@ -41,6 +43,7 @@ public final class RegionalDiets {
             ), false);
             return 1;
         }));
+        RegionCommands.register(event.getDispatcher());
     }
 
     private static void onServerStarted(ServerStartedEvent event) {

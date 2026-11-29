@@ -4,7 +4,11 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 final class RegionalDietsConfig {
     static final ModConfigSpec SPEC;
+    static final ModConfigSpec REGION_SPEC;
     private static final ModConfigSpec.BooleanValue LOG_DATA_RELOADS;
+    private static final ModConfigSpec.IntValue CELL_SIZE;
+    private static final ModConfigSpec.IntValue ORIGIN_X;
+    private static final ModConfigSpec.IntValue ORIGIN_Z;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -12,6 +16,15 @@ final class RegionalDietsConfig {
             .comment("Log successful Regional Diets data reloads.")
             .define("logDataReloads", true);
         SPEC = builder.build();
+
+        var serverBuilder = new ModConfigSpec.Builder();
+        serverBuilder.push("regions");
+        CELL_SIZE = serverBuilder.comment("Width and depth of an Overworld cell in blocks.")
+            .defineInRange("cellSize", 1024, 16, Integer.MAX_VALUE);
+        ORIGIN_X = serverBuilder.defineInRange("originX", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        ORIGIN_Z = serverBuilder.defineInRange("originZ", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        serverBuilder.pop();
+        REGION_SPEC = serverBuilder.build();
     }
 
     private RegionalDietsConfig() {
@@ -19,5 +32,11 @@ final class RegionalDietsConfig {
 
     static boolean logDataReloads() {
         return SPEC.isLoaded() ? LOG_DATA_RELOADS.get() : LOG_DATA_RELOADS.getDefault();
+    }
+
+    static RegionGrid regionGrid() {
+        return REGION_SPEC.isLoaded()
+            ? new RegionGrid(CELL_SIZE.get(), ORIGIN_X.get(), ORIGIN_Z.get())
+            : new RegionGrid(CELL_SIZE.getDefault(), ORIGIN_X.getDefault(), ORIGIN_Z.getDefault());
     }
 }
