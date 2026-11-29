@@ -1,0 +1,45 @@
+package com.kirancastelli.regionaldiets;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import org.slf4j.Logger;
+
+@Mod(RegionalDiets.MOD_ID)
+public final class RegionalDiets {
+    public static final String MOD_ID = "regional_diets";
+    static final Logger LOGGER = LogUtils.getLogger();
+
+    public RegionalDiets(ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, RegionalDietsConfig.SPEC);
+        NeoForge.EVENT_BUS.addListener(RegionalDiets::registerReloadListener);
+        NeoForge.EVENT_BUS.addListener(RegionalDiets::registerCommands);
+        NeoForge.EVENT_BUS.addListener(RegionalDiets::onServerStarted);
+
+        LOGGER.info("Regional Diets initialized");
+    }
+
+    private static void registerReloadListener(AddReloadListenerEvent event) {
+        event.addListener(new RegionalDietsDataReloadListener());
+    }
+
+    private static void registerCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("regionaldiet").executes(context -> {
+            context.getSource().sendSuccess(() -> Component.translatableWithFallback(
+                "commands.regional_diets.ready", "Regional Diets is loaded."
+            ), false);
+            return 1;
+        }));
+    }
+
+    private static void onServerStarted(ServerStartedEvent event) {
+        LOGGER.info("Regional Diets ready in world {}", event.getServer().getWorldData().getLevelName());
+    }
+}

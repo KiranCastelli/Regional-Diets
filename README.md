@@ -15,4 +15,10 @@ The overhaul preserves terrain and biome placement. Updated animal rules govern 
 - [Codex build spec and ecology catalog](https://docs.google.com/spreadsheets/d/1qBerHKG5GI_Nb5vSMtJr6OaKuFoUOmZf3WTripjyvcc/edit). Start with the Handoff tab, then read the biome, spawn, crop, ingredient, and dish tabs. The workbook flags proposed defaults and remaining source checks.
 - [Modpack analysis](docs/REGIONAL_DIET_CODEX_REFERENCE.md) records the installed mods, datapacks, spawn rules, and recipe inventory used to design the overhaul.
 
-The project is in planning. There is no installable release yet.
+## Phase 1 build
+
+Run `./gradlew build` (or `gradlew.bat build` on Windows) with Java 21. The build writes the mod JAR to `build/libs/` and the versioned compatibility datapack ZIP to `build/distributions/`. The ZIP has its own `pack.mcmeta` and is built from `compatibility-datapack/`. Install it as a world datapack separately from the mod JAR.
+
+On a NeoForge 21.1.265 server, `/regionaldiet` confirms that the mod is loaded. The server validates the built-in data on startup and when datapacks reload. Set `logDataReloads` in `config/regional_diets-common.toml` to control successful data-load messages.
+
+The Phase 1 datapack contains pack metadata and an empty data directory. The first-release gameplay described above is planned.

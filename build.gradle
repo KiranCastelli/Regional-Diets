@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+group = 'com.kirancastelli.regionaldiets'
+version = mod_version
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        regional_diets {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+        mod_version: project.version,
+        minecraft_version: minecraft_version,
+        neo_version: neo_version
+    ]
+
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand metadata
+    }
+}
+
+def compatibilityDatapack = tasks.register('compatibilityDatapack', Zip) {
+    description = 'Packages the standalone Regional Diets compatibility datapack.'
+    group = 'build'
+    archiveBaseName = 'regional-diets-compatibility-datapack'
+    archiveVersion = project.version
+    from('compatibility-datapack') {
+        exclude '**/.gitkeep'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn compatibilityDatapack
+}

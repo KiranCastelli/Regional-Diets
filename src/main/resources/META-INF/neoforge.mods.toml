@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "regional_diets"
+version = "${mod_version}"
+displayName = "Regional Diets"
+description = "Server and data foundations for regional diets."
+
+[[dependencies.regional_diets]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.regional_diets]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
