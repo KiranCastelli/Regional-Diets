@@ -1,0 +1,17 @@
+{
+  "canonical": "farmersdelight:rice",
+  "wild_block": "farmersdelight:wild_rice",
+  "legacy": [
+    "kaleidoscope_cookery:rice",
+    "kaleidoscope_cookery:rice_panicle",
+    "kaleidoscope_cookery:wild_rice"
+  ],
+  "recipes": [
+    "regional_diets:convert/kaleidoscope_cookery/rice",
+    "regional_diets:convert/kaleidoscope_cookery/rice_panicle",
+    "regional_diets:convert/kaleidoscope_cookery/wild_rice"
+  ],
+  "unsupported": [
+    "Kaleidoscope rice: no verified separate wild placement rule to retire."
+  ]
+}

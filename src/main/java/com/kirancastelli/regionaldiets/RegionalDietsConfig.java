@@ -1,5 +1,6 @@
 package com.kirancastelli.regionaldiets;
 
+import java.util.List;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 final class RegionalDietsConfig {
@@ -9,6 +10,7 @@ final class RegionalDietsConfig {
     private static final ModConfigSpec.IntValue CELL_SIZE;
     private static final ModConfigSpec.IntValue ORIGIN_X;
     private static final ModConfigSpec.IntValue ORIGIN_Z;
+    private static final ModConfigSpec.ConfigValue<Integer> SAMPLING_SPACING;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -23,6 +25,8 @@ final class RegionalDietsConfig {
             .defineInRange("cellSize", 1024, 16, Integer.MAX_VALUE);
         ORIGIN_X = serverBuilder.defineInRange("originX", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         ORIGIN_Z = serverBuilder.defineInRange("originZ", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        SAMPLING_SPACING = serverBuilder.comment("Surface sample spacing in blocks.")
+            .defineInList("samplingSpacing", RegionGrid.DEFAULT_SPACING, List.of(4, 8, 16));
         serverBuilder.pop();
         REGION_SPEC = serverBuilder.build();
     }
@@ -36,7 +40,7 @@ final class RegionalDietsConfig {
 
     static RegionGrid regionGrid() {
         return REGION_SPEC.isLoaded()
-            ? new RegionGrid(CELL_SIZE.get(), ORIGIN_X.get(), ORIGIN_Z.get())
-            : new RegionGrid(CELL_SIZE.getDefault(), ORIGIN_X.getDefault(), ORIGIN_Z.getDefault());
+            ? new RegionGrid(CELL_SIZE.get(), ORIGIN_X.get(), ORIGIN_Z.get(), SAMPLING_SPACING.get())
+            : new RegionGrid(CELL_SIZE.getDefault(), ORIGIN_X.getDefault(), ORIGIN_Z.getDefault(), SAMPLING_SPACING.getDefault());
     }
 }

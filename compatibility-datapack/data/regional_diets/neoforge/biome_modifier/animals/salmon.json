@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/salmon",
+  "category": "water_ambient",
+  "fallback": {
+    "type": "minecraft:salmon",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 5
+  }
+}

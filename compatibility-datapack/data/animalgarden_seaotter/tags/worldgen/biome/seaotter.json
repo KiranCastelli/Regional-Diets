@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#regional_ecology:ocean/temperate_shallow",
+    "#regional_ecology:ocean/cold_shallow"
+  ]
+}

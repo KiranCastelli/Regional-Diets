@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:grassland/meadow"
+  ]
+}

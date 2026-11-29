@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/youkaisfeasts/crab",
+  "spawners": {
+    "type": "youkaisfeasts:crab",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 10
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "youkaisfeasts"
+    }
+  ]
+}

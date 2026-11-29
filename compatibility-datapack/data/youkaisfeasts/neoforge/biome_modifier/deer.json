@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/youkaisfeasts/deer",
+  "spawners": {
+    "type": "youkaisfeasts:deer",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 20
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "youkaisfeasts"
+    }
+  ]
+}

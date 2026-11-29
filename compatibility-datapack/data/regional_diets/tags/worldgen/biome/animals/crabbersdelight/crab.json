@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:shore/temperate",
+    "#regional_ecology:shore/warm",
+    "#regional_ecology:shore/tropical",
+    "#regional_ecology:wetland/mangrove"
+  ]
+}

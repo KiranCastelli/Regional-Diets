@@ -1,0 +1,15 @@
+{
+  "canonical": "farmersdelight:tomato",
+  "wild_block": "farmersdelight:wild_tomatoes",
+  "legacy": [
+    "kaleidoscope_cookery:tomato",
+    "kaleidoscope_cookery:tomato_seed"
+  ],
+  "recipes": [
+    "regional_diets:convert/kaleidoscope_cookery/tomato",
+    "regional_diets:convert/kaleidoscope_cookery/tomato_seed"
+  ],
+  "unsupported": [
+    "Kaleidoscope tomato: no verified separate wild placement rule to retire."
+  ]
+}

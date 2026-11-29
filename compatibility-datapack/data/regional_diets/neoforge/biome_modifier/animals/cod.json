@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/cod",
+  "category": "water_ambient",
+  "fallback": {
+    "type": "minecraft:cod",
+    "weight": 25,
+    "minCount": 8,
+    "maxCount": 8
+  }
+}

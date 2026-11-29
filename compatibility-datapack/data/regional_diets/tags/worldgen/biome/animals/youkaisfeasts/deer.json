@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/temperate",
+    "#regional_ecology:forest/birch_aspen",
+    "#regional_ecology:forest/cherry",
+    {
+      "id": "youkaisfeasts:animal_path",
+      "required": false
+    }
+  ]
+}

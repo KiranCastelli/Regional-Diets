@@ -1,7 +1,10 @@
 package com.kirancastelli.regionaldiets;
 
 import com.mojang.brigadier.CommandDispatcher;
+import java.util.Locale;
 import java.util.Map;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -12,14 +15,14 @@ final class RegionCommands {
     private RegionCommands() {
     }
 
-    static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+    static void register(CommandDispatcher<CommandSourceStack> dispatcher, Supplier<EcologySnapshot> ecology) {
         dispatcher.register(Commands.literal("regionaldiet")
-            .then(Commands.literal("region").executes(context -> report(context.getSource(), Detail.SUMMARY)))
-            .then(Commands.literal("region_info").executes(context -> report(context.getSource(), Detail.GRID)))
-            .then(Commands.literal("coverage").executes(context -> report(context.getSource(), Detail.BIOMES))));
+            .then(Commands.literal("region").executes(context -> report(context.getSource(), Detail.SUMMARY, ecology.get())))
+            .then(Commands.literal("region_info").executes(context -> report(context.getSource(), Detail.GRID, ecology.get())))
+            .then(Commands.literal("coverage").executes(context -> report(context.getSource(), Detail.BIOMES, ecology.get()))));
     }
 
-    private static int report(CommandSourceStack source, Detail detail) {
+    private static int report(CommandSourceStack source, Detail detail, EcologySnapshot ecology) {
         var pos = BlockPos.containing(source.getPosition());
         var level = source.getLevel();
         message(source, "Dimension " + level.dimension().location() + " | Block position (" + pos.getX() + ", "
@@ -32,8 +35,8 @@ final class RegionCommands {
         var grid = RegionalDietsConfig.regionGrid();
         var cell = grid.cellAt(pos.getX(), pos.getZ());
         var bounds = grid.bounds(cell);
-        var biomes = RegionCoverageData.get(level).coverage(grid, cell);
-        long observed = biomes.values().stream().mapToLong(Long::longValue).sum();
+        var composition = RegionCoverageData.get(level).composition(grid, cell, ecology);
+        long observed = composition.observed();
         long possible = bounds.possibleSamples();
         long sufficient = Math.ceilDiv(possible, 4);
         String status = observed >= sufficient ? "sufficiently observed" : observed == 0 ? "unobserved (partial)" : "partial";
@@ -44,10 +47,20 @@ final class RegionCommands {
         message(source, "Coverage: " + observed + "/" + possible + " observed biome samples | " + status
             + " | Sufficient at " + sufficient + " samples");
         if (detail == Detail.GRID) {
-            message(source, "Grid origin (" + grid.originX() + ", " + grid.originZ() + ")");
-        } else if (detail == Detail.BIOMES) {
-            biomes.entrySet().stream().sorted(Map.Entry.comparingByKey())
-                .forEach(entry -> message(source, entry.getKey() + ": " + entry.getValue()));
+            message(source, "Grid origin (" + grid.originX() + ", " + grid.originZ() + ") | Sample spacing " + grid.spacing());
+        }
+        message(source, "Observed biomes: " + (composition.biomes().isEmpty() ? "none"
+            : composition.biomes().entrySet().stream().sorted(Map.Entry.comparingByKey())
+                .map(entry -> entry.getKey() + " (" + entry.getValue() + ")").collect(Collectors.joining(", "))));
+        if (composition.groups().isEmpty()) {
+            message(source, "Ecology composition: no classified samples");
+        }
+        for (var group : composition.groups()) {
+            message(source, String.format(Locale.ROOT, "%s | %s | %.1f%% (%d/%d observed samples)",
+                group.id(), group.tier(), 100.0 * group.samples() / observed, group.samples(), observed));
+        }
+        if (detail == Detail.BIOMES && composition.unclassified() > 0) {
+            message(source, "Observed samples without an ecology group: " + composition.unclassified());
         }
         return 1;
     }

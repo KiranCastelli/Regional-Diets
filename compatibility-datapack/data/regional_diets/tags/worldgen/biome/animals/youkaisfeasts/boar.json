@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/temperate",
+    "#regional_ecology:forest/warm_woodland",
+    "#regional_ecology:forest/tropical_dry",
+    {
+      "id": "youkaisfeasts:animal_path",
+      "required": false
+    }
+  ]
+}

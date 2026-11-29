@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "#regional_ecology:river/warm",
+    "#regional_ecology:river/tropical",
+    "#regional_ecology:shore/warm",
+    "#regional_ecology:shore/tropical"
+  ]
+}

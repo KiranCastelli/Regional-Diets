@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#regional_diets:crops/cucumber",
+  "features": "culturaldelights:cucumber_placed",
+  "step": "vegetal_decoration",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ]
+}

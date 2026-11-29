@@ -1,0 +1,15 @@
+{
+  "canonical": "culturaldelights:eggplant",
+  "wild_block": "culturaldelights:wild_eggplants",
+  "legacy": [
+    "kaleidoscope_chinesefood:eggplant",
+    "kaleidoscope_chinesefood:eggplant_seed"
+  ],
+  "recipes": [
+    "regional_diets:convert/kaleidoscope_chinesefood/eggplant",
+    "regional_diets:convert/kaleidoscope_chinesefood/eggplant_seed"
+  ],
+  "unsupported": [
+    "Kaleidoscope Chinese Food eggplant: no verified separate wild placement rule to retire."
+  ]
+}

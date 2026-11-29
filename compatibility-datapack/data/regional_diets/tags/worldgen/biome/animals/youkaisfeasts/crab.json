@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:river/temperate",
+    "#regional_ecology:river/warm",
+    "#regional_ecology:wetland/wooded",
+    "#regional_ecology:wetland/marsh_floodplain"
+  ]
+}

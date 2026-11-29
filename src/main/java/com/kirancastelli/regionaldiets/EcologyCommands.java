@@ -69,6 +69,7 @@ final class EcologyCommands {
             + overlaps + " with overlapping memberships, " + snapshot.warnings().size() + " warnings.");
         message(source, "Scope exclusions: " + ids(snapshot.scopeExclusions()));
         snapshot.warnings().forEach(warning -> message(source, warning));
+        snapshot.rules().report(source);
         return 1;
     }
 

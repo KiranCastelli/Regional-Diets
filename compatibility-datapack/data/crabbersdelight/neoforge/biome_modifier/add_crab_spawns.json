@@ -1,0 +1,13 @@
+{
+  "type": "crabbersdelight:conditional_spawn",
+  "biomes": "#regional_diets:animals/crabbersdelight/crab",
+  "category": "creature",
+  "config_key": "crab_spawns",
+  "entity_type": "crabbersdelight:crab",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

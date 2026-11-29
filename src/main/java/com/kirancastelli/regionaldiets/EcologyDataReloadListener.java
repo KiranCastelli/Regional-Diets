@@ -31,6 +31,9 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
     private static final FileToIdConverter EXCLUSION_FILES = FileToIdConverter.json("regional_diets/ecology_exclusions");
     private static final FileToIdConverter BIOME_TAG_FILES = FileToIdConverter.json("tags/worldgen/biome");
 
+    private static final FileToIdConverter ANIMAL_FILES = FileToIdConverter.json("regional_diets/animal_rules");
+    private static final FileToIdConverter CROP_FILES = FileToIdConverter.json("regional_diets/crop_rules");
+
     private final Registry<Biome> biomes;
     private EcologySnapshot snapshot = EcologySnapshot.EMPTY;
 
@@ -45,7 +48,11 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
     @Override
     protected Definitions prepare(ResourceManager resources, ProfilerFiller profiler) {
         return new Definitions(readAll(resources, GROUP_FILES, EcologyGroup.CODEC),
-            readAll(resources, EXCLUSION_FILES, EcologyGroup.Exclusions.CODEC));
+            readAll(resources, EXCLUSION_FILES, EcologyGroup.Exclusions.CODEC),
+            new PackRuleDiagnostics(
+                readAll(resources, ANIMAL_FILES, PackRuleDiagnostics.Animal.CODEC).values().stream().map(Sourced::value).toList(),
+                readAll(resources, CROP_FILES, PackRuleDiagnostics.Crop.CODEC).values().stream().map(Sourced::value).toList()
+            ));
     }
 
     @Override
@@ -95,7 +102,7 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
             .thenComparing(group -> group.id().toString()));
 
         // This snapshot belongs to the new command dispatcher. Failed reloads discard it with that dispatcher.
-        snapshot = new EcologySnapshot(List.copyOf(groups), Set.copyOf(scopeExclusions), List.copyOf(warnings));
+        snapshot = new EcologySnapshot(List.copyOf(groups), Set.copyOf(scopeExclusions), List.copyOf(warnings), definitions.rules());
         warnings.forEach(message -> RegionalDiets.LOGGER.warn("Regional Diets ecology: {}", message));
         if (RegionalDietsConfig.logDataReloads()) {
             RegionalDiets.LOGGER.info("Regional Diets ecology loaded ({} groups, {} warnings)", groups.size(), warnings.size());
@@ -197,7 +204,8 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
     }
 
     record Definitions(Map<ResourceLocation, Sourced<EcologyGroup>> groups,
-                       Map<ResourceLocation, Sourced<EcologyGroup.Exclusions>> exclusions) {
+                       Map<ResourceLocation, Sourced<EcologyGroup.Exclusions>> exclusions,
+                       PackRuleDiagnostics rules) {
     }
 
     private record Sourced<T>(T value, String source) {

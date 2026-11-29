@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "youkaisfeasts" },
+    { "type": "neoforge:mod_loaded", "modid": "culturaldelights" }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": "#youkaisfeasts:spawns/cucumber",
+  "features": "youkaisfeasts:cucumber",
+  "steps": ["vegetal_decoration"]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/rabbit",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:rabbit",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:desert/hot",
+    "#regional_ecology:grassland/steppe",
+    "#regional_ecology:forest/cold_conifer",
+    "#regional_ecology:tundra/open"
+  ]
+}

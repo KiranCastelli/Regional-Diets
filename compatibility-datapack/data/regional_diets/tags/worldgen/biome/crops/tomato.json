@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/savanna",
+    "#regional_ecology:forest/tropical_dry",
+    "#regional_ecology:scrub/mediterranean"
+  ]
+}

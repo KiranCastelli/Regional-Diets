@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/tropical_rainforest",
+    "#regional_ecology:forest/tropical_dry"
+  ]
+}

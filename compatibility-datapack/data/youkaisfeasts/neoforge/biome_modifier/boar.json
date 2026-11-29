@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/youkaisfeasts/boar",
+  "spawners": {
+    "type": "youkaisfeasts:boar",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 20
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "youkaisfeasts"
+    }
+  ]
+}

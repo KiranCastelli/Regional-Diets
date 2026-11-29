@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/chicken",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:chicken",
+    "weight": 10,
+    "minCount": 4,
+    "maxCount": 4
+  }
+}

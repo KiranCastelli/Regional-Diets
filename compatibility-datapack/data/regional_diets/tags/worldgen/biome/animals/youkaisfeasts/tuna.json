@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/cold_deep",
+    "#regional_ecology:ocean/temperate_deep",
+    "#regional_ecology:ocean/warm_deep",
+    "#regional_ecology:ocean/tropical_deep"
+  ]
+}

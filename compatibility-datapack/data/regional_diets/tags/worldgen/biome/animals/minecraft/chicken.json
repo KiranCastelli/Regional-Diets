@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/temperate",
+    "#regional_ecology:grassland/wooded",
+    "#regional_ecology:forest/tropical_dry"
+  ]
+}

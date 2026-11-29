@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:wetland/wooded",
+    "#regional_ecology:wetland/mangrove",
+    "#regional_ecology:forest/conifer"
+  ]
+}

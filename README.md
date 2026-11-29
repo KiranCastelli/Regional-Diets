@@ -26,3 +26,5 @@ Phase 2 adds ecology definitions and vanilla biome tags to the mod JAR. The sepa
 Phase 3 adds fixed Overworld cells. Use `/regionaldiet region`, `/regionaldiet region_info`, or `/regionaldiet coverage` to inspect the current cell. The defaults are 1,024 blocks per side and origin `(0, 0)`. With the world stopped, edit `cellSize`, `originX`, and `originZ` under `[regions]` in the world's `serverconfig/regional_diets-server.toml`. Changing these settings moves the cell boundaries and reassigns the saved observations by their original world coordinates.
 
 Once per second the mod checks already loaded chunks in a 3 × 3 chunk area around each Overworld player. It saves four surface biome observations per sampled chunk in `data/regional_diets_coverage.dat` inside the world. A cell is sufficiently observed once at least 25% of its possible sample positions have been recorded. Other dimensions report that regional cells are unavailable.
+
+Phases 4–6 add [regional ecology composition, natural animal distribution, and canonical wild crops](docs/phases-4-to-6.md).

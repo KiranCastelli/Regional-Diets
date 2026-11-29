@@ -17,12 +17,12 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 final class RegionCoverageData extends SavedData {
     private static final String FILE_ID = RegionalDiets.MOD_ID + "_coverage";
-    private static final Codec<List<ResourceLocation>> CHUNK_BIOMES = ResourceLocation.CODEC.listOf(
-        RegionGrid.SAMPLES_PER_CHUNK, RegionGrid.SAMPLES_PER_CHUNK
-    );
+    private static final Codec<List<ResourceLocation>> CHUNK_BIOMES = ResourceLocation.CODEC.listOf(1, 16);
     private static final Factory<RegionCoverageData> FACTORY = new Factory<>(RegionCoverageData::new, RegionCoverageData::load);
 
-    private final Long2ObjectOpenHashMap<List<ResourceLocation>> observations = new Long2ObjectOpenHashMap<>();
+    private final Map<Integer, Long2ObjectOpenHashMap<List<ResourceLocation>>> observations = new HashMap<>();
+    private final Map<RegionGrid.Cell, RegionComposition> compositions = new HashMap<>();
+    private EcologySnapshot indexedEcology;
     private final Map<RegionGrid.Cell, Map<ResourceLocation, Long>> counts = new HashMap<>();
     private RegionGrid indexedGrid;
 
@@ -30,13 +30,17 @@ final class RegionCoverageData extends SavedData {
         return overworld.getDataStorage().computeIfAbsent(FACTORY, FILE_ID);
     }
 
-    boolean hasObservation(long chunk) {
-        return observations.containsKey(chunk);
+    private Long2ObjectOpenHashMap<List<ResourceLocation>> samples(int spacing) {
+        return observations.computeIfAbsent(spacing, key -> new Long2ObjectOpenHashMap<>());
     }
 
-    void observe(long chunk, List<ResourceLocation> biomes) {
-        if (observations.putIfAbsent(chunk, List.copyOf(biomes)) == null) {
-            if (indexedGrid != null) {
+    boolean hasObservation(long chunk, int spacing) {
+        return samples(spacing).containsKey(chunk);
+    }
+
+    void observe(long chunk, int spacing, List<ResourceLocation> biomes) {
+        if (samples(spacing).putIfAbsent(chunk, List.copyOf(biomes)) == null) {
+            if (indexedGrid != null && indexedGrid.spacing() == spacing) {
                 index(chunk, biomes);
             }
             setDirty();
@@ -47,15 +51,34 @@ final class RegionCoverageData extends SavedData {
         if (!grid.equals(indexedGrid)) {
             indexedGrid = grid;
             counts.clear();
-            observations.long2ObjectEntrySet().fastForEach(entry -> index(entry.getLongKey(), entry.getValue()));
+            compositions.clear();
+            samples(grid.spacing()).long2ObjectEntrySet().fastForEach(entry -> index(entry.getLongKey(), entry.getValue()));
         }
         return Map.copyOf(counts.getOrDefault(cell, Map.of()));
     }
 
+    RegionComposition composition(RegionGrid grid, RegionGrid.Cell cell, EcologySnapshot ecology) {
+        if (indexedEcology != ecology) {
+            indexedEcology = ecology;
+            compositions.clear();
+        }
+        if (!grid.equals(indexedGrid) || !compositions.containsKey(cell)) {
+            var biomes = coverage(grid, cell);
+            var composition = RegionComposition.calculate(biomes, ecology);
+            // Unobserved cells need no cache entry.
+            if (composition.observed() == 0) {
+                return composition;
+            }
+            compositions.put(cell, composition);
+        }
+        return compositions.get(cell);
+    }
+
     private void index(long chunk, List<ResourceLocation> biomes) {
         var pos = new ChunkPos(chunk);
-        for (int i = 0; i < RegionGrid.SAMPLES_PER_CHUNK; i++) {
-            var cell = indexedGrid.cellAt(pos.getBlockX(RegionGrid.sampleX(i)), pos.getBlockZ(RegionGrid.sampleZ(i)));
+        for (int i = 0; i < biomes.size(); i++) {
+            var cell = indexedGrid.cellAt(pos.getBlockX(RegionGrid.sampleX(i, indexedGrid.spacing())), pos.getBlockZ(RegionGrid.sampleZ(i, indexedGrid.spacing())));
+            compositions.remove(cell);
             counts.computeIfAbsent(cell, key -> new HashMap<>()).merge(biomes.get(i), 1L, Long::sum);
         }
     }
@@ -70,8 +93,10 @@ final class RegionCoverageData extends SavedData {
                 continue;
             }
             var biomes = CHUNK_BIOMES.parse(NbtOps.INSTANCE, entry.get("biomes")).result();
-            if (biomes.isPresent()) {
-                data.observations.put(entry.getLong("chunk"), List.copyOf(biomes.get()));
+            int spacing = entry.contains("spacing", Tag.TAG_INT) ? entry.getInt("spacing") : RegionGrid.DEFAULT_SPACING;
+            if (RegionGrid.supportsSpacing(spacing) && biomes.isPresent()
+                && biomes.get().size() == RegionGrid.samplesPerChunk(spacing)) {
+                data.samples(spacing).put(entry.getLong("chunk"), List.copyOf(biomes.get()));
             } else {
                 invalid++;
             }
@@ -85,12 +110,13 @@ final class RegionCoverageData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         var chunks = new ListTag();
-        observations.long2ObjectEntrySet().fastForEach(observation -> {
+        observations.forEach((spacing, entries) -> entries.long2ObjectEntrySet().fastForEach(observation -> {
             var entry = new CompoundTag();
             entry.putLong("chunk", observation.getLongKey());
+            entry.putInt("spacing", spacing);
             entry.put("biomes", CHUNK_BIOMES.encodeStart(NbtOps.INSTANCE, observation.getValue()).getOrThrow());
             chunks.add(entry);
-        });
+        }));
         tag.put("observed_chunks", chunks);
         return tag;
     }

@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "#regional_ecology:forest/cold_conifer",
+    "#regional_ecology:upland/snowy",
+    {
+      "id": "still_life:snowy_boreal_alpine_tundra",
+      "required": false
+    }
+  ]
+}

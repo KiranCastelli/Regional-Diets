@@ -1,0 +1,14 @@
+{
+  "canonical": "culturaldelights:cucumber",
+  "wild_block": "culturaldelights:wild_cucumbers",
+  "legacy": [
+    "youkaisfeasts:cucumber",
+    "youkaisfeasts:cucumber_seeds",
+    "youkaisfeasts:wild_cucumber"
+  ],
+  "recipes": [
+    "regional_diets:convert/youkaisfeasts/cucumber",
+    "regional_diets:convert/youkaisfeasts/cucumber_seeds",
+    "regional_diets:convert/youkaisfeasts/wild_cucumber"
+  ]
+}
