@@ -1,9 +1,16 @@
 {
   "replace": false,
   "values": [
-    "#regional_ecology:ocean/cold_deep",
     "#regional_ecology:ocean/temperate_deep",
     "#regional_ecology:ocean/warm_deep",
-    "#regional_ecology:ocean/tropical_deep"
+    "#regional_ecology:ocean/tropical_deep",
+    {
+      "id": "minecraft:deep_lukewarm_ocean",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_deep_ocean",
+      "required": false
+    }
   ]
 }

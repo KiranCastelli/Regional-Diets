@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/conifer",
+    "#regional_ecology:upland/open",
+    "#regional_ecology:grassland/steppe",
+    {
+      "id": "minecraft:windswept_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:taiga_shield",
+      "required": false
+    }
+  ]
+}

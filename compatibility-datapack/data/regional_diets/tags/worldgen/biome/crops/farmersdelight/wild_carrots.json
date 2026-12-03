@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:grassland/meadow",
+    "#regional_ecology:forest/temperate",
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    {
+      "id": "still_life:montane_meadows",
+      "required": false
+    }
+  ]
+}

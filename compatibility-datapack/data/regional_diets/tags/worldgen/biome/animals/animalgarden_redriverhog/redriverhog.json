@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/tropical_rainforest",
+    "#regional_ecology:wetland/tropical",
+    "#regional_ecology:wetland/wooded",
+    {
+      "id": "still_life:bayou",
+      "required": false
+    },
+    {
+      "id": "still_life:flooded_tropical_deciduous_rainforest",
+      "required": false
+    },
+    {
+      "id": "still_life:monsoon_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_swamp",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:grassland/wooded",
+    "#regional_ecology:grassland/meadow",
+    {
+      "id": "still_life:mixed_wood_plains",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_prairie",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:cold_taiga_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_boreal_fields",
+      "required": false
+    }
+  ]
+}

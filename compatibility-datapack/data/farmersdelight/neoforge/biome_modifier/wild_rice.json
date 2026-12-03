@@ -1,6 +1,6 @@
 {
   "type": "farmersdelight:add_features_by_filter",
-  "allowed_biomes": "#regional_diets:crops/rice",
+  "allowed_biomes": "#regional_diets:crops/farmersdelight/wild_rice",
   "denied_biomes": "#c:is_underground",
   "features": "farmersdelight:patch_wild_rice",
   "step": "vegetal_decoration",

@@ -8,5 +8,9 @@
     "weight": 8,
     "minCount": 4,
     "maxCount": 4
+  },
+  "secondary": {
+    "biomes": "#regional_diets:animals/minecraft/cow_secondary",
+    "weight": 3
   }
 }

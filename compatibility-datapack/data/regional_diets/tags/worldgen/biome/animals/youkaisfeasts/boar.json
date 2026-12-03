@@ -7,6 +7,10 @@
     {
       "id": "youkaisfeasts:animal_path",
       "required": false
+    },
+    {
+      "id": "youkaisfeasts:sakura_forest",
+      "required": false
     }
   ]
 }

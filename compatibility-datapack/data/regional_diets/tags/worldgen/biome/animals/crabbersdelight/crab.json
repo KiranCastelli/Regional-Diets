@@ -4,6 +4,18 @@
     "#regional_ecology:shore/temperate",
     "#regional_ecology:shore/warm",
     "#regional_ecology:shore/tropical",
-    "#regional_ecology:wetland/mangrove"
+    "#regional_ecology:wetland/mangrove",
+    {
+      "id": "minecraft:beach",
+      "required": false
+    },
+    {
+      "id": "still_life:mangrove_marsh",
+      "required": false
+    },
+    {
+      "id": "still_life:subtropical_beach",
+      "required": false
+    }
   ]
 }

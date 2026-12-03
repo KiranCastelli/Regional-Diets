@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/goat",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:goat",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

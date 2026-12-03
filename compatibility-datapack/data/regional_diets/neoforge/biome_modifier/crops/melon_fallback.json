@@ -1,0 +1,10 @@
+{
+  "type": "regional_diets:wild_feature_fallback",
+  "habitat": "#regional_diets:crops/minecraft/melon",
+  "native_features": [
+    "minecraft:patch_melon",
+    "minecraft:patch_melon_sparse"
+  ],
+  "fallback": "regional_diets:crops/melon",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    {
+      "id": "minecraft:jungle",
+      "required": false
+    },
+    {
+      "id": "minecraft:plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:sunflower_plains",
+      "required": false
+    }
+  ]
+}

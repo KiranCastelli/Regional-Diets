@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_seaotter/seaotter",
+  "spawners": [
+    {
+      "type": "animalgarden_seaotter:seaotter",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_seaotter"
+    }
+  ]
+}

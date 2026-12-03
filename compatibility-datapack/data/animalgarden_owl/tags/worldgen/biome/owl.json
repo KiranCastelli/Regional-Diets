@@ -1,8 +1,0 @@
-{
-  "replace": true,
-  "values": [
-    "#regional_ecology:forest/temperate",
-    "#regional_ecology:forest/birch_aspen",
-    "#regional_ecology:forest/cold_conifer"
-  ]
-}

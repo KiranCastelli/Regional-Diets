@@ -1,7 +1,0 @@
-{
-  "replace": true,
-  "values": [
-    "#regional_ecology:grassland/savanna",
-    "#regional_ecology:desert/hot"
-  ]
-}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:shore/warm",
+    "#regional_ecology:shore/tropical",
+    {
+      "id": "still_life:subtropical_beach",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_beach",
+      "required": false
+    }
+  ]
+}

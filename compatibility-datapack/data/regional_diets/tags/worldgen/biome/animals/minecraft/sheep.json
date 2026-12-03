@@ -3,6 +3,18 @@
   "values": [
     "#regional_ecology:grassland/prairie",
     "#regional_ecology:grassland/meadow",
-    "#regional_ecology:upland/open"
+    "#regional_ecology:upland/open",
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    {
+      "id": "still_life:montane_meadows",
+      "required": false
+    },
+    {
+      "id": "still_life:prairie_highlands",
+      "required": false
+    }
   ]
 }

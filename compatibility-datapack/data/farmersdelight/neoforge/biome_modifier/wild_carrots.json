@@ -1,0 +1,18 @@
+{
+  "type": "farmersdelight:add_features_by_filter",
+  "allowed_biomes": "#regional_diets:crops/farmersdelight/wild_carrots",
+  "denied_biomes": [
+    "minecraft:lush_caves",
+    "minecraft:mushroom_fields"
+  ],
+  "features": "farmersdelight:patch_wild_carrots",
+  "max_temperature": 0.9,
+  "min_temperature": 0.4,
+  "step": "vegetal_decoration",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

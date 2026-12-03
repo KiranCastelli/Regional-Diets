@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "#regional_diets:crops/eggplant",
+  "biomes": "#regional_diets:crops/culturaldelights/add_eggplant",
   "features": "culturaldelights:eggplant_placed",
   "step": "vegetal_decoration",
   "neoforge:conditions": [

@@ -1,0 +1,10 @@
+{
+  "type": "regional_diets:wild_feature_fallback",
+  "habitat": "#regional_diets:crops/minecraft/sweet_berries",
+  "native_features": [
+    "minecraft:patch_berry_common",
+    "minecraft:patch_berry_rare"
+  ],
+  "fallback": "regional_diets:crops/sweet_berries",
+  "step": "vegetal_decoration"
+}

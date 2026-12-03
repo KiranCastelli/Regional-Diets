@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/polar_bear",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:polar_bear",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

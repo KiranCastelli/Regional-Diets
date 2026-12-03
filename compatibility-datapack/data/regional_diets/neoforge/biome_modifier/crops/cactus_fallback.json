@@ -1,0 +1,10 @@
+{
+  "type": "regional_diets:wild_feature_fallback",
+  "habitat": "#regional_diets:crops/minecraft/cactus",
+  "native_features": [
+    "minecraft:patch_cactus_desert",
+    "minecraft:patch_cactus_decorated"
+  ],
+  "fallback": "regional_diets:crops/cactus",
+  "step": "vegetal_decoration"
+}

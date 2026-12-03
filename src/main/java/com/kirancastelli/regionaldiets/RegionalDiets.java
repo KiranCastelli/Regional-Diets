@@ -27,6 +27,8 @@ public final class RegionalDiets {
         var modifiers = DeferredRegister.<MapCodec<? extends BiomeModifier>>create(
             NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MOD_ID);
         modifiers.register("animal_distribution", () -> AnimalDistribution.CODEC);
+        modifiers.register("natural_water_habitat", () -> NaturalWaterHabitat.CODEC);
+        modifiers.register("wild_feature_fallback", () -> WildFeatureFallback.CODEC);
         modifiers.register(modBus);
 
         container.registerConfig(ModConfig.Type.COMMON, RegionalDietsConfig.SPEC);
@@ -35,6 +37,7 @@ public final class RegionalDiets {
         NeoForge.EVENT_BUS.addListener(RegionalDiets::registerCommands);
         NeoForge.EVENT_BUS.addListener(RegionalDiets::onServerStarted);
         NeoForge.EVENT_BUS.addListener(RegionSampling::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(NaturalWaterHabitat::check);
 
         LOGGER.info("Regional Diets initialized");
     }

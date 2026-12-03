@@ -1,9 +1,16 @@
 {
   "replace": false,
   "values": [
-    "#regional_ecology:river/arctic",
     "#regional_ecology:river/boreal",
     "#regional_ecology:river/temperate",
-    "#regional_ecology:ocean/temperate_shallow"
+    "#regional_ecology:ocean/temperate_shallow",
+    {
+      "id": "minecraft:river",
+      "required": false
+    },
+    {
+      "id": "still_life:boreal_river",
+      "required": false
+    }
   ]
 }

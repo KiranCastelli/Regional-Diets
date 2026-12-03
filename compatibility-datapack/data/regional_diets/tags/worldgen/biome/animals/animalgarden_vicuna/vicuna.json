@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:upland/alpine",
+    "#regional_ecology:upland/open",
+    {
+      "id": "still_life:alpine_heathlands",
+      "required": false
+    },
+    {
+      "id": "still_life:alpine_plains",
+      "required": false
+    },
+    {
+      "id": "still_life:cold_barren_highlands",
+      "required": false
+    }
+  ]
+}

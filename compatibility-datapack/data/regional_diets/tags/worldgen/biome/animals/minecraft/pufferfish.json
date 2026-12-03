@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/warm_shallow",
+    "#regional_ecology:ocean/tropical_shallow",
+    {
+      "id": "minecraft:lukewarm_ocean",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_shallow_ocean",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,1731 @@
+{
+  "workbook": "https://docs.google.com/spreadsheets/d/1qBerHKG5GI_Nb5vSMtJr6OaKuFoUOmZf3WTripjyvcc/edit",
+  "animals_tab": "Animal Ecology Plan",
+  "crops_tab": "Crop Ecology Plan",
+  "animals": {
+    "2": {
+      "name": "bongo",
+      "source": "animalgarden_bongo:bongo",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:wetland/tropical"
+      ],
+      "exact_biomes": [
+        "still_life:monsoon_forest",
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ]
+    },
+    "3": {
+      "name": "commonraven",
+      "source": "animalgarden_commonraven:commonraven",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/conifer",
+        "#regional_ecology:upland/open",
+        "#regional_ecology:grassland/steppe"
+      ],
+      "exact_biomes": [
+        "minecraft:windswept_forest",
+        "still_life:taiga_shield"
+      ]
+    },
+    "4": {
+      "name": "culpeofox",
+      "source": "animalgarden_culpeofox:culpeofox",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/steppe",
+        "#regional_ecology:upland/alpine"
+      ],
+      "exact_biomes": [
+        "still_life:dry_cold_steppe",
+        "still_life:alpine_heathlands",
+        "still_life:alpine_plains"
+      ]
+    },
+    "5": {
+      "name": "fennecfox",
+      "source": "animalgarden_fennecfox:fennecfox",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:desert/hot",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "minecraft:desert",
+        "still_life:arid_desert",
+        "still_life:semiarid_desert",
+        "still_life:yucca_scrubland"
+      ],
+      "excluded_from_tags": [
+        "minecraft:badlands",
+        "minecraft:eroded_badlands",
+        "minecraft:wooded_badlands"
+      ]
+    },
+    "6": {
+      "name": "harpseal",
+      "source": "animalgarden_harpseal:harpseal",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:ocean/arctic_shallow",
+        "#regional_ecology:ocean/cold_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:frozen_ocean",
+        "still_life:arctic_shallow_ocean"
+      ]
+    },
+    "7": {
+      "name": "manatee",
+      "source": "animalgarden_manatee:manatee",
+      "disposition": "retuned native modifier",
+      "exact_biomes": [
+        "minecraft:mangrove_swamp",
+        "still_life:mangrove_marsh",
+        "still_life:tropical_rainforest_river",
+        "still_life:savanna_river",
+        "still_life:subtropical_shallow_ocean",
+        "still_life:tropical_shallow_ocean"
+      ],
+      "detail": "Exact warm waters, two-block water column, and a 2-per-96-block natural-spawn cap over loaded manatees."
+    },
+    "8": {
+      "name": "meerkat",
+      "source": "animalgarden_meerkat:meerkat",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "still_life:cacti_savanna",
+        "still_life:yucca_scrubland",
+        "still_life:semiarid_desert"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna",
+        "still_life:humid_savanna",
+        "still_life:wooded_savanna"
+      ]
+    },
+    "9": {
+      "name": "narwhal",
+      "source": "animalgarden_narwhal:narwhal",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:ocean/arctic_deep",
+        "#regional_ecology:ocean/arctic_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:deep_frozen_ocean",
+        "still_life:arctic_deep_ocean"
+      ]
+    },
+    "10": {
+      "name": "owl",
+      "source": "animalgarden_owl:owl",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/conifer",
+        "#regional_ecology:forest/cold_conifer",
+        "#regional_ecology:forest/birch_aspen"
+      ],
+      "exact_biomes": [
+        "minecraft:old_growth_spruce_taiga",
+        "still_life:old_growth_temperate_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_prairie",
+        "still_life:aspen_swamp"
+      ]
+    },
+    "11": {
+      "name": "prairiedog",
+      "source": "animalgarden_prairiedog:prairiedog",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/steppe"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "still_life:prairie",
+        "still_life:semiarid_prairie"
+      ],
+      "excluded_from_tags": [
+        "still_life:marl_prairie"
+      ]
+    },
+    "12": {
+      "name": "himalayan_redpanda",
+      "source": "animalgarden_redpanda:himalayan_redpanda",
+      "disposition": "retuned native modifier",
+      "exact_biomes": [
+        "still_life:temperate_rainforest_highlands",
+        "still_life:temperate_rainforest",
+        "still_life:taiga_highlands",
+        "minecraft:bamboo_jungle",
+        "still_life:old_growth_tropical_rainforest"
+      ],
+      "detail": "Cool wooded highlands and bamboo-bearing fallback habitats. Preserve ordinary placement without mandatory bamboo proximity."
+    },
+    "13": {
+      "name": "redpanda",
+      "source": "animalgarden_redpanda:redpanda",
+      "disposition": "retuned native modifier",
+      "exact_biomes": [
+        "still_life:wooded_highlands",
+        "still_life:temperate_rainforest_highlands",
+        "minecraft:bamboo_jungle",
+        "still_life:monsoon_forest"
+      ],
+      "detail": "Moist wooded highlands and jungle fallback. Plains are outside the allowed set."
+    },
+    "14": {
+      "name": "redriverhog",
+      "source": "animalgarden_redriverhog:redriverhog",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:wetland/tropical",
+        "#regional_ecology:wetland/wooded"
+      ],
+      "exact_biomes": [
+        "still_life:bayou",
+        "still_life:monsoon_forest",
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_swamp",
+        "still_life:temperate_swamp"
+      ]
+    },
+    "15": {
+      "name": "seaotter",
+      "source": "animalgarden_seaotter:seaotter",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:ocean/cold_shallow",
+        "#regional_ecology:ocean/temperate_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:cold_ocean",
+        "still_life:cold_shallow_ocean",
+        "still_life:temperate_shallow_ocean"
+      ]
+    },
+    "16": {
+      "name": "snowleopard",
+      "source": "animalgarden_snowleopard:snowleopard",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:upland/alpine",
+        "#regional_ecology:upland/snowy"
+      ],
+      "exact_biomes": [
+        "still_life:snowy_boreal_alpine_tundra",
+        "minecraft:jagged_peaks",
+        "still_life:snowy_peaks"
+      ],
+      "excluded_from_tags": [
+        "still_life:arctic_glacier",
+        "still_life:glacial_basin"
+      ]
+    },
+    "17": {
+      "name": "springhare",
+      "source": "animalgarden_springhare:springhare",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:grassland/steppe",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "still_life:grassland_savanna",
+        "still_life:semiarid_prairie"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna"
+      ]
+    },
+    "18": {
+      "name": "sugarglider",
+      "source": "animalgarden_sugarglider:sugarglider",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/warm_woodland",
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "still_life:humid_subtropical_woodlands",
+        "still_life:warm_temperate_woodlands",
+        "still_life:wooded_savanna"
+      ],
+      "excluded_from_tags": [
+        "still_life:cacti_savanna",
+        "still_life:flooded_savanna",
+        "still_life:grassland_savanna"
+      ]
+    },
+    "19": {
+      "name": "vicuna",
+      "source": "animalgarden_vicuna:vicuna",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:upland/alpine",
+        "#regional_ecology:upland/open"
+      ],
+      "exact_biomes": [
+        "still_life:alpine_plains",
+        "still_life:alpine_heathlands",
+        "still_life:cold_barren_highlands"
+      ]
+    },
+    "20": {
+      "name": "whiterhinoceros",
+      "source": "animalgarden_whiterhinoceros:whiterhinoceros",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "minecraft:savanna",
+        "still_life:grassland_savanna",
+        "still_life:humid_savanna"
+      ],
+      "excluded_from_tags": [
+        "still_life:cacti_savanna",
+        "still_life:flooded_savanna",
+        "still_life:tropical_thorn_clearings"
+      ]
+    },
+    "21": {
+      "name": "yellowmongoose",
+      "source": "animalgarden_yellowmongoose:yellowmongoose",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "still_life:grassland_savanna",
+        "still_life:cacti_savanna",
+        "still_life:yucca_scrubland"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna"
+      ]
+    },
+    "22": {
+      "name": "porcupine",
+      "source": "animalgarden_porcupine:porcupine",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/birch_aspen",
+        "#regional_ecology:forest/conifer"
+      ],
+      "exact_biomes": [
+        "minecraft:birch_forest",
+        "still_life:mixed_wood_forest",
+        "still_life:spruce_fir_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_prairie",
+        "still_life:aspen_swamp"
+      ]
+    },
+    "23": {
+      "name": "cow",
+      "source": "minecraft:cow",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/wooded"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "still_life:lush_prairie",
+        "still_life:wooded_prairie"
+      ],
+      "excluded_from_tags": [
+        "still_life:cold_taiga_clearings",
+        "still_life:marl_prairie",
+        "still_life:wooded_boreal_fields"
+      ],
+      "detail": "Secondary habitat tag regional_diets:animals/minecraft/cow_secondary (weight ceiling 3)."
+    },
+    "24": {
+      "name": "sheep",
+      "source": "minecraft:sheep",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/meadow",
+        "#regional_ecology:upland/open"
+      ],
+      "exact_biomes": [
+        "minecraft:meadow",
+        "still_life:montane_meadows",
+        "still_life:prairie_highlands"
+      ],
+      "detail": "Secondary habitat tag regional_diets:animals/minecraft/sheep_secondary (weight ceiling 4)."
+    },
+    "25": {
+      "name": "pig",
+      "source": "minecraft:pig",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/birch_aspen",
+        "#regional_ecology:forest/warm_woodland"
+      ],
+      "exact_biomes": [
+        "still_life:temperate_forest",
+        "still_life:aspen_parkland"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_swamp"
+      ],
+      "detail": "Secondary habitat tag regional_diets:animals/minecraft/pig_secondary (weight ceiling 4)."
+    },
+    "26": {
+      "name": "chicken",
+      "source": "minecraft:chicken",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/wooded",
+        "#regional_ecology:forest/tropical_dry",
+        "#regional_ecology:forest/temperate"
+      ],
+      "exact_biomes": [
+        "minecraft:forest",
+        "minecraft:sparse_jungle",
+        "still_life:warm_temperate_clearings"
+      ],
+      "excluded_from_tags": [
+        "still_life:cold_taiga_clearings",
+        "still_life:wooded_boreal_fields"
+      ],
+      "detail": "Secondary habitat tag regional_diets:animals/minecraft/chicken_secondary (weight ceiling 4)."
+    },
+    "27": {
+      "name": "rabbit",
+      "source": "minecraft:rabbit",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/steppe",
+        "#regional_ecology:grassland/cold_steppe",
+        "#regional_ecology:tundra/open",
+        "#regional_ecology:desert/hot"
+      ],
+      "exact_biomes": [
+        "minecraft:desert",
+        "minecraft:snowy_plains",
+        "still_life:shrub_steppe"
+      ],
+      "excluded_from_tags": [
+        "minecraft:badlands",
+        "minecraft:eroded_badlands",
+        "minecraft:ice_spikes",
+        "minecraft:wooded_badlands"
+      ],
+      "detail": "Secondary habitat tag regional_diets:animals/minecraft/rabbit_secondary (weight ceiling 3)."
+    },
+    "28": {
+      "name": "cod",
+      "source": "minecraft:cod",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:ocean/cold_shallow",
+        "#regional_ecology:ocean/cold_deep",
+        "#regional_ecology:ocean/temperate_shallow",
+        "#regional_ecology:ocean/temperate_deep"
+      ],
+      "exact_biomes": [
+        "minecraft:cold_ocean",
+        "still_life:temperate_shallow_ocean"
+      ]
+    },
+    "29": {
+      "name": "salmon",
+      "source": "minecraft:salmon",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:river/boreal",
+        "#regional_ecology:river/temperate",
+        "#regional_ecology:river/arctic",
+        "#regional_ecology:ocean/cold_shallow"
+      ],
+      "exact_biomes": [
+        "still_life:boreal_river",
+        "minecraft:river",
+        "minecraft:frozen_river"
+      ]
+    },
+    "30": {
+      "name": "pufferfish",
+      "source": "minecraft:pufferfish",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:ocean/warm_shallow",
+        "#regional_ecology:ocean/tropical_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:lukewarm_ocean",
+        "still_life:tropical_shallow_ocean"
+      ]
+    },
+    "31": {
+      "name": "tropical_fish",
+      "source": "minecraft:tropical_fish",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:ocean/warm_shallow",
+        "#regional_ecology:ocean/tropical_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:lush_caves"
+      ]
+    },
+    "32": {
+      "name": "squid",
+      "source": "minecraft:squid",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:ocean/cold_shallow",
+        "#regional_ecology:ocean/temperate_shallow",
+        "#regional_ecology:ocean/temperate_deep",
+        "#regional_ecology:river/temperate"
+      ],
+      "exact_biomes": [
+        "minecraft:river",
+        "still_life:temperate_shallow_ocean"
+      ]
+    },
+    "33": {
+      "name": "glow_squid",
+      "source": "minecraft:glow_squid",
+      "disposition": "preserve native or special route",
+      "detail": "Preserve the wide native biome envelope, with underwater, depth and darkness checks."
+    },
+    "34": {
+      "name": "goat",
+      "source": "minecraft:goat",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:upland/alpine",
+        "#regional_ecology:upland/snowy"
+      ],
+      "exact_biomes": [
+        "minecraft:jagged_peaks",
+        "minecraft:snowy_slopes",
+        "still_life:snowy_peaks"
+      ],
+      "excluded_from_tags": [
+        "still_life:arctic_glacier",
+        "still_life:glacial_basin"
+      ]
+    },
+    "35": {
+      "name": "frog",
+      "source": "minecraft:frog",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:wetland/wooded",
+        "#regional_ecology:wetland/mangrove",
+        "#regional_ecology:wetland/tropical"
+      ],
+      "exact_biomes": [
+        "minecraft:swamp",
+        "minecraft:mangrove_swamp",
+        "still_life:bayou"
+      ]
+    },
+    "36": {
+      "name": "mooshroom",
+      "source": "minecraft:mooshroom",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:island/mushroom"
+      ],
+      "exact_biomes": [
+        "minecraft:mushroom_fields"
+      ]
+    },
+    "37": {
+      "name": "armadillo",
+      "source": "minecraft:armadillo",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "minecraft:badlands",
+        "minecraft:wooded_badlands",
+        "still_life:cacti_savanna"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna"
+      ]
+    },
+    "38": {
+      "name": "axolotl",
+      "source": "minecraft:axolotl",
+      "disposition": "retuned natural biome lists",
+      "exact_biomes": [
+        "minecraft:lush_caves"
+      ]
+    },
+    "39": {
+      "name": "bat",
+      "source": "minecraft:bat",
+      "disposition": "preserve native or special route",
+      "detail": "Preserve native underground light and clearance checks. Cave biome IDs alone would miss ordinary caves."
+    },
+    "40": {
+      "name": "camel",
+      "source": "minecraft:camel",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:desert/hot",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "minecraft:desert",
+        "still_life:semiarid_desert",
+        "still_life:yucca_scrubland",
+        "still_life:blooming_desert"
+      ],
+      "excluded_from_tags": [
+        "minecraft:badlands",
+        "minecraft:eroded_badlands",
+        "minecraft:wooded_badlands"
+      ],
+      "detail": "Retain and deduplicate existing eligible natural entries. Preserve the native variant or structure route."
+    },
+    "41": {
+      "name": "dolphin",
+      "source": "minecraft:dolphin",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:ocean/temperate_shallow",
+        "#regional_ecology:ocean/temperate_deep",
+        "#regional_ecology:ocean/warm_shallow",
+        "#regional_ecology:ocean/warm_deep",
+        "#regional_ecology:ocean/tropical_shallow",
+        "#regional_ecology:ocean/tropical_deep"
+      ],
+      "exact_biomes": [
+        "minecraft:ocean",
+        "still_life:subtropical_shallow_ocean"
+      ]
+    },
+    "42": {
+      "name": "donkey",
+      "source": "minecraft:donkey",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/steppe",
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "still_life:semiarid_prairie"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna"
+      ]
+    },
+    "43": {
+      "name": "fox",
+      "source": "minecraft:fox",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/conifer",
+        "#regional_ecology:forest/cold_conifer",
+        "#regional_ecology:grassland/wooded"
+      ],
+      "exact_biomes": [
+        "minecraft:taiga",
+        "minecraft:snowy_taiga",
+        "still_life:taiga_highlands"
+      ],
+      "excluded_from_tags": [
+        "still_life:tropical_thorn_clearings"
+      ]
+    },
+    "44": {
+      "name": "horse",
+      "source": "minecraft:horse",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "still_life:prairie"
+      ],
+      "excluded_from_tags": [
+        "still_life:cacti_savanna",
+        "still_life:flooded_savanna",
+        "still_life:wooded_savanna"
+      ],
+      "detail": "Retain and deduplicate existing eligible natural entries. Preserve the native variant or structure route."
+    },
+    "45": {
+      "name": "panda",
+      "source": "minecraft:panda",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest"
+      ],
+      "exact_biomes": [
+        "minecraft:bamboo_jungle"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ]
+    },
+    "46": {
+      "name": "parrot",
+      "source": "minecraft:parrot",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest"
+      ],
+      "exact_biomes": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle",
+        "still_life:monsoon_forest"
+      ]
+    },
+    "47": {
+      "name": "polar_bear",
+      "source": "minecraft:polar_bear",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:shore/arctic",
+        "#regional_ecology:tundra/open",
+        "#regional_ecology:ocean/arctic_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:frozen_ocean",
+        "minecraft:snowy_plains",
+        "still_life:arctic_snowy_beach"
+      ]
+    },
+    "48": {
+      "name": "skeleton_horse",
+      "source": "minecraft:skeleton_horse",
+      "disposition": "preserve native or special route",
+      "detail": "Preserve the native skeleton-horse trap and installed spawn entries."
+    },
+    "49": {
+      "name": "turtle",
+      "source": "minecraft:turtle",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:shore/temperate",
+        "#regional_ecology:shore/warm",
+        "#regional_ecology:shore/tropical"
+      ],
+      "exact_biomes": [
+        "minecraft:beach",
+        "still_life:humid_temperate_beach",
+        "still_life:tropical_beach",
+        "minecraft:beach"
+      ]
+    },
+    "50": {
+      "name": "wolf",
+      "source": "minecraft:wolf",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/conifer",
+        "#regional_ecology:forest/cold_conifer",
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/birch_aspen"
+      ],
+      "exact_biomes": [
+        "minecraft:old_growth_pine_taiga",
+        "minecraft:grove",
+        "minecraft:sparse_jungle",
+        "minecraft:wooded_badlands",
+        "minecraft:forest",
+        "minecraft:old_growth_spruce_taiga",
+        "minecraft:grove",
+        "minecraft:taiga",
+        "minecraft:old_growth_pine_taiga",
+        "minecraft:savanna_plateau",
+        "minecraft:snowy_taiga"
+      ]
+    },
+    "51": {
+      "name": "bee",
+      "source": "minecraft:bee",
+      "disposition": "preserve native or special route",
+      "detail": "Nests and breeding remain the bee route."
+    },
+    "52": {
+      "name": "cat",
+      "source": "minecraft:cat",
+      "disposition": "preserve native or special route",
+      "detail": "Village and witch-hut spawn routes stay separate."
+    },
+    "53": {
+      "name": "ocelot",
+      "source": "minecraft:ocelot",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest"
+      ],
+      "exact_biomes": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle"
+      ]
+    },
+    "54": {
+      "name": "llama",
+      "source": "minecraft:llama",
+      "disposition": "retuned natural biome lists",
+      "ecology_tags": [
+        "#regional_ecology:upland/open",
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "minecraft:windswept_hills",
+        "minecraft:savanna_plateau"
+      ]
+    },
+    "55": {
+      "name": "trader_llama",
+      "source": "minecraft:trader_llama",
+      "disposition": "preserve native or special route",
+      "detail": "Wandering trader route."
+    },
+    "56": {
+      "name": "mule",
+      "source": "minecraft:mule",
+      "disposition": "preserve native or special route",
+      "detail": "Breeding route."
+    },
+    "57": {
+      "name": "sniffer",
+      "source": "minecraft:sniffer",
+      "disposition": "preserve native or special route",
+      "detail": "Egg and archaeology route."
+    },
+    "58": {
+      "name": "strider",
+      "source": "minecraft:strider",
+      "disposition": "preserve native or special route",
+      "detail": "Native Nether lava route."
+    },
+    "59": {
+      "name": "camel_husk",
+      "source": "No verified ID in installed 1.1.7.10 release",
+      "disposition": "preserve native or special route",
+      "detail": "Outside this snapshot"
+    },
+    "60": {
+      "name": "nautilus",
+      "source": "No verified ID in installed 1.1.7.10 release",
+      "disposition": "preserve native or special route",
+      "detail": "Outside this snapshot"
+    },
+    "61": {
+      "name": "crabbersdelight:crab",
+      "source": "crabbersdelight:crab",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:shore/temperate",
+        "#regional_ecology:shore/warm",
+        "#regional_ecology:shore/tropical",
+        "#regional_ecology:wetland/mangrove"
+      ],
+      "exact_biomes": [
+        "minecraft:beach",
+        "still_life:subtropical_beach",
+        "still_life:mangrove_marsh"
+      ]
+    },
+    "62": {
+      "name": "youkaisfeasts:tuna",
+      "source": "youkaisfeasts:tuna",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:ocean/temperate_deep",
+        "#regional_ecology:ocean/warm_deep",
+        "#regional_ecology:ocean/tropical_deep"
+      ],
+      "exact_biomes": [
+        "minecraft:deep_lukewarm_ocean",
+        "still_life:tropical_deep_ocean"
+      ]
+    },
+    "63": {
+      "name": "youkaisfeasts:deer",
+      "source": "youkaisfeasts:deer",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/birch_aspen",
+        "#regional_ecology:forest/cherry"
+      ],
+      "exact_biomes": [
+        "youkaisfeasts:animal_path",
+        "youkaisfeasts:sakura_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_swamp"
+      ]
+    },
+    "64": {
+      "name": "youkaisfeasts:boar",
+      "source": "youkaisfeasts:boar",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/warm_woodland",
+        "#regional_ecology:forest/tropical_dry"
+      ],
+      "exact_biomes": [
+        "youkaisfeasts:animal_path",
+        "youkaisfeasts:sakura_forest"
+      ]
+    },
+    "65": {
+      "name": "youkaisfeasts:crab",
+      "source": "youkaisfeasts:crab",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:river/temperate",
+        "#regional_ecology:river/warm",
+        "#regional_ecology:wetland/wooded",
+        "#regional_ecology:wetland/marsh_floodplain"
+      ],
+      "exact_biomes": [
+        "minecraft:swamp",
+        "still_life:temperate_swamp",
+        "still_life:floodplain"
+      ]
+    },
+    "66": {
+      "name": "youkaisfeasts:lamprey",
+      "source": "youkaisfeasts:lamprey",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:river/boreal",
+        "#regional_ecology:river/temperate",
+        "#regional_ecology:ocean/temperate_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:river",
+        "still_life:boreal_river"
+      ]
+    },
+    "67": {
+      "name": "Happy Ghast",
+      "source": "minecraft:happy_ghast",
+      "disposition": "preserve native or special route",
+      "detail": "Staged hydration and growth route."
+    },
+    "68": {
+      "name": "Copper Golem",
+      "source": "No verified ID in installed 1.1.7.10 release",
+      "disposition": "preserve native or special route",
+      "detail": "Outside this snapshot"
+    },
+    "69": {
+      "name": "Kaleidoscope Cookery: Caterpillar",
+      "source": "Kaleidoscope Cookery: Caterpillar",
+      "disposition": "unresolved, preserve installed behavior",
+      "detail": "Exact Cookery caterpillar route still requires verification."
+    },
+    "70": {
+      "name": "Kaleidoscope End: End Caterpillar",
+      "source": "Kaleidoscope End: End Caterpillar",
+      "disposition": "unresolved, preserve installed behavior",
+      "detail": "Exact End Caterpillar route still requires verification."
+    },
+    "71": {
+      "name": "Kaleidoscope Nether: Nether Caterpillar",
+      "source": "kaleidoscope_nether:nether_caterpillar",
+      "disposition": "preserve native or special route",
+      "detail": "Cultivated Nether wart harvest item."
+    },
+    "72": {
+      "name": "Cosy Critters",
+      "source": "No entity ID",
+      "disposition": "preserve native or special route",
+      "detail": "Cosy Critters is atmospheric."
+    },
+    "73": {
+      "name": "Marketplace NPCs / constructed utility mobs",
+      "source": "Registry ID pending or route label",
+      "disposition": "preserve native or special route",
+      "detail": "Village, constructed or event routes."
+    },
+    "74": {
+      "name": "Youkai mud crab variant",
+      "source": "Registry ID pending or route label",
+      "disposition": "unresolved, preserve installed behavior",
+      "detail": "Variant of the existing Youkai crab; no second registered entity established."
+    },
+    "75": {
+      "name": "Large yellow croaker",
+      "source": "kaleidoscope_chinesefood:yellow_croaker",
+      "disposition": "retuned native modifier",
+      "ecology_tags": [
+        "#regional_ecology:ocean/temperate_shallow",
+        "#regional_ecology:ocean/warm_shallow"
+      ],
+      "exact_biomes": [
+        "minecraft:ocean",
+        "minecraft:cold_ocean",
+        "minecraft:lukewarm_ocean",
+        "still_life:temperate_shallow_ocean",
+        "still_life:subtropical_shallow_ocean"
+      ]
+    },
+    "76": {
+      "name": "Starcaught Fish",
+      "source": "starcatcher:fish",
+      "disposition": "preserve native or special route",
+      "detail": "Native Starcatcher catches and their 268 audited definitions keep their distinct restrictions."
+    },
+    "77": {
+      "name": "Nautilus Golem",
+      "source": "dustydecorations:nautilus_golem",
+      "disposition": "preserve native or special route",
+      "detail": "No verified natural modifier."
+    }
+  },
+  "crops": {
+    "2": {
+      "name": "Palm / coconut tree",
+      "source": "crabbersdelight:add_tree_palm",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:shore/warm",
+        "#regional_ecology:shore/tropical"
+      ],
+      "exact_biomes": [
+        "still_life:subtropical_beach",
+        "still_life:tropical_beach"
+      ]
+    },
+    "3": {
+      "name": "Corn",
+      "source": "culturaldelights:add_corn",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/wooded",
+        "#regional_ecology:grassland/savanna"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "still_life:prairie",
+        "still_life:grassland_savanna"
+      ],
+      "excluded_from_tags": [
+        "still_life:cold_taiga_clearings",
+        "still_life:flooded_savanna",
+        "still_life:marl_prairie",
+        "still_life:wooded_boreal_fields"
+      ],
+      "placement_attempt": "1 in 20 (was 1 in 32)"
+    },
+    "4": {
+      "name": "Cucumber",
+      "source": "culturaldelights:add_cucumber",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:wetland/wooded",
+        "#regional_ecology:wetland/mangrove",
+        "#regional_ecology:wetland/tropical",
+        "#regional_ecology:river/warm"
+      ],
+      "exact_biomes": [
+        "minecraft:swamp",
+        "minecraft:mangrove_swamp",
+        "still_life:temperate_swamp"
+      ],
+      "placement_attempt": "1 in 20 (was 1 in 32)"
+    },
+    "5": {
+      "name": "Eggplant wild source",
+      "source": "culturaldelights:add_eggplant",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:forest/tropical_dry"
+      ],
+      "exact_biomes": [
+        "minecraft:sparse_jungle",
+        "still_life:monsoon_forest",
+        "still_life:tropical_deciduous_rainforest"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ],
+      "placement_attempt": "1 in 24 (was 1 in 32)"
+    },
+    "6": {
+      "name": "Avocado",
+      "source": "culturaldelights:add_tree_avocado",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:forest/warm_woodland"
+      ],
+      "exact_biomes": [
+        "minecraft:jungle",
+        "still_life:evergreen_tropical_rainforest",
+        "still_life:humid_subtropical_woodlands"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ]
+    },
+    "7": {
+      "name": "Beetroot",
+      "source": "farmersdelight:wild_beetroots",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:shore/temperate",
+        "#regional_ecology:shore/warm"
+      ],
+      "exact_biomes": [
+        "minecraft:beach",
+        "still_life:temperate_beach"
+      ],
+      "excluded_from_tags": [
+        "minecraft:stony_shore"
+      ],
+      "placement_attempt": "1 in 24 (was 1 in 30)"
+    },
+    "8": {
+      "name": "Cabbage",
+      "source": "farmersdelight:wild_cabbages",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:shore/temperate",
+        "#regional_ecology:shore/warm"
+      ],
+      "exact_biomes": [
+        "minecraft:beach",
+        "still_life:humid_temperate_beach",
+        "still_life:warm_temperate_beach"
+      ],
+      "placement_attempt": "1 in 24 (was 1 in 30)"
+    },
+    "9": {
+      "name": "Carrot",
+      "source": "farmersdelight:wild_carrots",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/meadow",
+        "#regional_ecology:forest/temperate"
+      ],
+      "exact_biomes": [
+        "minecraft:meadow",
+        "still_life:montane_meadows"
+      ],
+      "placement_attempt": "1 in 55 (was 1 in 120)"
+    },
+    "10": {
+      "name": "Onion",
+      "source": "farmersdelight:wild_onions",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/wooded",
+        "#regional_ecology:grassland/meadow"
+      ],
+      "exact_biomes": [
+        "still_life:wooded_prairie",
+        "still_life:mixed_wood_plains"
+      ],
+      "excluded_from_tags": [
+        "still_life:cold_taiga_clearings",
+        "still_life:wooded_boreal_fields"
+      ],
+      "placement_attempt": "1 in 55 (was 1 in 120)"
+    },
+    "11": {
+      "name": "Potato",
+      "source": "farmersdelight:wild_potatoes",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/cold_steppe",
+        "#regional_ecology:forest/cold_conifer",
+        "#regional_ecology:upland/open",
+        "#regional_ecology:grassland/meadow"
+      ],
+      "exact_biomes": [
+        "still_life:boreal_fields",
+        "still_life:wooded_boreal_fields",
+        "still_life:cold_steppe"
+      ],
+      "placement_attempt": "1 in 48 (was 1 in 100)",
+      "detail": "Widened the upper biome temperature bound from 0.3 to 0.65 so the installed boreal fields, cool conifer biomes, and cool steppe margins can receive patches. Ground and underground checks are retained."
+    },
+    "12": {
+      "name": "Rice",
+      "source": "farmersdelight:wild_rice",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:wetland/marsh_floodplain",
+        "#regional_ecology:wetland/wooded",
+        "#regional_ecology:wetland/tropical",
+        "#regional_ecology:river/temperate",
+        "#regional_ecology:river/warm",
+        "#regional_ecology:river/tropical"
+      ],
+      "exact_biomes": [
+        "still_life:mediterranean_marsh",
+        "still_life:floodplain",
+        "still_life:tropical_wetlands"
+      ],
+      "placement_attempt": "1 in 16 (was 1 in 20)"
+    },
+    "13": {
+      "name": "Tomato",
+      "source": "farmersdelight:wild_tomatoes",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:forest/tropical_dry",
+        "#regional_ecology:scrub/mediterranean",
+        "#regional_ecology:forest/warm_woodland"
+      ],
+      "exact_biomes": [
+        "still_life:grassland_savanna",
+        "still_life:tropical_thorn_clearings",
+        "still_life:mediterranean_shrubland"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_savanna"
+      ],
+      "placement_attempt": "1 in 48 (was 1 in 100)"
+    },
+    "14": {
+      "name": "Brown mushroom colony",
+      "source": "farmersdelight:brown_mushroom_colony",
+      "disposition": "preserve native or special route",
+      "detail": "Confirmed native patch requires mycelium. Preserve the established mushroom-island route."
+    },
+    "15": {
+      "name": "Red mushroom colony",
+      "source": "farmersdelight:red_mushroom_colony",
+      "disposition": "preserve native or special route",
+      "detail": "Confirmed native patch requires mycelium. Preserve the established mushroom-island route."
+    },
+    "16": {
+      "name": "Red bean",
+      "source": "youkaisfeasts:redbean",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:forest/birch_aspen",
+        "#regional_ecology:grassland/meadow",
+        "#regional_ecology:forest/cherry"
+      ],
+      "exact_biomes": [
+        "youkaisfeasts:sakura_birch_forest",
+        "youkaisfeasts:sakura_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_swamp"
+      ]
+    },
+    "17": {
+      "name": "Soybean",
+      "source": "youkaisfeasts:soybean",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:forest/dark",
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:wetland/wooded"
+      ],
+      "exact_biomes": [
+        "minecraft:dark_forest",
+        "minecraft:sparse_jungle",
+        "youkaisfeasts:sakura_forest"
+      ]
+    },
+    "18": {
+      "name": "Udumbara",
+      "source": "youkaisfeasts:udumbara",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:wetland/wooded",
+        "#regional_ecology:wetland/tropical"
+      ],
+      "exact_biomes": [
+        "minecraft:swamp",
+        "still_life:bayou"
+      ]
+    },
+    "19": {
+      "name": "Red grape",
+      "source": "youkaisfeasts:red_grape",
+      "disposition": "extended native grape selectors",
+      "ecology_tags": [
+        "#regional_ecology:forest/temperate",
+        "#regional_ecology:forest/warm_woodland"
+      ],
+      "exact_biomes": [
+        "still_life:warm_temperate_woodlands",
+        "still_life:mediterranean_forest"
+      ]
+    },
+    "20": {
+      "name": "Black grape",
+      "source": "youkaisfeasts:black_grape",
+      "disposition": "extended native grape selectors",
+      "ecology_tags": [
+        "#regional_ecology:forest/conifer"
+      ],
+      "exact_biomes": [
+        "minecraft:taiga",
+        "still_life:coniferous_woodlands"
+      ]
+    },
+    "21": {
+      "name": "White grape",
+      "source": "youkaisfeasts:white_grape",
+      "disposition": "extended native grape selectors",
+      "ecology_tags": [
+        "#regional_ecology:forest/birch_aspen",
+        "#regional_ecology:grassland/meadow"
+      ],
+      "exact_biomes": [
+        "minecraft:birch_forest",
+        "minecraft:flower_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:aspen_swamp"
+      ]
+    },
+    "22": {
+      "name": "Youkai tea",
+      "source": "youkaisfeasts:tea",
+      "disposition": "retuned wild patch",
+      "ecology_tags": [
+        "#regional_ecology:grassland/meadow",
+        "#regional_ecology:forest/cherry",
+        "#regional_ecology:upland/wooded"
+      ],
+      "exact_biomes": [
+        "minecraft:cherry_grove",
+        "minecraft:flower_forest",
+        "still_life:blooming_montane_meadows"
+      ]
+    },
+    "23": {
+      "name": "Youkai legacy cucumber",
+      "source": "youkaisfeasts:cucumber",
+      "disposition": "preserve native or special route",
+      "detail": "Existing conditional retirement preserved, with legacy cucumber seed and item conversions."
+    },
+    "24": {
+      "name": "Beach shell material",
+      "source": "crabbersdelight:add_seashells",
+      "disposition": "preserve native or special route",
+      "detail": "Shells are a separate shoreline material route."
+    },
+    "25": {
+      "name": "Submerged shell material",
+      "source": "crabbersdelight:add_seashells_underwater",
+      "disposition": "preserve native or special route",
+      "detail": "Shells are a separate submerged material route."
+    },
+    "26": {
+      "name": "Wheat entry seed",
+      "source": "minecraft:wheat",
+      "disposition": "preserve native or special route",
+      "detail": "Native grass and village seeds; no wild wheat patch added."
+    },
+    "27": {
+      "name": "Pumpkin patch",
+      "source": "minecraft:pumpkin",
+      "disposition": "verified vanilla fallback",
+      "ecology_tags": [
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:grassland/wooded",
+        "#regional_ecology:forest/temperate"
+      ],
+      "exact_biomes": [
+        "minecraft:plains",
+        "still_life:wooded_prairie"
+      ],
+      "placement_attempt": "1 in 120 for fallback",
+      "detail": "Native patches remain and suppress the fallback. Native pumpkin attempts also use 1 in 120."
+    },
+    "28": {
+      "name": "Melon patch",
+      "source": "minecraft:melon",
+      "disposition": "verified vanilla fallback",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest"
+      ],
+      "exact_biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ],
+      "placement_attempt": "1 in 14 for fallback",
+      "detail": "Native patches remain and suppress the fallback."
+    },
+    "29": {
+      "name": "Sweet berry bush",
+      "source": "minecraft:sweet_berries",
+      "disposition": "verified vanilla fallback",
+      "ecology_tags": [
+        "#regional_ecology:forest/conifer",
+        "#regional_ecology:forest/cold_conifer"
+      ],
+      "exact_biomes": [
+        "minecraft:taiga",
+        "minecraft:snowy_taiga",
+        "still_life:taiga_highlands"
+      ],
+      "placement_attempt": "1 in 32 for fallback",
+      "detail": "Native patches remain and suppress the fallback."
+    },
+    "30": {
+      "name": "Glow berry cave vines",
+      "source": "minecraft:glow_berries",
+      "disposition": "preserve native or special route",
+      "detail": "Native lush-cave ceiling route."
+    },
+    "31": {
+      "name": "Apple from leaves",
+      "source": "minecraft:apple",
+      "disposition": "preserve native or special route",
+      "detail": "Apples remain native leaf drops and orchard produce."
+    },
+    "32": {
+      "name": "Sugar cane",
+      "source": "minecraft:sugar_cane",
+      "disposition": "verified vanilla fallback",
+      "ecology_tags": [
+        "#regional_ecology:river/temperate",
+        "#regional_ecology:river/warm",
+        "#regional_ecology:river/tropical",
+        "#regional_ecology:wetland/marsh_floodplain"
+      ],
+      "exact_biomes": [
+        "minecraft:river",
+        "still_life:warm_temperate_river"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_grasslands",
+        "still_life:flooded_prairie"
+      ],
+      "placement_attempt": "1 in 16 for fallback",
+      "detail": "Native patches remain and suppress the fallback."
+    },
+    "33": {
+      "name": "Cactus",
+      "source": "minecraft:cactus",
+      "disposition": "verified vanilla fallback",
+      "ecology_tags": [
+        "#regional_ecology:desert/hot",
+        "#regional_ecology:scrub/xeric"
+      ],
+      "exact_biomes": [
+        "minecraft:desert",
+        "still_life:arid_desert",
+        "still_life:yucca_scrubland"
+      ],
+      "placement_attempt": "1 in 12 for fallback",
+      "detail": "Native patches remain and suppress the fallback."
+    },
+    "34": {
+      "name": "Bamboo stand",
+      "source": "minecraft:bamboo",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native jungle bamboo and associated vegetation."
+    },
+    "35": {
+      "name": "Cocoa",
+      "source": "minecraft:cocoa_beans",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native placement on jungle trunks."
+    },
+    "36": {
+      "name": "Kelp",
+      "source": "minecraft:kelp",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native and Still Life kelp beds with depth and substrate gates."
+    },
+    "37": {
+      "name": "Vanilla brown mushroom",
+      "source": "minecraft:brown_mushroom",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native small and giant mushrooms and mixed vegetation."
+    },
+    "38": {
+      "name": "Vanilla red mushroom",
+      "source": "minecraft:red_mushroom",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native small and giant mushrooms and mixed vegetation."
+    },
+    "39": {
+      "name": "Dandelion / flower ingredients",
+      "source": "minecraft:dandelion",
+      "disposition": "preserve native or special route",
+      "detail": "Keep mixed flower features intact."
+    },
+    "40": {
+      "name": "Legacy paddy rice",
+      "source": "kaleidoscope_cookery:wild_rice",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:wetland/marsh_floodplain",
+        "#regional_ecology:river/warm",
+        "#regional_ecology:wetland/tropical"
+      ],
+      "exact_biomes": [
+        "still_life:floodplain",
+        "still_life:tropical_wetlands"
+      ],
+      "detail": "Existing grass and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "41": {
+      "name": "Legacy tomato",
+      "source": "kaleidoscope_cookery:tomato_seed",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:scrub/mediterranean"
+      ],
+      "exact_biomes": [
+        "still_life:grassland_savanna",
+        "still_life:mediterranean_shrubland"
+      ],
+      "detail": "Existing grass and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "42": {
+      "name": "Chili",
+      "source": "kaleidoscope_cookery:chili_seed",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_dry",
+        "#regional_ecology:grassland/savanna",
+        "#regional_ecology:scrub/mediterranean"
+      ],
+      "exact_biomes": [
+        "still_life:tropical_thorn_clearings",
+        "still_life:wooded_savanna"
+      ],
+      "detail": "Existing grass and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "43": {
+      "name": "Lettuce",
+      "source": "kaleidoscope_cookery:lettuce_seed",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:grassland/meadow",
+        "#regional_ecology:grassland/prairie",
+        "#regional_ecology:forest/birch_aspen"
+      ],
+      "exact_biomes": [
+        "minecraft:meadow",
+        "still_life:aspen_parkland"
+      ],
+      "detail": "Existing grass and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "44": {
+      "name": "Kaleidoscope tea",
+      "source": "kaleidoscope_cookery:tea_seed",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:upland/wooded",
+        "#regional_ecology:forest/warm_woodland"
+      ],
+      "exact_biomes": [
+        "still_life:mediterranean_wooded_highlands",
+        "still_life:humid_subtropical_woodlands"
+      ],
+      "detail": "Existing grass and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "45": {
+      "name": "Legacy Chinese Food eggplant",
+      "source": "kaleidoscope_chinesefood:eggplant_seed",
+      "disposition": "regional preference on native grass loot",
+      "ecology_tags": [
+        "#regional_ecology:forest/tropical_rainforest",
+        "#regional_ecology:forest/tropical_dry"
+      ],
+      "exact_biomes": [
+        "minecraft:sparse_jungle",
+        "still_life:monsoon_forest"
+      ],
+      "excluded_from_tags": [
+        "still_life:flooded_tropical_deciduous_rainforest"
+      ],
+      "detail": "Existing grass, tool and straw-hat checks remain. Added a second chance in the preferred habitats."
+    },
+    "46": {
+      "name": "Soul Pepper",
+      "source": "kaleidoscope_nether:soul_pepper",
+      "disposition": "preserve native or special route",
+      "detail": "Installed crop and harvest traced; retain the native dimension, loot, or cultivation route."
+    },
+    "47": {
+      "name": "Dream Berries",
+      "source": "kaleidoscope_end:dream_berry",
+      "disposition": "preserve native or special route",
+      "detail": "Installed End feature and loot traced; retain the native dimension, loot, or cultivation route."
+    },
+    "48": {
+      "name": "Ender Mint",
+      "source": "kaleidoscope_end:ender_mint",
+      "disposition": "preserve native or special route",
+      "detail": "Installed End feature and loot traced; retain the native dimension, loot, or cultivation route."
+    },
+    "49": {
+      "name": "Chorus fruit",
+      "source": "minecraft:chorus_fruit",
+      "disposition": "preserve native or special route",
+      "detail": "Native route; effective owner audit; retain the native dimension, loot, or cultivation route."
+    },
+    "50": {
+      "name": "Nether wart",
+      "source": "minecraft:nether_wart",
+      "disposition": "preserve native or special route",
+      "detail": "Native route; effective owner audit; retain the native dimension, loot, or cultivation route."
+    },
+    "51": {
+      "name": "Crimson fungus",
+      "source": "minecraft:crimson_fungus",
+      "disposition": "preserve native or special route",
+      "detail": "Native route; effective owner audit; retain the native dimension, loot, or cultivation route."
+    },
+    "52": {
+      "name": "Warped fungus",
+      "source": "minecraft:warped_fungus",
+      "disposition": "preserve native or special route",
+      "detail": "Native route; effective owner audit; retain the native dimension, loot, or cultivation route."
+    },
+    "53": {
+      "name": "Sea pickle",
+      "source": "minecraft:sea_pickle",
+      "disposition": "preserve native or special route",
+      "detail": "Keep the native coral substrate route."
+    },
+    "54": {
+      "name": "Vines / attached plant support",
+      "source": "minecraft:vine",
+      "disposition": "preserve native or special route",
+      "detail": "Keep native attachment checks."
+    },
+    "55": {
+      "name": "Firefly bush",
+      "source": "minecraft:firefly_bush",
+      "disposition": "preserve native or special route",
+      "detail": "Keep Backport and Still Life vegetation behavior."
+    },
+    "56": {
+      "name": "Cactus flowers, bushes, leaf litter and wildflowers",
+      "source": "Vanilla Backport: other vegetation",
+      "disposition": "preserve native or special route",
+      "detail": "Decorative and host-plant Backport routes stay native."
+    },
+    "57": {
+      "name": "Flora and potentially edible plant routes",
+      "source": "Still Life / Serene Shrubbery",
+      "disposition": "preserve native or special route",
+      "detail": "Preserve mixed Still Life and Serene Shrubbery vegetation."
+    },
+    "58": {
+      "name": "Flower density pass",
+      "source": "Dense Flower",
+      "disposition": "preserve native or special route",
+      "detail": "Client appearance only."
+    },
+    "59": {
+      "name": "Village food crops and compost routes",
+      "source": "Farmer’s Delight / villages",
+      "disposition": "preserve native or special route",
+      "detail": "Preserve village sources and their config."
+    },
+    "60": {
+      "name": "Cultivation and seasonal gates",
+      "source": "Vanilla Backport / Ecliptic Seasons",
+      "disposition": "preserve native or special route",
+      "detail": "Keep existing cultivation and seasonal rules."
+    },
+    "61": {
+      "name": "Tavern wild grapevine",
+      "source": "kaleidoscope_tavern:wild_grapevine",
+      "disposition": "unresolved, preserve installed behavior",
+      "detail": "The effective Tavern tree-decorator attachment is still unobserved."
+    },
+    "62": {
+      "name": "regular_grape (Tavern)",
+      "source": "kaleidoscope_tavern:grape_crop",
+      "disposition": "preserve native or special route",
+      "detail": "Installed trellis routes traced; retain the native dimension, loot, or cultivation route."
+    },
+    "63": {
+      "name": "ice_grape (Tavern)",
+      "source": "kaleidoscope_tavern:ice_grape_crop",
+      "disposition": "preserve native or special route",
+      "detail": "Installed trellis routes traced; retain the native dimension, loot, or cultivation route."
+    },
+    "64": {
+      "name": "gold_grape (Tavern)",
+      "source": "kaleidoscope_tavern:gold_grape_crop",
+      "disposition": "preserve native or special route",
+      "detail": "Installed trellis routes traced; retain the native dimension, loot, or cultivation route."
+    },
+    "65": {
+      "name": "Poisonous Fruit",
+      "source": "kaleidoscope_nether:poisonous_fruit",
+      "disposition": "preserve native or special route",
+      "detail": "Installed Nether route traced; retain the native dimension, loot, or cultivation route."
+    },
+    "66": {
+      "name": "Warped Fruit",
+      "source": "kaleidoscope_nether:twisting_cave_vines",
+      "disposition": "preserve native or special route",
+      "detail": "Installed Nether route traced; retain the native dimension, loot, or cultivation route."
+    },
+    "67": {
+      "name": "Crimson Fruit",
+      "source": "kaleidoscope_nether:weeping_cave_vines",
+      "disposition": "preserve native or special route",
+      "detail": "Installed Nether route traced; retain the native dimension, loot, or cultivation route."
+    },
+    "68": {
+      "name": "Pitcher plant",
+      "source": "minecraft:pitcher_plant",
+      "disposition": "preserve native or special route",
+      "detail": "Native sniffer digging route."
+    },
+    "69": {
+      "name": "Chorus Seed",
+      "source": "kaleidoscope_end:chorus_seed",
+      "disposition": "preserve native or special route",
+      "detail": "Installed harvest route traced; retain the native dimension, loot, or cultivation route."
+    }
+  }
+}

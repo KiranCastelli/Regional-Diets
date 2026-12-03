@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/meadow",
+    "#regional_ecology:forest/cherry",
+    "#regional_ecology:upland/wooded",
+    {
+      "id": "minecraft:cherry_grove",
+      "required": false
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:blooming_montane_meadows",
+      "required": false
+    }
+  ]
+}

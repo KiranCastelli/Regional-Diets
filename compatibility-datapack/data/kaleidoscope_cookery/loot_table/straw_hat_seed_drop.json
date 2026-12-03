@@ -1,0 +1,334 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:location_check",
+                      "predicate": {
+                        "biomes": "#regional_diets:seeds/kaleidoscope_cookery/tomato_seed"
+                      }
+                    },
+                    {
+                      "chance": 0.125,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "kaleidoscope_cookery:tomato_seed"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:location_check",
+                      "predicate": {
+                        "biomes": "#regional_diets:seeds/kaleidoscope_cookery/chili_seed"
+                      }
+                    },
+                    {
+                      "chance": 0.125,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "kaleidoscope_cookery:chili_seed"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:location_check",
+                      "predicate": {
+                        "biomes": "#regional_diets:seeds/kaleidoscope_cookery/lettuce_seed"
+                      }
+                    },
+                    {
+                      "chance": 0.125,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "kaleidoscope_cookery:lettuce_seed"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:location_check",
+                      "predicate": {
+                        "biomes": "#regional_diets:seeds/kaleidoscope_cookery/wild_rice"
+                      }
+                    },
+                    {
+                      "chance": 0.125,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "kaleidoscope_cookery:wild_rice"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:location_check",
+                      "predicate": {
+                        "biomes": "#regional_diets:seeds/kaleidoscope_cookery/tea_seed"
+                      }
+                    },
+                    {
+                      "chance": 0.125,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "kaleidoscope_cookery:tea_seed"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.02,
+              "condition": "minecraft:random_chance"
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "minecraft:beetroot_seeds"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.02,
+              "condition": "minecraft:random_chance"
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "minecraft:pumpkin_seeds"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.02,
+              "condition": "minecraft:random_chance"
+            },
+            {
+              "condition": "kaleidoscope_cookery:advance_block_match_tool",
+              "predicate": {
+                "items": "#kaleidoscope_cookery:straw_hat"
+              },
+              "slot": "head"
+            }
+          ],
+          "functions": [
+            {
+              "enchantment": "minecraft:fortune",
+              "formula": "minecraft:uniform_bonus_count",
+              "function": "minecraft:apply_bonus",
+              "parameters": {
+                "bonusMultiplier": 2
+              }
+            }
+          ],
+          "name": "minecraft:melon_seeds"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "kaleidoscope_cookery:straw_hat_seed_drop",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

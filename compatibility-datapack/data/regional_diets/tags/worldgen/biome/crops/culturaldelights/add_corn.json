@@ -1,0 +1,38 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:grassland/wooded",
+    "#regional_ecology:grassland/savanna",
+    {
+      "id": "minecraft:plains",
+      "required": false
+    },
+    {
+      "id": "still_life:grassland_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:prairie",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:cold_taiga_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:flooded_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:marl_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_boreal_fields",
+      "required": false
+    }
+  ]
+}

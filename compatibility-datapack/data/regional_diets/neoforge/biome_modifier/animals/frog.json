@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/frog",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:frog",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 5
+  }
+}

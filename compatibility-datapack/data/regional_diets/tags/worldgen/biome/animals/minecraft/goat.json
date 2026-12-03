@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:upland/alpine",
+    "#regional_ecology:upland/snowy",
+    {
+      "id": "minecraft:jagged_peaks",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_slopes",
+      "required": false
+    },
+    {
+      "id": "still_life:snowy_peaks",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:arctic_glacier",
+      "required": false
+    },
+    {
+      "id": "still_life:glacial_basin",
+      "required": false
+    }
+  ]
+}

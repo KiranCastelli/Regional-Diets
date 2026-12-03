@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:shore/temperate",
+    "#regional_ecology:shore/warm",
+    {
+      "id": "minecraft:beach",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_beach",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "minecraft:stony_shore",
+      "required": false
+    }
+  ]
+}

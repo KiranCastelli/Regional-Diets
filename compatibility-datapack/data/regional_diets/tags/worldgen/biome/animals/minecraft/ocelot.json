@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/tropical_rainforest",
+    {
+      "id": "minecraft:bamboo_jungle",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle",
+      "required": false
+    }
+  ]
+}

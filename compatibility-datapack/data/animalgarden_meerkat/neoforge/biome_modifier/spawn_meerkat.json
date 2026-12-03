@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_meerkat/meerkat",
+  "spawners": [
+    {
+      "type": "animalgarden_meerkat:meerkat",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_meerkat"
+    }
+  ]
+}

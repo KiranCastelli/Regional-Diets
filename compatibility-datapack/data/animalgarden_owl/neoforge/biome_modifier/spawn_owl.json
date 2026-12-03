@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_owl/owl",
+  "spawners": [
+    {
+      "type": "animalgarden_owl:owl",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_owl"
+    }
+  ]
+}

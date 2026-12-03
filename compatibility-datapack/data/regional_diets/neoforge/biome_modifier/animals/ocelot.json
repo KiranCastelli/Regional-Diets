@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/ocelot",
+  "category": "monster",
+  "fallback": {
+    "type": "minecraft:ocelot",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

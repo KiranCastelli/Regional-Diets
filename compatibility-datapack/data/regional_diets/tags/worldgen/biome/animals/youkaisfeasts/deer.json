@@ -7,6 +7,16 @@
     {
       "id": "youkaisfeasts:animal_path",
       "required": false
+    },
+    {
+      "id": "youkaisfeasts:sakura_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
     }
   ]
 }

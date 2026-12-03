@@ -1,0 +1,12 @@
+{
+  "type": "farmersdelight:add_features_by_filter",
+  "allowed_biomes": "#regional_diets:crops/farmersdelight/wild_cabbages",
+  "features": "farmersdelight:patch_wild_cabbages",
+  "step": "vegetal_decoration",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

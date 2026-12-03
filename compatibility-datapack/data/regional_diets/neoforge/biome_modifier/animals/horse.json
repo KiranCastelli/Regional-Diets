@@ -1,0 +1,13 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/horse",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:horse",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 6
+  },
+  "add_missing": false
+}

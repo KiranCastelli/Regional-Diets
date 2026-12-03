@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/tropical_rainforest",
+    "#regional_ecology:forest/warm_woodland",
+    {
+      "id": "minecraft:jungle",
+      "required": false
+    },
+    {
+      "id": "still_life:evergreen_tropical_rainforest",
+      "required": false
+    },
+    {
+      "id": "still_life:humid_subtropical_woodlands",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:flooded_tropical_deciduous_rainforest",
+      "required": false
+    }
+  ]
+}

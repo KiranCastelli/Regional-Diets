@@ -1,8 +1,30 @@
 {
   "replace": false,
   "values": [
-    "#regional_ecology:forest/temperate",
     "#regional_ecology:grassland/wooded",
-    "#regional_ecology:forest/tropical_dry"
+    "#regional_ecology:forest/tropical_dry",
+    "#regional_ecology:forest/temperate",
+    {
+      "id": "minecraft:forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:sparse_jungle",
+      "required": false
+    },
+    {
+      "id": "still_life:warm_temperate_clearings",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:cold_taiga_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_boreal_fields",
+      "required": false
+    }
   ]
 }

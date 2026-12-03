@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:desert/hot",
+    "#regional_ecology:scrub/xeric",
+    {
+      "id": "minecraft:desert",
+      "required": false
+    },
+    {
+      "id": "still_life:arid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:yucca_scrubland",
+      "required": false
+    }
+  ]
+}

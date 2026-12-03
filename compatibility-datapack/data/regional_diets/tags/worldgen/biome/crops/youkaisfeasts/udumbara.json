@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:wetland/wooded",
+    "#regional_ecology:wetland/tropical",
+    {
+      "id": "minecraft:swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:bayou",
+      "required": false
+    }
+  ]
+}

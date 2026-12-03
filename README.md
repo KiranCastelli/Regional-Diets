@@ -28,3 +28,5 @@ Phase 3 adds fixed Overworld cells. Use `/regionaldiet region`, `/regionaldiet r
 Once per second the mod checks already loaded chunks in a 3 × 3 chunk area around each Overworld player. It saves four surface biome observations per sampled chunk in `data/regional_diets_coverage.dat` inside the world. A cell is sufficiently observed once at least 25% of its possible sample positions have been recorded. Other dimensions report that regional cells are unavailable.
 
 Phases 4–6 add [regional ecology composition, natural animal distribution, and canonical wild crops](docs/phases-4-to-6.md).
+
+[Spawn balance in 0.6.1](docs/spawn-balance.md) details the expanded animal rules, current crop habitats, and how the profile ZIP works alongside the Still Life Animal Garden overlay.

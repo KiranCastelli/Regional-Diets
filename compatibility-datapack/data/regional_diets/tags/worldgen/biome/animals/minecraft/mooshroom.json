@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:island/mushroom",
+    {
+      "id": "minecraft:mushroom_fields",
+      "required": false
+    }
+  ]
+}

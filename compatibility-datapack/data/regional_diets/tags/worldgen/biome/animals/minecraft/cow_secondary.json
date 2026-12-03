@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/temperate",
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    }
+  ]
+}

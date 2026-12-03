@@ -1,0 +1,9 @@
+{
+  "type": "regional_diets:wild_feature_fallback",
+  "habitat": "#regional_diets:crops/minecraft/pumpkin",
+  "native_features": [
+    "minecraft:patch_pumpkin"
+  ],
+  "fallback": "regional_diets:crops/pumpkin",
+  "step": "vegetal_decoration"
+}

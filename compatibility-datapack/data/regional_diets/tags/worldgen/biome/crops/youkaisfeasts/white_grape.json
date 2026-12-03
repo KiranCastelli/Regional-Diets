@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/birch_aspen",
+    "#regional_ecology:grassland/meadow",
+    {
+      "id": "minecraft:birch_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    }
+  ]
+}

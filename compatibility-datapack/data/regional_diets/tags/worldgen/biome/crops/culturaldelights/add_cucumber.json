@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:wetland/wooded",
+    "#regional_ecology:wetland/mangrove",
+    "#regional_ecology:wetland/tropical",
+    "#regional_ecology:river/warm",
+    {
+      "id": "minecraft:mangrove_swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_swamp",
+      "required": false
+    }
+  ]
+}

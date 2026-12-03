@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/fox",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:fox",
+    "weight": 4,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

@@ -8,5 +8,9 @@
     "weight": 10,
     "minCount": 4,
     "maxCount": 4
+  },
+  "secondary": {
+    "biomes": "#regional_diets:animals/minecraft/chicken_secondary",
+    "weight": 4
   }
 }

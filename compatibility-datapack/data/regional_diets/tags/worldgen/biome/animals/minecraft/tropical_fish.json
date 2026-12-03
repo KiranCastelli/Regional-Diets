@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/warm_shallow",
+    "#regional_ecology:ocean/tropical_shallow",
+    {
+      "id": "minecraft:lush_caves",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/warm_woodland",
+    "#regional_ecology:grassland/savanna",
+    {
+      "id": "still_life:humid_subtropical_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:warm_temperate_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_savanna",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:cacti_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:flooded_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:grassland_savanna",
+      "required": false
+    }
+  ]
+}

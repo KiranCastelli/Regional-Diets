@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:wetland/marsh_floodplain",
+    "#regional_ecology:wetland/wooded",
+    "#regional_ecology:wetland/tropical",
+    "#regional_ecology:river/temperate",
+    "#regional_ecology:river/warm",
+    "#regional_ecology:river/tropical",
+    {
+      "id": "still_life:floodplain",
+      "required": false
+    },
+    {
+      "id": "still_life:mediterranean_marsh",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_wetlands",
+      "required": false
+    }
+  ]
+}

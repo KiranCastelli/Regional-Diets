@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/cold_steppe",
+    "#regional_ecology:forest/cold_conifer",
+    "#regional_ecology:upland/open",
+    "#regional_ecology:grassland/meadow",
+    {
+      "id": "still_life:boreal_fields",
+      "required": false
+    },
+    {
+      "id": "still_life:cold_steppe",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_boreal_fields",
+      "required": false
+    }
+  ]
+}

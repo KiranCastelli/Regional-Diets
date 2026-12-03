@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:desert/hot",
+    "#regional_ecology:scrub/xeric",
+    {
+      "id": "minecraft:desert",
+      "required": false
+    },
+    {
+      "id": "still_life:blooming_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:semiarid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:yucca_scrubland",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "minecraft:badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:eroded_badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "required": false
+    }
+  ]
+}

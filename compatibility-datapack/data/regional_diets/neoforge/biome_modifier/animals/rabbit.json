@@ -8,5 +8,9 @@
     "weight": 12,
     "minCount": 2,
     "maxCount": 3
+  },
+  "secondary": {
+    "biomes": "#regional_diets:animals/minecraft/rabbit_secondary",
+    "weight": 3
   }
 }

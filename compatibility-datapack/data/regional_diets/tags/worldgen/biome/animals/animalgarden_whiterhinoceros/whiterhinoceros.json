@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/savanna",
+    {
+      "id": "minecraft:savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:grassland_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:humid_savanna",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:cacti_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:flooded_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:tropical_thorn_clearings",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/meadow",
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:forest/birch_aspen",
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_parkland",
+      "required": false
+    }
+  ]
+}

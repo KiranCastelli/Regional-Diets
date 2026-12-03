@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:shore/arctic",
+    "#regional_ecology:tundra/open",
+    "#regional_ecology:ocean/arctic_shallow",
+    {
+      "id": "minecraft:frozen_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_plains",
+      "required": false
+    },
+    {
+      "id": "still_life:arctic_snowy_beach",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/llama",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:llama",
+    "weight": 5,
+    "minCount": 4,
+    "maxCount": 6
+  }
+}

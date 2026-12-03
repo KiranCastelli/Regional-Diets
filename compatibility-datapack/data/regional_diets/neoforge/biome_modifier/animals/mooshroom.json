@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/mooshroom",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:mooshroom",
+    "weight": 8,
+    "minCount": 4,
+    "maxCount": 8
+  }
+}

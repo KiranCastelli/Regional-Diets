@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/temperate_shallow",
+    "#regional_ecology:ocean/warm_shallow",
+    {
+      "id": "minecraft:cold_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:lukewarm_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:ocean",
+      "required": false
+    },
+    {
+      "id": "still_life:subtropical_shallow_ocean",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_shallow_ocean",
+      "required": false
+    }
+  ]
+}

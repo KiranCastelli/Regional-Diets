@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_prairiedog/prairiedog",
+  "spawners": [
+    {
+      "type": "animalgarden_prairiedog:prairiedog",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_prairiedog"
+    }
+  ]
+}

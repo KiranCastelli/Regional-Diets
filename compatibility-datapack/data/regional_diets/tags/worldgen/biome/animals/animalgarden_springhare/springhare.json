@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/savanna",
+    "#regional_ecology:grassland/steppe",
+    "#regional_ecology:scrub/xeric",
+    {
+      "id": "still_life:grassland_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:semiarid_prairie",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:flooded_savanna",
+      "required": false
+    }
+  ]
+}

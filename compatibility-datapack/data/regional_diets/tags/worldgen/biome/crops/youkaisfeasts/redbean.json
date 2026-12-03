@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/birch_aspen",
+    "#regional_ecology:grassland/meadow",
+    "#regional_ecology:forest/cherry",
+    {
+      "id": "youkaisfeasts:sakura_birch_forest",
+      "required": false
+    },
+    {
+      "id": "youkaisfeasts:sakura_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    }
+  ]
+}

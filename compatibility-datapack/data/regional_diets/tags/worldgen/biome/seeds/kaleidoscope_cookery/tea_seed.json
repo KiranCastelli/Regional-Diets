@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:upland/wooded",
+    "#regional_ecology:forest/warm_woodland",
+    {
+      "id": "still_life:humid_subtropical_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:mediterranean_wooded_highlands",
+      "required": false
+    }
+  ]
+}

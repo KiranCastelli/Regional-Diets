@@ -1,0 +1,13 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/camel",
+  "category": "creature",
+  "fallback": {
+    "type": "minecraft:camel",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  },
+  "add_missing": false
+}

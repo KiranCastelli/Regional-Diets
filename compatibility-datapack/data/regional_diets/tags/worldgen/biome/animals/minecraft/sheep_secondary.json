@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/wooded",
+    {
+      "id": "minecraft:birch_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:forest",
+      "required": false
+    }
+  ]
+}

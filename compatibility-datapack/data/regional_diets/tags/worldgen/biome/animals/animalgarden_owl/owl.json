@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/temperate",
+    "#regional_ecology:forest/conifer",
+    "#regional_ecology:forest/cold_conifer",
+    "#regional_ecology:forest/birch_aspen",
+    {
+      "id": "minecraft:old_growth_spruce_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:old_growth_temperate_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_prairie",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    }
+  ]
+}

@@ -3,6 +3,20 @@
   "values": [
     "#regional_ecology:forest/temperate",
     "#regional_ecology:forest/birch_aspen",
-    "#regional_ecology:forest/warm_woodland"
+    "#regional_ecology:forest/warm_woodland",
+    {
+      "id": "still_life:aspen_parkland",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_forest",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    }
   ]
 }

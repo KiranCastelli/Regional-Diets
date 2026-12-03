@@ -1,0 +1,12 @@
+{
+  "type": "regional_diets:animal_distribution",
+  "scope": "#regional_diets:animals/scope",
+  "habitat": "#regional_diets:animals/minecraft/squid",
+  "category": "water_creature",
+  "fallback": {
+    "type": "minecraft:squid",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 4
+  }
+}

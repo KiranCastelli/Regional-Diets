@@ -1,4 +1,4 @@
 {
   "entity": "animalgarden_yellowmongoose:yellowmongoose",
-  "habitat": "animalgarden_yellowmongoose:mob"
+  "habitat": "regional_diets:animals/animalgarden_yellowmongoose/yellowmongoose"
 }

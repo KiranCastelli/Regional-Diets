@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_manatee/manatee",
+  "spawners": [
+    {
+      "type": "animalgarden_manatee:manatee",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_manatee"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#regional_diets:animals/animalgarden_bongo/bongo",
+  "spawners": [
+    {
+      "type": "animalgarden_bongo:bongo",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_bongo"
+    }
+  ]
+}

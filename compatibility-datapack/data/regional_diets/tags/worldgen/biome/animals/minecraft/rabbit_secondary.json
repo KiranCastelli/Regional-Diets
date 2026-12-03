@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/prairie",
+    "#regional_ecology:forest/cold_conifer",
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:taiga",
+      "required": false
+    }
+  ]
+}

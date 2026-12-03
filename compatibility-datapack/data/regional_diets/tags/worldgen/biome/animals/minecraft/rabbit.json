@@ -1,9 +1,39 @@
 {
   "replace": false,
   "values": [
-    "#regional_ecology:desert/hot",
     "#regional_ecology:grassland/steppe",
-    "#regional_ecology:forest/cold_conifer",
-    "#regional_ecology:tundra/open"
+    "#regional_ecology:grassland/cold_steppe",
+    "#regional_ecology:tundra/open",
+    "#regional_ecology:desert/hot",
+    {
+      "id": "minecraft:desert",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_plains",
+      "required": false
+    },
+    {
+      "id": "still_life:shrub_steppe",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "minecraft:badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:eroded_badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:ice_spikes",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/arctic_deep",
+    "#regional_ecology:ocean/arctic_shallow",
+    {
+      "id": "minecraft:deep_frozen_ocean",
+      "required": false
+    },
+    {
+      "id": "still_life:arctic_deep_ocean",
+      "required": false
+    }
+  ]
+}

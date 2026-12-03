@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:grassland/savanna",
+    "#regional_ecology:scrub/xeric",
+    {
+      "id": "still_life:cacti_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:semiarid_desert",
+      "required": false
+    },
+    {
+      "id": "still_life:yucca_scrubland",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:flooded_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:humid_savanna",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_savanna",
+      "required": false
+    }
+  ]
+}

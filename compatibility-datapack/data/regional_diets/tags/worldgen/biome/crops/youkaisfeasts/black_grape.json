@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/conifer",
+    {
+      "id": "minecraft:taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:coniferous_woodlands",
+      "required": false
+    }
+  ]
+}

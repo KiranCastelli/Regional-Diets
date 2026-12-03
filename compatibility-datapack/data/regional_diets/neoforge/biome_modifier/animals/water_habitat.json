@@ -1,0 +1,15 @@
+{
+  "type": "regional_diets:natural_water_habitat",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animalgarden_manatee"
+    }
+  ],
+  "entries": {
+    "animalgarden_manatee:manatee": {
+      "radius": 96,
+      "maximum": 2
+    }
+  }
+}

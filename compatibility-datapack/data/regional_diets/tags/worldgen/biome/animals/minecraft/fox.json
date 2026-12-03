@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/conifer",
+    "#regional_ecology:forest/cold_conifer",
+    "#regional_ecology:grassland/wooded",
+    {
+      "id": "minecraft:snowy_taiga",
+      "required": false
+    },
+    {
+      "id": "minecraft:taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:taiga_highlands",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "still_life:tropical_thorn_clearings",
+      "required": false
+    }
+  ]
+}

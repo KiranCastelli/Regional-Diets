@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_diets:crops/youkaisfeasts/red_grape",
+    "#regional_diets:crops/youkaisfeasts/black_grape",
+    "#regional_diets:crops/youkaisfeasts/white_grape"
+  ]
+}

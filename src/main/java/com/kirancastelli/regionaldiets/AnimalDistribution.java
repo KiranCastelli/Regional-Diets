@@ -1,7 +1,9 @@
 package com.kirancastelli.regionaldiets;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.entity.MobCategory;
@@ -11,12 +13,14 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 
 record AnimalDistribution(HolderSet<Biome> scope, HolderSet<Biome> habitat, MobCategory category,
-                          SpawnerData fallback) implements BiomeModifier {
+                          SpawnerData fallback, Optional<Secondary> secondary, boolean addMissing) implements BiomeModifier {
     static final MapCodec<AnimalDistribution> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
         Biome.LIST_CODEC.fieldOf("scope").forGetter(AnimalDistribution::scope),
         Biome.LIST_CODEC.fieldOf("habitat").forGetter(AnimalDistribution::habitat),
         MobCategory.CODEC.fieldOf("category").forGetter(AnimalDistribution::category),
-        SpawnerData.CODEC.fieldOf("fallback").forGetter(AnimalDistribution::fallback)
+        SpawnerData.CODEC.fieldOf("fallback").forGetter(AnimalDistribution::fallback),
+        Secondary.CODEC.optionalFieldOf("secondary").forGetter(AnimalDistribution::secondary),
+        Codec.BOOL.optionalFieldOf("add_missing", true).forGetter(AnimalDistribution::addMissing)
     ).apply(instance, AnimalDistribution::new));
 
     @Override
@@ -38,9 +42,24 @@ record AnimalDistribution(HolderSet<Biome> scope, HolderSet<Biome> habitat, MobC
             }
             entries.removeIf(entry -> entry.type == fallback.type);
         }
-        if (habitat.contains(biome)) {
-            settings.addSpawn(retainedCategory, retained == null ? fallback : retained);
+        if (retained == null && !addMissing) {
+            return;
         }
+
+        SpawnerData entry = retained == null ? fallback : retained;
+        if (habitat.contains(biome)) {
+            settings.addSpawn(retainedCategory, entry);
+        } else if (secondary.isPresent() && secondary.get().biomes().contains(biome)) {
+            int weight = Math.min(secondary.get().weight(), entry.getWeight().asInt());
+            settings.addSpawn(retainedCategory, new SpawnerData(entry.type, weight, entry.minCount, entry.maxCount));
+        }
+    }
+
+    record Secondary(HolderSet<Biome> biomes, int weight) {
+        private static final Codec<Secondary> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Biome.LIST_CODEC.fieldOf("biomes").forGetter(Secondary::biomes),
+            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("weight").forGetter(Secondary::weight)
+        ).apply(instance, Secondary::new));
     }
 
     @Override

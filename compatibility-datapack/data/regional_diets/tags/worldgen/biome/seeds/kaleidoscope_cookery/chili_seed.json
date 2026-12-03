@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:forest/tropical_dry",
+    "#regional_ecology:grassland/savanna",
+    "#regional_ecology:scrub/mediterranean",
+    {
+      "id": "still_life:tropical_thorn_clearings",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_savanna",
+      "required": false
+    }
+  ]
+}

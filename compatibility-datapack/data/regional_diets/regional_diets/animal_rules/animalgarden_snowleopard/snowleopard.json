@@ -1,4 +1,4 @@
 {
   "entity": "animalgarden_snowleopard:snowleopard",
-  "habitat": "animalgarden_snowleopard:mob"
+  "habitat": "regional_diets:animals/animalgarden_snowleopard/snowleopard"
 }
