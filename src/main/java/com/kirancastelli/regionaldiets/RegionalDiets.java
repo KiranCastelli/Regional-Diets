@@ -27,6 +27,7 @@ public final class RegionalDiets {
         var modifiers = DeferredRegister.<MapCodec<? extends BiomeModifier>>create(
             NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MOD_ID);
         modifiers.register("animal_distribution", () -> AnimalDistribution.CODEC);
+        modifiers.register("creature_generation", () -> CreatureGeneration.CODEC);
         modifiers.register("natural_water_habitat", () -> NaturalWaterHabitat.CODEC);
         modifiers.register("wild_feature_fallback", () -> WildFeatureFallback.CODEC);
         modifiers.register(modBus);

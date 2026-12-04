@@ -12,5 +12,11 @@
   "secondary": {
     "biomes": "#regional_diets:animals/minecraft/cow_secondary",
     "weight": 3
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/cow/flooded_prairie",
+      "weight": 3
+    }
+  ]
 }

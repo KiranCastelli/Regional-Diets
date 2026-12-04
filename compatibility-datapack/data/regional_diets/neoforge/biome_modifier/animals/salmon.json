@@ -8,5 +8,11 @@
     "weight": 5,
     "minCount": 1,
     "maxCount": 5
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/salmon/vanilla_frozen_ocean",
+      "weight": 15
+    }
+  ]
 }

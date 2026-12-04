@@ -8,5 +8,15 @@
     "weight": 25,
     "minCount": 8,
     "maxCount": 8
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/cod/still_life_arctic",
+      "weight": 14
+    },
+    {
+      "biomes": "#regional_diets:animals/local/cod/warm_deep",
+      "weight": 8
+    }
+  ]
 }

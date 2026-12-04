@@ -12,5 +12,31 @@
   "secondary": {
     "biomes": "#regional_diets:animals/minecraft/rabbit_secondary",
     "weight": 3
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/cold_country",
+      "weight": 18
+    },
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/open_tundra",
+      "weight": 12
+    },
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/dry_scrub",
+      "weight": 9
+    },
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/edges",
+      "weight": 6
+    },
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/alpine_clearings",
+      "weight": 7
+    },
+    {
+      "biomes": "#regional_diets:animals/local/rabbit/sparse_forest",
+      "weight": 5
+    }
+  ]
 }

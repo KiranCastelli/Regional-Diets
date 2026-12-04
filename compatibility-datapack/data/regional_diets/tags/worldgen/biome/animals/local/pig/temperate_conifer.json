@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:dark_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:coniferous_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:evergreen_taiga",
+      "required": false
+    },
+    {
+      "id": "still_life:larch_woodlands",
+      "required": false
+    },
+    {
+      "id": "still_life:spruce_fir_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:taiga_shield",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type": "regional_diets:creature_generation",
+  "biomes": "#regional_diets:animals/generation/montane_and_scrub_edges",
+  "minimum_probability": 0.12
+}

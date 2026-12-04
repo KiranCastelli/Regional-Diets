@@ -8,5 +8,11 @@
     "weight": 15,
     "minCount": 1,
     "maxCount": 3
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/pufferfish/warm_deep",
+      "weight": 5
+    }
+  ]
 }

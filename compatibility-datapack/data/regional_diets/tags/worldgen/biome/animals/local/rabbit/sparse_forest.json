@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:pinelands",
+      "required": false
+    },
+    {
+      "id": "still_life:sparse_temperate_rainforest",
+      "required": false
+    }
+  ]
+}

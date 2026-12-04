@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:dark_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:blooming_montane_meadows",
+      "required": false
+    },
+    {
+      "id": "still_life:fen",
+      "required": false
+    },
+    {
+      "id": "still_life:mixed_wood_plains",
+      "required": false
+    },
+    {
+      "id": "still_life:montane_meadows",
+      "required": false
+    },
+    {
+      "id": "still_life:warm_shrubland",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_savanna",
+      "required": false
+    }
+  ]
+}

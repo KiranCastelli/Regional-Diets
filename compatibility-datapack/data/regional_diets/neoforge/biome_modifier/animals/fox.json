@@ -8,5 +8,19 @@
     "weight": 4,
     "minCount": 2,
     "maxCount": 4
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/fox/conifer_covers",
+      "weight": 5
+    },
+    {
+      "biomes": "#regional_diets:animals/local/fox/temperate_rainforest",
+      "weight": 4
+    },
+    {
+      "biomes": "#regional_diets:animals/local/fox/wet_edges",
+      "weight": 2
+    }
+  ]
 }

@@ -8,5 +8,11 @@
     "weight": 3,
     "minCount": 1,
     "maxCount": 4
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/squid/warm_deep",
+      "weight": 6
+    }
+  ]
 }

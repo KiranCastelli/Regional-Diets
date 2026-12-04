@@ -8,5 +8,11 @@
     "weight": 25,
     "minCount": 8,
     "maxCount": 8
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/tropical_fish/warm_deep",
+      "weight": 12
+    }
+  ]
 }

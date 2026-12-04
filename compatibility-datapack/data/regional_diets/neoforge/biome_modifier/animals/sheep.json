@@ -12,5 +12,15 @@
   "secondary": {
     "biomes": "#regional_diets:animals/minecraft/sheep_secondary",
     "weight": 4
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/sheep/montane_meadows",
+      "weight": 14
+    },
+    {
+      "biomes": "#regional_diets:animals/local/sheep/alpine_grass",
+      "weight": 9
+    }
+  ]
 }

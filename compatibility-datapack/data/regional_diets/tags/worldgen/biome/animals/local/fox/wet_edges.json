@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:arctic_wetlands",
+      "required": false
+    },
+    {
+      "id": "still_life:aspen_swamp",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_rainforest_wetlands",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_highlands",
+      "required": false
+    },
+    {
+      "id": "still_life:wooded_tundra",
+      "required": false
+    }
+  ]
+}

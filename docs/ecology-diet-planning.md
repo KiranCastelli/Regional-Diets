@@ -2,6 +2,8 @@
 
 This is a balance reference for the Still Life profile. Each ecology has four ranked food candidates. The first is the intended staple, followed by practical alternatives or meals that fit when another ecology is nearby. These are existing foods and recipes. Regional Diets does not assign them to players or enforce a diet.
 
+The [0.6.5 animal balance review](animal-balance-0.6.5.md) describes the newer spawn rules and their expected food supply. The planning table below is the original baseline.
+
 **†** means the dish needs a meaningful ingredient from another ecology, a farm, trade, or a separately noted fishing or trapping route. A bowl, fuel, and ordinary cookware do not earn this mark. When every entry is marked, the ecology is a travel or gathering area that depends on supplies from elsewhere. A mark also calls out intended foods that need a future habitat adjustment before they become locally reliable.
 
 The resource column describes the shipped habitat rules, known native routes, or a named neighboring ecology to look for. Adjacencies are plausible combinations, not a guarantee about world generation. A cell can draw from several observed groups. For example, cold steppe plus cold conifer can combine rabbit, potato, and berries, and a temperate shore plus river can combine crab, cabbage, beetroot, fish, and rice. Keep each group's own staple visible when planning for those mixes.

@@ -12,5 +12,15 @@
   "secondary": {
     "biomes": "#regional_diets:animals/minecraft/pig_secondary",
     "weight": 4
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/pig/temperate_conifer",
+      "weight": 4
+    },
+    {
+      "biomes": "#regional_diets:animals/local/pig/wooded_upland",
+      "weight": 4
+    }
+  ]
 }

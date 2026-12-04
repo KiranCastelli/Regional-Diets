@@ -8,5 +8,19 @@
     "weight": 1,
     "minCount": 1,
     "maxCount": 1
-  }
+  },
+  "local_weights": [
+    {
+      "biomes": "#regional_diets:animals/local/wolf/conifer_packs",
+      "weight": 3
+    },
+    {
+      "biomes": "#regional_diets:animals/local/wolf/rainforest_packs",
+      "weight": 3
+    },
+    {
+      "biomes": "#regional_diets:animals/local/wolf/wooded_edges",
+      "weight": 2
+    }
+  ]
 }

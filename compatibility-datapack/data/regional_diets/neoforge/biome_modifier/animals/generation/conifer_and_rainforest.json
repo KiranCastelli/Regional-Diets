@@ -1,0 +1,5 @@
+{
+  "type": "regional_diets:creature_generation",
+  "biomes": "#regional_diets:animals/generation/conifer_and_rainforest",
+  "minimum_probability": 0.13
+}
