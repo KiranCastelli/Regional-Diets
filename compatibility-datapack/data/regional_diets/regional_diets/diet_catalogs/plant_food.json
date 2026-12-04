@@ -1,5 +1,7 @@
 {
   "sources": [
+    {"item": "minecraft:pink_petals", "method": "wild_patch", "targets": ["minecraft:flower_cherry"], "loot_table": "minecraft:blocks/pink_petals", "evidence": "Harvest pink petals where cherry flowers generate."},
+    {"item": "minecraft:cactus", "method": "wild_patch", "targets": ["minecraft:patch_cactus", "minecraft:patch_cactus_decorated", "minecraft:patch_cactus_desert"], "evidence": "Harvest cactus from a naturally generated cactus patch."},
     {"item": "minecraft:beetroot", "method": "wild_patch", "targets": ["farmersdelight:patch_wild_beetroots"], "loot_table": "farmersdelight:blocks/wild_beetroots", "evidence": "Harvest wild beetroot. Look on exposed coastal sand."},
     {"item": "farmersdelight:cabbage", "method": "wild_patch", "targets": ["farmersdelight:patch_wild_cabbages"], "loot_table": "farmersdelight:blocks/wild_cabbages", "evidence": "Harvest wild cabbage. Look on exposed coastal sand."},
     {"item": "minecraft:carrot", "method": "wild_patch", "targets": ["farmersdelight:patch_wild_carrots"], "loot_table": "farmersdelight:blocks/wild_carrots", "evidence": "Harvest wild carrots. Look on suitable open ground."},

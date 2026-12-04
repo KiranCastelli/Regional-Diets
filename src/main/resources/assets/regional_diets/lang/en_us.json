@@ -95,5 +95,13 @@
   "key.categories.regional_diets": "Regional Diets",
   "key.regional_diets.cycle_meal_slot": "Cycle meal slot",
   "food.regional_diets.auto": "Auto",
-  "food.regional_diets.selected": "Meal slot: %s"
+  "food.regional_diets.selected": "Meal slot: %s",
+  "guide.regional_diets.fish_group.title": "Starcaught Fish",
+  "guide.regional_diets.fish_group.short": "%s Starcaught Fish",
+  "guide.regional_diets.fish_group.choose": "Select a local catch for its habitat and fishing conditions.",
+  "guide.regional_diets.fish_group.common": "Common",
+  "guide.regional_diets.fish_group.uncommon": "Uncommon",
+  "guide.regional_diets.fish_group.rare": "Rare",
+  "guide.regional_diets.fish_group.epic": "Epic",
+  "guide.regional_diets.fish_group.legendary": "Legendary"
 }

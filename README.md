@@ -1,6 +1,10 @@
 # Regional Diets
 
-A planned Minecraft 1.21.1 addon for Spice of Life: Valheim Reforged. The project uses shared ecology tags to connect biomes to animal spawns, wild crops, and regional meals. Target platform is NeoForge 21.1.265 with Java 21.
+A Minecraft 1.21.1 mod with optional Spice of Life: Valheim Reforged integration. The project uses shared ecology tags to connect biomes to animal spawns, wild crops, and regional meals. Target platform is NeoForge 21.1.265 with Java 21.
+
+## Regional Diets 1.0
+
+See [installation and compatibility](docs/release-1.0.md) for the standalone setup, Still Life datapacks, optional mods, and release checks.
 
 ## Current release
 

@@ -7,7 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 final class MealBonuses {
     static final double DELICACY_DURATION = 1.5;
     static final double STAPLE_REGEN = 12;
-    private static final double VARIETY_DAMAGE_DELAY = 0.85;
+    private static final double VARIETY_DAMAGE_DELAY = 0.5;
 
     private MealBonuses() { }
 

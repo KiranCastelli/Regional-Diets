@@ -26,6 +26,7 @@ final class DietCommands {
     private static final Map<CommandDispatcher<CommandSourceStack>, DietCommands> DISPATCHERS = new java.util.WeakHashMap<>();
     private final EcologyDataReloadListener ecology;
     private DietIndex index;
+    private GuideFishGroups fishGroups;
     private Context lastContext;
     private DietAvailability lastMenu;
 
@@ -71,6 +72,13 @@ final class DietCommands {
             index = DietIndex.build(source.getServer(), ecology.dietCatalogs(), ecology.rodSources());
         }
         return index;
+    }
+
+    GuideFishGroups fishGroups(CommandSourceStack source) {
+        if (fishGroups == null) {
+            fishGroups = GuideFishGroups.load(ecology.dietCatalogs(), index(source));
+        }
+        return fishGroups;
     }
 
     Context context(CommandSourceStack source) {

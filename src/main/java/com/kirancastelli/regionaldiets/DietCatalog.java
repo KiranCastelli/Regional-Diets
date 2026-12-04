@@ -12,7 +12,8 @@ record DietCatalog(List<Source> sources, List<ResourceLocation> recipeSerializer
                    List<ResourceLocation> distinctIngredients, List<ResourceLocation> stockpots,
                    List<ResourceLocation> servingItems, List<ResourceLocation> dishes,
                    List<ResourceLocation> intermediateItems, List<ResourceLocation> rodRegistries,
-                   Map<ResourceLocation, RecipeProjection> recipeProjections) {
+                   Map<ResourceLocation, RecipeProjection> recipeProjections,
+                   Map<ResourceLocation, ResourceLocation> gatherTags) {
     private static final Codec<List<ResourceLocation>> IDS = ResourceLocation.CODEC.listOf();
     static final Codec<DietCatalog> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         Source.CODEC.listOf().optionalFieldOf("sources", List.of()).forGetter(DietCatalog::sources),
@@ -24,7 +25,9 @@ record DietCatalog(List<Source> sources, List<ResourceLocation> recipeSerializer
         IDS.optionalFieldOf("intermediates", List.of()).forGetter(DietCatalog::intermediateItems),
         IDS.optionalFieldOf("rod_registries", List.of()).forGetter(DietCatalog::rodRegistries),
         Codec.unboundedMap(ResourceLocation.CODEC, RecipeProjection.CODEC).optionalFieldOf("recipe_projections", Map.of())
-            .forGetter(DietCatalog::recipeProjections)
+            .forGetter(DietCatalog::recipeProjections),
+        Codec.unboundedMap(ResourceLocation.CODEC, ResourceLocation.CODEC).optionalFieldOf("gather_tags", Map.of())
+            .forGetter(DietCatalog::gatherTags)
     ).apply(instance, DietCatalog::new));
 
     record RecipeProjection(String inputs, Map<ResourceLocation, List<String>> bases) {

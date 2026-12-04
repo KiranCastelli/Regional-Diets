@@ -72,9 +72,10 @@ final class GuideViews {
         var selected = ResourceLocation.tryParse(request.item());
         if (selected != null && context.composition().biomes().containsKey(selected)) {
             result.putString("selected_biome", selected.toString());
-            var biomeMenu = DietAvailability.resolve(diet.index(player.createCommandSourceStack()), Map.of(selected, 1L));
-            var sources = DietCommands.entries(biomeMenu, entry -> entry.steps() == 0);
-            result.put("rows", tags(page(result, sources, request.page(), 8), GuideViews::food));
+            var source = player.createCommandSourceStack();
+            var biomeMenu = DietAvailability.resolve(diet.index(source), Map.of(selected, 1L));
+            var sources = diet.fishGroups(source).rows(biomeMenu);
+            result.put("rows", tags(page(result, sources, request.page(), 8), row -> gather(row, false)));
         }
     }
 
@@ -82,29 +83,41 @@ final class GuideViews {
                               DietCommands.Context context, GuideNetwork.Request request, int view) {
         var menu = diet.menu(source, context);
         var nearby = diet.nearby(source, context);
-        if (nearby != null) {
-            var direct = DietCommands.entries(nearby, entry -> entry.steps() == 0);
-            result.putInt("here_total", direct.size());
-            result.put("here", tags(direct.stream().limit(8).toList(), GuideViews::food));
-        }
+        var fish = diet.fishGroups(source);
+        var here = nearby == null ? List.<GuideFishGroups.Row>of() : fish.rows(nearby);
+        result.putInt("here_total", here.size());
+        result.put("here", tags(here.stream().limit(8).toList(), row -> gather(row, true)));
         result.put("staples", tags(diet.staples(menu).stream().limit(8).toList(), GuideViews::food));
 
-        // One food can have several routes. A direct route wins; otherwise the resolver gives the
-        // locally supported preparation chain. Keep processing intermediates accessible through details.
+        // Group display rows before paging; the pantry and recipe resolver retain exact ingredient IDs.
+        boolean nearbyView = view == GuideNetwork.NEARBY;
+        var gather = view == GuideNetwork.GATHER || request.item().startsWith("#region/")
+            ? fish.rows(menu) : List.<GuideFishGroups.Row>of();
         var delicacies = List.<RegionalDelicacies.Selection>of();
-        if (view == GuideNetwork.DELICACIES) {
-            delicacies = RegionalFoodRoles.delicacySelections(diet, source, context, menu);
+        if (view == GuideNetwork.GATHER || nearbyView) {
+            var rows = nearbyView ? here : gather;
+            result.put("rows", tags(page(result, rows, request.page(), 16), row -> gather(row, nearbyView)));
+        } else {
+            if (view == GuideNetwork.DELICACIES) {
+                delicacies = RegionalFoodRoles.delicacySelections(diet, source, context, menu);
+            }
+            var entries = view == GuideNetwork.DELICACIES ? delicacies.stream().map(RegionalDelicacies.Selection::entry).toList()
+                : diet.foods(menu).stream().filter(entry -> entry.steps() > 0
+                    && entry.isDish() == (view == GuideNetwork.COOK))
+                    .sorted(Comparator.comparingInt(DietAvailability.Entry::steps).thenComparing(DietAvailability.PREFERENCE)).toList();
+            result.put("rows", tags(page(result, entries, request.page(), 16), GuideViews::food));
         }
-        var entries = switch (view) {
-            case GuideNetwork.DELICACIES -> delicacies.stream().map(RegionalDelicacies.Selection::entry).toList();
-            case GuideNetwork.NEARBY -> nearby == null ? List.<DietAvailability.Entry>of()
-                : DietCommands.entries(nearby, entry -> entry.steps() == 0);
-            case GuideNetwork.GATHER -> DietCommands.entries(menu, entry -> entry.steps() == 0);
-            default -> diet.foods(menu).stream().filter(entry -> entry.steps() > 0
-                && entry.isDish() == (view == GuideNetwork.COOK))
-                .sorted(Comparator.comparingInt(DietAvailability.Entry::steps).thenComparing(DietAvailability.PREFERENCE)).toList();
-        };
-        result.put("rows", tags(page(result, entries, request.page(), 16), GuideViews::food));
+        if (request.item().startsWith("#")) {
+            boolean currentBiome = request.item().startsWith("#here/");
+            var options = currentBiome ? here : gather;
+            options.stream().filter(row -> row.group() != null && row.key(currentBiome).equals(request.item()))
+                .findFirst().ifPresent(row -> {
+                    var sheet = gather(row, currentBiome);
+                    sheet.put("members", tags(row.members(), GuideViews::id));
+                    result.put("detail", sheet);
+                });
+            return;
+        }
         var selected = ResourceLocation.tryParse(request.item());
         if (selected != null && menu.available().containsKey(selected)) {
             var description = detail(menu, menu.available().get(selected));
@@ -136,6 +149,15 @@ final class GuideViews {
             detail.putString("station", entry.recipe().type().toString());
         }
         return detail;
+    }
+
+    private static CompoundTag gather(GuideFishGroups.Row row, boolean nearby) {
+        var tag = id(row.icon());
+        if (row.group() != null) {
+            tag.putString("fish_group", row.group().getPath());
+            tag.putString("key", row.key(nearby));
+        }
+        return tag;
     }
 
     private static CompoundTag food(DietAvailability.Entry entry) {

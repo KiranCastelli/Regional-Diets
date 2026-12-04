@@ -1,0 +1,9 @@
+{
+  "gather_tags": {
+    "regional_diets:common": "starcatcher:common_starcaught_fishes",
+    "regional_diets:uncommon": "starcatcher:uncommon_starcaught_fishes",
+    "regional_diets:rare": "starcatcher:rare_starcaught_fishes",
+    "regional_diets:epic": "starcatcher:epic_starcaught_fishes",
+    "regional_diets:legendary": "starcatcher:legendary_starcaught_fishes"
+  }
+}

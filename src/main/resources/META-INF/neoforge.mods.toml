@@ -6,7 +6,7 @@ license = "All Rights Reserved"
 modId = "regional_diets"
 version = "${mod_version}"
 displayName = "Regional Diets"
-description = "Server and data foundations for regional diets."
+description = "Discover local ingredients, recipes, and food bonuses in a regional field guide."
 
 [[dependencies.regional_diets]]
 modId = "neoforge"

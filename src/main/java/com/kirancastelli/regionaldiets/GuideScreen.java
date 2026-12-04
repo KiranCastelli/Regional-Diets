@@ -61,7 +61,7 @@ final class GuideScreen extends Screen {
             client.setScreen(new GuideScreen(response.snapshot()));
         } else if (client.screen instanceof GuideScreen guide) {
             var next = response.snapshot();
-            if (!cell(guide.data).equals(cell(next)) || !guide.detailId().equals(next.getCompound("detail").getString("id"))) {
+            if (!cell(guide.data).equals(cell(next)) || !guide.detailId().equals(rowKey(next.getCompound("detail")))) {
                 guide.detailScroll = 0;
             }
             guide.data = next;
@@ -212,14 +212,31 @@ final class GuideScreen extends Screen {
                 || view() == GuideNetwork.DELICACIES);
             int yy = y + (staged ? 26 : 23) * (i / 8);
             int height = staged ? 25 : 21;
-            var tip = item.getHoverName().copy().append(" (" + ResourceLocation.parse(id).getNamespace() + ")");
+            String key = rowKey(row);
+            var tip = rowTitle(row, item).copy();
+            if (row.contains("fish_group")) {
+                tip.append(" · ").append(fishRarity(row));
+            } else {
+                tip.append(" (" + ResourceLocation.parse(id).getNamespace() + ")");
+            }
             if (staged) {
                 tip.append(" · ").append(label("stage", row.getInt("steps") + 1));
             }
-            boolean active = control(x, yy, 22, height, tip, () -> inspect(id));
-            frame(g, x, yy, 22, height, active || id.equals(detailId()) ? BRASS : 0xffac9068,
-                id.equals(detailId()) ? 0xfffce5a4 : 0xffe6ce9e);
+            boolean active = control(x, yy, 22, height, tip, () -> inspect(key));
+            frame(g, x, yy, 22, height, active || key.equals(detailId()) ? BRASS : 0xffac9068,
+                key.equals(detailId()) ? 0xfffce5a4 : 0xffe6ce9e);
             g.renderItem(item, x + 3, yy + (staged ? 1 : 2));
+            if (row.contains("fish_group")) {
+                int rarityColor = switch (row.getString("fish_group")) {
+                    case "uncommon" -> 0xff558344;
+                    case "rare" -> 0xff3d6c9b;
+                    case "epic" -> 0xff8a5592;
+                    case "legendary" -> 0xffaa6818;
+                    default -> MUTED;
+                };
+                g.fill(x + 16, yy + 15, x + 21, yy + 20, CREAM);
+                g.fill(x + 17, yy + 16, x + 20, yy + 19, rarityColor);
+            }
             if (staged) {
                 String stage = Integer.toString(row.getInt("steps") + 1);
                 int numberWidth = font.width(stage);
@@ -308,12 +325,13 @@ final class GuideScreen extends Screen {
         write(g, label("gather"), 326, 72, 110, GREEN);
         int y = 87;
         for (var raw : data.getList("rows", Tag.TAG_COMPOUND)) {
-            var id = ((CompoundTag) raw).getString("id");
-            var stack = item(id);
+            var row = (CompoundTag) raw;
+            var stack = item(row.getString("id"));
             if (!stack.isEmpty()) {
-                tab(g, 326, y, 109, stack.getHoverName(), false, false, () -> {
+                var title = row.contains("fish_group") ? label("fish_group.short", fishRarity(row)) : stack.getHoverName();
+                tab(g, 326, y, 109, title, false, false, () -> {
                     detailHistory.clear();
-                    send(cell(data), GuideNetwork.GATHER, 0, id, false, "", false);
+                    send(cell(data), GuideNetwork.GATHER, 0, rowKey(row), false, "", false);
                 });
                 y += 16;
             }
@@ -394,9 +412,14 @@ final class GuideScreen extends Screen {
         }
         var stack = item(id);
         g.renderItem(stack, 326, 12);
-        write(g, stack.getHoverName(), 347, 13, 88, INK);
-        write(g, Component.literal(ResourceLocation.parse(id).getNamespace()), 347, 25, 88, MUTED);
+        write(g, rowTitle(detail, stack), 347, 13, 88, INK);
+        write(g, detail.contains("fish_group") ? fishRarity(detail) : Component.literal(ResourceLocation.parse(id).getNamespace()),
+            347, 25, 88, MUTED);
         var lines = new ArrayList<DetailLine>();
+        if (detail.contains("fish_group")) {
+            lines.add(new DetailLine(label("fish_group.choose"), GREEN, ""));
+            addInputs(lines, detail.getList("members", Tag.TAG_COMPOUND));
+        }
         for (var raw : detail.getList("sources", Tag.TAG_COMPOUND)) {
             var source = (CompoundTag) raw;
             lines.add(new DetailLine(label("method." + source.getString("method")), GREEN, ""));
@@ -649,7 +672,20 @@ final class GuideScreen extends Screen {
         return view() == GuideNetwork.MAP ? data.getString("selected_biome") : detailId();
     }
 
-    private String detailId() { return data.getCompound("detail").getString("id"); }
+    private String detailId() { return rowKey(data.getCompound("detail")); }
+
+    private static String rowKey(CompoundTag row) {
+        return row.contains("key") ? row.getString("key") : row.getString("id");
+    }
+
+    private static Component rowTitle(CompoundTag row, ItemStack stack) {
+        return row.contains("fish_group") ? label("fish_group.title") : stack.getHoverName();
+    }
+
+    private static Component fishRarity(CompoundTag row) {
+        String group = row.getString("fish_group");
+        return Component.translatableWithFallback("guide.regional_diets.fish_group." + group, human(group));
+    }
 
     private static Component label(String key, Object... args) {
         return Component.translatable("guide.regional_diets." + key, args);
