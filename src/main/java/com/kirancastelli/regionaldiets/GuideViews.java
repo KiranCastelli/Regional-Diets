@@ -65,7 +65,6 @@ final class GuideViews {
         result.putInt("size", survey.size());
         result.putIntArray("pixels", survey.pixels());
         result.put("palette", tags(survey.palette(), GuideViews::id));
-        result.putLongArray("bounds", new long[] {bounds.minX(), bounds.minZ(), bounds.maxXExclusive(), bounds.maxZExclusive()});
         if (cell.equals(current)) {
             result.putDouble("player_x", (player.getX() - bounds.minX()) / grid.size());
             result.putDouble("player_z", (player.getZ() - bounds.minZ()) / grid.size());
@@ -94,9 +93,7 @@ final class GuideViews {
         // locally supported preparation chain. Keep processing intermediates accessible through details.
         var delicacies = List.<RegionalDelicacies.Selection>of();
         if (view == GuideNetwork.DELICACIES) {
-            var surveyedMenu = context.currentBiome() == null || context.composition().biomes().containsKey(context.currentBiome())
-                ? menu : DietAvailability.resolve(diet.index(source), context.composition().biomes());
-            delicacies = RegionalDelicacies.select(diet.preparedFoods(surveyedMenu), context.composition().observed());
+            delicacies = RegionalFoodRoles.delicacySelections(diet, source, context, menu);
         }
         var entries = switch (view) {
             case GuideNetwork.DELICACIES -> delicacies.stream().map(RegionalDelicacies.Selection::entry).toList();

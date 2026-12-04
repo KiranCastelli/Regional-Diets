@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -43,6 +44,9 @@ public final class RegionalDiets {
         NeoForge.EVENT_BUS.addListener(RegionSampling::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GuideVisits::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(NaturalWaterHabitat::check);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, RegionalMeals::beforeFinish);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::afterFinish);
+        NeoForge.EVENT_BUS.addListener(RegionalMeals::tick);
 
         LOGGER.info("Regional Diets initialized");
     }
@@ -66,6 +70,7 @@ public final class RegionalDiets {
     }
 
     private static void onServerStarted(ServerStartedEvent event) {
+        RegionalMeals.initialize();
         LOGGER.info("Regional Diets ready in world {}", event.getServer().getWorldData().getLevelName());
     }
 }

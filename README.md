@@ -8,7 +8,7 @@ A planned Minecraft 1.21.1 addon for Spice of Life: Valheim Reforged. The projec
 - A pack compatibility datapack that defines ecology tags, redistributes managed animals, redirects wild crop placement, and unifies duplicate crop families. Species and crop rules can include or exclude exact biome IDs. Distinct sources such as crab trapping and fishing keep their own items and rules.
 - Commands to inspect the current region and explain why a meal qualifies.
 
-The overhaul preserves terrain and biome placement. Updated animal rules govern future natural spawn attempts. Updated wild crop placement applies to newly generated chunks. Regional food bonuses through Valheim Reforged and LunchTime Cookbook integration are planned for later.
+The overhaul preserves terrain and biome placement. Updated animal rules govern future natural spawn attempts. Updated wild crop placement applies to newly generated chunks. Regional meal bonuses support Spice of Life: Valheim Reforged 1.1.7. LunchTime Cookbook integration is planned for later.
 
 ## Planning files
 

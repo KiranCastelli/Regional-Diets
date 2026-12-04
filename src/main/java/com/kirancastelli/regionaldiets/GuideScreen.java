@@ -274,11 +274,8 @@ final class GuideScreen extends Screen {
         }
         if (insideMap(pointerX, pointerY)) {
             var id = mapBiomeAt(pointerX, pointerY);
-            var bounds = data.getLongArray("bounds");
-            long blockX = bounds[0] + (pointerX - MAP_X) * (bounds[2] - bounds[0]) / MAP_SIZE;
-            long blockZ = bounds[1] + (pointerY - MAP_Y) * (bounds[3] - bounds[1]) / MAP_SIZE;
             var caption = id.isEmpty() ? label("unsurveyed") : biome(ResourceLocation.parse(id));
-            hoverTip = caption.copy().append(" · " + blockX + ", " + blockZ);
+            hoverTip = caption;
         }
     }
 
