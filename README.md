@@ -2,13 +2,13 @@
 
 A planned Minecraft 1.21.1 addon for Spice of Life: Valheim Reforged. The project uses shared ecology tags to connect biomes to animal spawns, wild crops, and regional meals. Target platform is NeoForge 21.1.265 with Java 21.
 
-## First release
+## Current release
 
-- A mod that tracks fixed regions, identifies local ingredients and dishes, and applies regional food bonuses through Valheim Reforged.
+- A mod that tracks fixed regions, identifies local ingredients and dishes, and presents them in a craftable [Regional Field Guide](docs/regional-field-guide.md).
 - A pack compatibility datapack that defines ecology tags, redistributes managed animals, redirects wild crop placement, and unifies duplicate crop families. Species and crop rules can include or exclude exact biome IDs. Distinct sources such as crab trapping and fishing keep their own items and rules.
 - Commands to inspect the current region and explain why a meal qualifies.
 
-The overhaul preserves terrain and biome placement. Updated animal rules govern future natural spawn attempts. Updated wild crop placement applies to newly generated chunks. LunchTime Cookbook integration is planned for later.
+The overhaul preserves terrain and biome placement. Updated animal rules govern future natural spawn attempts. Updated wild crop placement applies to newly generated chunks. Regional food bonuses through Valheim Reforged and LunchTime Cookbook integration are planned for later.
 
 ## Planning files
 

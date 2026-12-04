@@ -31,6 +31,9 @@ public final class RegionalDiets {
         modifiers.register("natural_water_habitat", () -> NaturalWaterHabitat.CODEC);
         modifiers.register("wild_feature_fallback", () -> WildFeatureFallback.CODEC);
         modifiers.register(modBus);
+        GuideItems.ITEMS.register(modBus);
+        modBus.addListener(GuideItems::creativeTab);
+        modBus.addListener(GuideNetwork::register);
 
         container.registerConfig(ModConfig.Type.COMMON, RegionalDietsConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, RegionalDietsConfig.REGION_SPEC);
@@ -38,6 +41,7 @@ public final class RegionalDiets {
         NeoForge.EVENT_BUS.addListener(RegionalDiets::registerCommands);
         NeoForge.EVENT_BUS.addListener(RegionalDiets::onServerStarted);
         NeoForge.EVENT_BUS.addListener(RegionSampling::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(GuideVisits::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(NaturalWaterHabitat::check);
 
         LOGGER.info("Regional Diets initialized");

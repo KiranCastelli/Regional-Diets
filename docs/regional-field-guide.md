@@ -1,0 +1,17 @@
+# Regional Field Guide
+
+Craft the guide with a book and wheat. Right-click with it in the Overworld, use `/regionaldiet guide`, or find it in Creative under Tools & Utilities.
+
+The guide opens on the current cell. Moving into another Overworld cell adds it to the region index automatically. Use the recent tabs or the index to reopen a previous cell. The detail panel lets you rename the selected region and pin one as home. Visits, names, and home are saved for each player. Surface observations still belong to the world and are shared by everyone. If the administrator changes the grid size or origin, the guide uses the visits for that grid.
+
+**Gather here** covers the biome you are standing in. Select **Here** when more sources are available than the shortcut row can show. **Gather** covers all confirmed direct sources in the selected cell. **Prepare** includes cooking or growing a single ingredient, and **Cook** includes recipes that combine food ingredients. The stage in an icon tooltip counts gathering as stage one and adds a stage for each step on the longest local preparation chain. **Regional staples** uses the same ranking as `/regionaldiet status`.
+
+Select an item to see its known habitats and acquisition methods or the cooking station and a valid set of local ingredient choices. Select a listed ingredient to follow its source. Use the arrows or scroll to browse several pages, Tab to focus controls, and Enter to select one. The survey page shows how many samples are known, the observed biomes, and the leading ecologies. The guide refreshes against the server while open and uses the same verified food catalogue and live recipes as the pantry commands.
+
+## In-game checks
+
+1. Open a new Overworld or a copy of an existing world. Use `/regionaldiet guide`, then craft and right-click the item. Both should open the current region.
+2. In temperate rainforest, compare **Gather here** with **Gather**. If the survey includes a river, river sources may appear in **Gather**. Select cooked chicken and then its chicken ingredient to follow the local recipe back to its source.
+3. Walk or teleport over a cell boundary and reopen the book. Check the current tab and region index. Name and pin the first cell, save, reopen, and check its saved name and pin.
+4. Survey more of the same cell and check the counts and menu again. Recipes should only appear when all required food ingredients are available from the region.
+5. On a profile that enables Starcatcher’s bundled Tide compatibility, run `/regionaldiet food_audit`. Tide catches expressed as plain item IDs should no longer trigger JSON casting warnings. A qualifying catch such as anchovy still needs a surveyed biome accepted by its loaded fishing rule.

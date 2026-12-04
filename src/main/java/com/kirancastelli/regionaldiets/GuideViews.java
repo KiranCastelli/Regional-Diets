@@ -1,0 +1,141 @@
+package com.kirancastelli.regionaldiets;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+
+final class GuideViews {
+    static CompoundTag snapshot(ServerPlayer player, DietCommands diet, RegionGrid grid, GuideVisits visits,
+                                RegionGrid.Cell cell, RegionGrid.Cell current, GuideNetwork.Request request) {
+        var owner = player.getUUID();
+        var result = region(cell, visits.visit(owner, grid, cell));
+        result.put("current", region(current, visits.visit(owner, grid, current)));
+        var recent = visits.recent(owner, grid);
+        result.put("recent", tags(recent.stream().filter(region -> !region.equals(current)).limit(6).toList(),
+            region -> region(region, visits.visit(owner, grid, region))));
+        int view = Math.clamp(request.view(), GuideNetwork.GATHER, GuideNetwork.NEARBY);
+        result.putInt("view", view);
+        var source = player.createCommandSourceStack();
+        var context = diet.context(source, cell);
+        var composition = context.composition();
+        result.putLong("observed", composition.observed());
+        result.putLong("possible", context.possible());
+        result.putBoolean("partial", context.partial());
+        if (context.currentBiome() != null) {
+            result.putString("biome", context.currentBiome().toString());
+        }
+        switch (view) {
+            case GuideNetwork.INDEX -> result.put("rows", tags(page(result, recent, request.page(), 8),
+                region -> region(region, visits.visit(owner, grid, region))));
+            case GuideNetwork.SURVEY -> {
+                var bounds = grid.bounds(cell);
+                result.putLongArray("bounds", new long[] {bounds.minX(), bounds.minZ(), bounds.maxXExclusive() - 1, bounds.maxZExclusive() - 1});
+                var habitats = composition.biomes().entrySet().stream()
+                    .sorted(Map.Entry.<ResourceLocation, Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()))
+                    .toList();
+                result.put("rows", tags(page(result, habitats, request.page(), 6), habitat -> {
+                    var row = new CompoundTag();
+                    row.putString("id", habitat.getKey().toString());
+                    row.putLong("samples", habitat.getValue());
+                    return row;
+                }));
+                result.put("groups", tags(composition.groups().stream().limit(3).toList(), group -> {
+                    var row = new CompoundTag();
+                    row.putString("id", group.id().toString());
+                    row.putString("tier", group.tier());
+                    return row;
+                }));
+            }
+            default -> foods(result, diet, source, context, request, view);
+        }
+        return result;
+    }
+
+    private static void foods(CompoundTag result, DietCommands diet, net.minecraft.commands.CommandSourceStack source,
+                              DietCommands.Context context, GuideNetwork.Request request, int view) {
+        var menu = diet.menu(source, context);
+        var nearby = diet.nearby(source, context);
+        if (nearby != null) {
+            var direct = DietCommands.entries(nearby, entry -> entry.steps() == 0);
+            result.putInt("here_total", direct.size());
+            result.put("here", tags(direct.stream().limit(8).toList(), GuideViews::food));
+        }
+        result.put("staples", tags(diet.staples(menu).stream().limit(8).toList(), GuideViews::food));
+
+        // One food can have several routes. A direct route wins; otherwise the resolver gives the
+        // locally supported preparation chain. Keep processing intermediates accessible through details.
+        var entries = switch (view) {
+            case GuideNetwork.NEARBY -> nearby == null ? List.<DietAvailability.Entry>of()
+                : DietCommands.entries(nearby, entry -> entry.steps() == 0);
+            case GuideNetwork.GATHER -> DietCommands.entries(menu, entry -> entry.steps() == 0);
+            default -> diet.foods(menu).stream().filter(entry -> entry.steps() > 0
+                && entry.isDish() == (view == GuideNetwork.COOK))
+                .sorted(Comparator.comparingInt(DietAvailability.Entry::steps).thenComparing(DietAvailability.PREFERENCE)).toList();
+        };
+        result.put("rows", tags(page(result, entries, request.page(), 16), GuideViews::food));
+        var selected = ResourceLocation.tryParse(request.item());
+        if (selected != null && menu.available().containsKey(selected)) {
+            result.put("detail", detail(menu, menu.available().get(selected)));
+        }
+    }
+
+    private static CompoundTag detail(DietAvailability menu, DietAvailability.Entry entry) {
+        var detail = food(entry);
+        detail.put("sources", tags(menu.sources().getOrDefault(entry.item(), List.of()).stream().limit(12).toList(), match -> {
+            var tag = new CompoundTag();
+            tag.putString("method", match.rule().method().getSerializedName());
+            var note = match.rule().evidence();
+            tag.putString("note", note.length() > 384 ? note.substring(0, 381) + "…" : note);
+            tag.put("habitats", tags(match.biomes().stream().sorted().limit(16).toList(), GuideViews::id));
+            tag.put("inputs", tags(match.rule().requires().stream().limit(32).toList(), GuideViews::id));
+            return tag;
+        }));
+        detail.put("inputs", tags(entry.ingredients().stream().limit(64).toList(), GuideViews::id));
+        if (entry.recipe() != null) {
+            detail.putString("recipe", entry.recipe().id().toString());
+            detail.putString("station", entry.recipe().type().toString());
+        }
+        return detail;
+    }
+
+    private static CompoundTag food(DietAvailability.Entry entry) {
+        var tag = id(entry.item());
+        tag.putInt("steps", entry.steps());
+        return tag;
+    }
+
+    private static CompoundTag id(ResourceLocation id) {
+        var tag = new CompoundTag();
+        tag.putString("id", id.toString());
+        return tag;
+    }
+
+    private static CompoundTag region(RegionGrid.Cell cell, GuideVisits.Visit visit) {
+        var tag = new CompoundTag();
+        tag.putLong("x", cell.x());
+        tag.putLong("z", cell.z());
+        tag.putString("name", visit.name());
+        tag.putBoolean("home", visit.home());
+        return tag;
+    }
+
+    private static <T> List<T> page(CompoundTag result, List<T> items, int requested, int limit) {
+        int pages = Math.max(1, Math.ceilDiv(items.size(), limit));
+        int page = Math.clamp(requested, 0, pages - 1);
+        result.putInt("page", page);
+        result.putInt("pages", pages);
+        result.putInt("total", items.size());
+        return items.subList(page * limit, Math.min(items.size(), (page + 1) * limit));
+    }
+
+    private static <T> ListTag tags(List<T> values, Function<T, CompoundTag> encode) {
+        var tags = new ListTag();
+        values.forEach(value -> tags.add(encode.apply(value)));
+        return tags;
+    }
+}

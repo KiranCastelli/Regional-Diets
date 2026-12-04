@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 
 final class DietCommands {
     private static final int PAGE_SIZE = 8;
+    private static final Map<CommandDispatcher<CommandSourceStack>, DietCommands> DISPATCHERS = new java.util.WeakHashMap<>();
     private final EcologyDataReloadListener ecology;
     private DietIndex index;
     private Context lastContext;
@@ -34,7 +35,11 @@ final class DietCommands {
 
     static void register(CommandDispatcher<CommandSourceStack> dispatcher, EcologyDataReloadListener ecology) {
         var commands = new DietCommands(ecology);
+        synchronized (DISPATCHERS) {
+            DISPATCHERS.put(dispatcher, commands);
+        }
         dispatcher.register(Commands.literal("regionaldiet")
+            .then(Commands.literal("guide").executes(context -> GuideNetwork.open(context.getSource().getPlayerOrException())))
             .then(Commands.literal("status").executes(context -> commands.status(context.getSource())))
             .then(Commands.literal("pantry").executes(context -> commands.list(context.getSource(), 1, true))
                 .then(Commands.argument("page", IntegerArgumentType.integer(1))
@@ -53,7 +58,13 @@ final class DietCommands {
                     .executes(context -> commands.audit(context.getSource(), IntegerArgumentType.getInteger(context, "page"))))));
     }
 
-    private DietIndex index(CommandSourceStack source) {
+    static DietCommands forServer(net.minecraft.server.MinecraftServer server) {
+        synchronized (DISPATCHERS) {
+            return DISPATCHERS.get(server.getCommands().getDispatcher());
+        }
+    }
+
+    DietIndex index(CommandSourceStack source) {
         if (index == null) {
             // The dispatcher is replaced on a successful reload. Lazy binding observes the applied tags,
             // effective biome modifiers and the new live RecipeManager, including datapack overrides.
@@ -62,7 +73,11 @@ final class DietCommands {
         return index;
     }
 
-    private Context context(CommandSourceStack source) {
+    Context context(CommandSourceStack source) {
+        return context(source, null);
+    }
+
+    Context context(CommandSourceStack source, RegionGrid.Cell selected) {
         var level = source.getLevel();
         if (!Level.OVERWORLD.equals(level.dimension())) {
             message(source, "The regional pantry is available in the Overworld.");
@@ -70,8 +85,12 @@ final class DietCommands {
         }
         var pos = BlockPos.containing(source.getPosition());
         var grid = RegionalDietsConfig.regionGrid();
-        var cell = grid.cellAt(pos.getX(), pos.getZ());
+        var current = grid.cellAt(pos.getX(), pos.getZ());
+        var cell = selected == null ? current : selected;
         var composition = RegionCoverageData.get(level).composition(grid, cell, ecology.snapshot());
+        if (!cell.equals(current)) {
+            return new Context(cell, composition, null, grid.bounds(cell).possibleSamples());
+        }
         // Use the ordinary block-biome interpolation, but serve it from loaded chunks only.
         var holder = level.getBiomeManager().withDifferentSource((quartX, quartY, quartZ) -> {
             var chunk = level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(QuartPos.toBlock(quartX)),
@@ -82,7 +101,7 @@ final class DietCommands {
         return new Context(cell, composition, biome, grid.bounds(cell).possibleSamples());
     }
 
-    private DietAvailability menu(CommandSourceStack source, Context context) {
+    DietAvailability menu(CommandSourceStack source, Context context) {
         if (context.equals(lastContext)) {
             return lastMenu;
         }
@@ -110,13 +129,12 @@ final class DietCommands {
             message(source, "Observed ecology | " + groups);
         }
         if (context.currentBiome() != null) {
-            var nearby = DietAvailability.resolve(index(source), Map.of(context.currentBiome(), 1L));
+            var nearby = nearby(source, context);
             var here = entries(nearby, entry -> entry.steps() == 0);
             showNames(source, "Gather here (" + context.currentBiome() + ")", here, 6);
             showNames(source, "Prepare from this biome", preparedFoods(nearby), 6);
         }
-        var staples = preparedFoods(menu);
-        showNames(source, "Regional staples", staples.isEmpty() ? foods(menu) : staples, 8);
+        showNames(source, "Regional staples", staples(menu), 8);
         message(source, "Use /regionaldiet pantry for sources, /regionaldiet menu for all available foods, or /regionaldiet explain <item>.");
         return 1;
     }
@@ -220,11 +238,21 @@ final class DietCommands {
             && !index.intermediates().contains(entry.item()));
     }
 
-    private List<DietAvailability.Entry> foods(DietAvailability menu) {
+    List<DietAvailability.Entry> staples(DietAvailability menu) {
+        var prepared = preparedFoods(menu);
+        return prepared.isEmpty() ? foods(menu) : prepared;
+    }
+
+    DietAvailability nearby(CommandSourceStack source, Context context) {
+        return context.currentBiome() == null ? null
+            : DietAvailability.resolve(index(source), Map.of(context.currentBiome(), 1L));
+    }
+
+    List<DietAvailability.Entry> foods(DietAvailability menu) {
         return entries(menu, entry -> index.foods().contains(entry.item()));
     }
 
-    private static List<DietAvailability.Entry> entries(DietAvailability menu, Predicate<DietAvailability.Entry> allowed) {
+    static List<DietAvailability.Entry> entries(DietAvailability menu, Predicate<DietAvailability.Entry> allowed) {
         return menu.available().values().stream().filter(allowed).sorted(DietAvailability.PREFERENCE).toList();
     }
 
@@ -266,7 +294,7 @@ final class DietCommands {
         source.sendSuccess(() -> text, false);
     }
 
-    private record Context(RegionGrid.Cell cell, RegionComposition composition, ResourceLocation currentBiome, long possible) {
+    record Context(RegionGrid.Cell cell, RegionComposition composition, ResourceLocation currentBiome, long possible) {
         boolean partial() {
             return composition.observed() < Math.ceilDiv(possible, 4L);
         }

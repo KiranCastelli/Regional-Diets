@@ -45,7 +45,9 @@ final class RodSources {
             || definition.get("base_chance").getAsDouble() <= 0) {
             return Optional.empty();
         }
-        var item = ResourceLocation.parse(catchInfo.getAsJsonObject("item").get("id").getAsString());
+        var encodedItem = catchInfo.get("item");
+        var item = ResourceLocation.parse(encodedItem.isJsonPrimitive()
+            ? encodedItem.getAsString() : encodedItem.getAsJsonObject().get("id").getAsString());
         var restrictions = new ArrayList<Selector>();
         var details = new ArrayList<String>();
         boolean water = false;

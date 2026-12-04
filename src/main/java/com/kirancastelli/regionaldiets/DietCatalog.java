@@ -38,13 +38,14 @@ record DietCatalog(List<Source> sources, List<ResourceLocation> recipeSerializer
     record Source(ResourceLocation item, Method method, List<ResourceLocation> targets,
                   Optional<ResourceLocation> biomeTag, Optional<ResourceLocation> lootTable,
                   List<ResourceLocation> requires, String evidence, boolean specialist) {
+        private static final Codec<List<ResourceLocation>> SOURCE_IDS = ResourceLocation.CODEC.listOf();
         static final Codec<Source> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("item").forGetter(Source::item),
             StringRepresentable.fromEnum(Method::values).fieldOf("method").forGetter(Source::method),
-            IDS.optionalFieldOf("targets", List.of()).forGetter(Source::targets),
+            SOURCE_IDS.optionalFieldOf("targets", List.of()).forGetter(Source::targets),
             ResourceLocation.CODEC.optionalFieldOf("biome_tag").forGetter(Source::biomeTag),
             ResourceLocation.CODEC.optionalFieldOf("loot_table").forGetter(Source::lootTable),
-            IDS.optionalFieldOf("requires", List.of()).forGetter(Source::requires),
+            SOURCE_IDS.optionalFieldOf("requires", List.of()).forGetter(Source::requires),
             Codec.STRING.fieldOf("evidence").forGetter(Source::evidence),
             Codec.BOOL.optionalFieldOf("specialist", false).forGetter(Source::specialist)
         ).apply(instance, Source::new));
