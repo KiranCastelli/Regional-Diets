@@ -14,7 +14,7 @@ The [row audit](spawn-balance-audit.json) records the disposition of all 76 anim
 
 ## Where to look for crops
 
-Wild features apply as chunks generate. The attempt figures below apply **before** the feature checks terrain and survival. Cultivated crops, their seed recipes, and pre-existing wild patches keep functioning.
+Wild features apply as chunks generate. The seven managed Farmer’s Delight crops use the same habitat tag at biome injection and at the patch position as of 0.6.4. The retained temperature and exclusion filters apply before a patch is added to a biome. The attempt figures below apply **before** the feature checks terrain and survival. Cultivated crops, their seed recipes, and pre-existing wild patches keep functioning.
 
 | Crop or plant | Where to look |
 | --- | --- |

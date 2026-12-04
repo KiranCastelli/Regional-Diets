@@ -17,7 +17,7 @@
     },
     {
       "type": "farmersdelight:biome_tag",
-      "tag": "minecraft:is_overworld"
+      "tag": "regional_diets:crops/farmersdelight/wild_rice"
     }
   ],
   "neoforge:conditions": [
