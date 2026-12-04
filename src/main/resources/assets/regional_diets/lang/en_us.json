@@ -91,6 +91,5 @@
   "food.regional_diets.exotic.local": "This food is already local to the current region.",
   "food.regional_diets.exotic.unconfirmed": "Survey more of this cell before declaring the food exotic.",
   "food.regional_diets.exotic.exotic_active": "The Exotic slot is already active.",
-  "food.regional_diets.exotic.origin_unknown": "The guide has no verified source for this food in another region you visited.",
   "food.regional_diets.exotic.busy": "Finish using your current item first."
 }

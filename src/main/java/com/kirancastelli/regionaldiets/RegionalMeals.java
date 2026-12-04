@@ -131,13 +131,6 @@ final class RegionalMeals {
         if (meal.context().partial()) return reject(player, "unconfirmed");
         if (state(player).getInt("exotic_ticks") > 0) return reject(player, "exotic_active");
 
-        var visits = GuideVisits.get(player);
-        var grid = RegionalDietsConfig.regionGrid();
-        boolean elsewhere = visits.recent(player.getUUID(), grid).stream()
-            .filter(cell -> !cell.equals(meal.context().cell()))
-            .anyMatch(cell -> DietAvailability.resolve(meal.diet().index(meal.source()),
-                RegionCoverageData.get(player.serverLevel()).coverage(grid, cell)).available().containsKey(id));
-        if (!elsewhere) return reject(player, "origin_unknown");
         if (!player.getAbilities().instabuild) {
             item.shrink(1);
             properties.usingConvertsTo().ifPresent(container -> {

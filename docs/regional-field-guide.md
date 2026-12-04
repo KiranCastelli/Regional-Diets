@@ -24,7 +24,7 @@ Open **Map** from a region tab. North is up and the frame is the fixed cell boun
 
 ## Regional meals with Valheim Reforged
 
-Regional Diets 0.9.0 supports Spice of Life: Valheim Reforged **1.1.7**. The four labels near the HUD show the three native meals and the separate Exotic effect. Highlighted slots have earned a bonus. Food tooltips show local availability and distinguish staples and delicacies for the current Overworld cell. Existing meals retain the bonus earned when served even when you travel. The Field Guide and tooltip classifications also work with the standalone mod.
+Regional Diets 0.9.1 supports Spice of Life: Valheim Reforged **1.1.7**. The four labels near the HUD show the three native meals and the separate Exotic effect. Highlighted slots have earned a bonus. Food tooltips show local availability and distinguish staples and delicacies for the current Overworld cell. Existing meals retain the bonus earned when served even when you travel. The Field Guide and tooltip classifications also work with the standalone mod.
 
 | Slot | Bonus | Qualification |
 | --- | --- | --- |
@@ -35,6 +35,6 @@ Regional Diets 0.9.0 supports Spice of Life: Valheim Reforged **1.1.7**. The fou
 
 When Valheim accepts a normal meal, the addon prefers Delicacy, then Staple, then Variety when the corresponding slot is available. If no bonus slot can take it, the meal keeps normal Valheim placement and stats. A serving earns at most one bonus. A single-ingredient preparation follows its ingredient chain for Variety, so two recipes that turn the same egg into a fried egg share a family.
 
-The Exotic command consumes one serving, can run with all three normal slots occupied, and grants the movement effect alone. It requires a verified source in the saved survey of another cell you visited. The current cell must be sufficiently surveyed (at least one quarter of its sample positions), with no known local route for that exact item. Ownership of a food does not establish where it came from. A quarter survey is the eligibility threshold, so later discoveries can change a future serving's qualification. Travel does not invalidate an effect already earned.
+The Exotic command consumes one serving, can run with all three normal slots occupied, and grants the movement effect alone. The current cell must be sufficiently surveyed (at least one quarter of its sample positions), with no known local route for that exact item. Food acquired through trades, chests, or other players can qualify. A quarter survey is the eligibility threshold, so later discoveries can change a future serving's qualification. Travel does not invalidate an effect already earned.
 
-To test, hover a known staple and a delicacy in your inventory. Eat each with an open role slot and check the highlighted label. Rotate three different local food families through Variety, then try repeating one of the last two. For Exotic, hold a known food from a previously visited cell and run the command in a sufficiently surveyed cell where the pantry cannot supply it.
+To test, hover a known staple and a delicacy in your inventory. Eat each with an open role slot and check the highlighted label. Rotate three different local food families through Variety, then try repeating one of the last two. For Exotic, hold a food acquired from a trade or chest and run the command in a sufficiently surveyed cell where the pantry cannot supply it.
