@@ -7,7 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 final class MealBonuses {
     static final double DELICACY_DURATION = 1.5;
     static final double STAPLE_REGEN = 12;
-    static final double VARIETY_SPEED = 1.5;
+    private static final double VARIETY_DAMAGE_DELAY = 0.85;
 
     private MealBonuses() { }
 
@@ -79,8 +79,8 @@ final class MealBonuses {
         return changed;
     }
 
-    static double regenerationPeriod(double nativePeriod, boolean varied) {
-        return varied ? Math.max(1, Math.round(nativePeriod / VARIETY_SPEED)) : nativePeriod;
+    static double varietyDamageDelay(double cooldown) {
+        return Math.ceil(cooldown * VARIETY_DAMAGE_DELAY);
     }
 
     private static String id(ValheimSlots.Slot slot) {

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -104,6 +105,11 @@ final class RegionalMeals {
                         next.add(StringTag.valueOf(family.toString()));
                         if (!history.isEmpty()) next.add(history.getFirst());
                         state.put("variety", next);
+                        var previousMeals = state.getList("variety_meals", Tag.TAG_STRING);
+                        var recentMeals = new ListTag();
+                        recentMeals.add(StringTag.valueOf(item.toString()));
+                        if (!previousMeals.isEmpty()) recentMeals.add(previousMeals.getFirst());
+                        state.put("variety_meals", recentMeals);
                     }
                     player.displayClientMessage(Component.translatable("food.regional_diets.earned",
                         Component.translatable("food.regional_diets.role." + destination)).withStyle(ChatFormatting.GOLD), true);
@@ -173,12 +179,25 @@ final class RegionalMeals {
         var state = state(player);
         if (MealBonuses.reconcile(state, slots) || moved) {
             valheim.update(player, slots);
+        } else if (state.getBoolean("accelerated")) {
+            // Clear the previous release's saved cadence modifier when upgrading.
+            valheim.restoreRegenerationPeriod(player);
         }
-        boolean variety = MealBonuses.active(state, slots, 2);
-        if (variety || state.getBoolean("accelerated")) {
-            valheim.setRegenerationPeriod(player, slots, variety);
+        state.remove("accelerated");
+    }
+
+    static void onDamage(LivingDamageEvent.Pre event) {
+        if (valheim == null || event.getNewDamage() <= 0 || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
         }
-        state.putBoolean("accelerated", variety);
+        try {
+            if (MealBonuses.active(state(player), valheim.read(player), 2)) {
+                // Valheim starts its cooldown on the same event at normal priority.
+                valheim.shortenDamageCooldown(player);
+            }
+        } catch (ReflectiveOperationException error) {
+            disable(error);
+        }
     }
 
     static int exotic(ServerPlayer player) {
@@ -277,6 +296,7 @@ final class RegionalMeals {
                 packet.put("slots", items);
                 packet.putInt("selected", SELECTED.getOrDefault(player, AUTO));
                 var state = state(player);
+                packet.put("variety_meals", state.getList("variety_meals", Tag.TAG_STRING).copy());
                 packet.putString("exotic", state.getString("exotic_item"));
                 packet.putInt("exotic_seconds", Math.ceilDiv(state.getInt("exotic_ticks"), 20));
             } catch (ReflectiveOperationException error) {

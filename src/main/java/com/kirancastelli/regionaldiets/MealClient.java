@@ -32,6 +32,11 @@ public final class MealClient {
 
     static void receive(CompoundTag data) {
         connection = Minecraft.getInstance().getConnection();
+        if (data.contains("slots", Tag.TAG_LIST) && (data.getInt("selected") != snapshot.getInt("selected")
+            || !data.get("slots").equals(snapshot.get("slots"))
+            || !data.getString("exotic").equals(snapshot.getString("exotic")))) {
+            MealAutoHud.reveal();
+        }
         snapshot = data;
     }
 
@@ -90,42 +95,73 @@ public final class MealClient {
         if (client.options.hideGui || !hasSlots(client)) {
             return;
         }
+        float opacity = MealAutoHud.opacity(event.getPartialTick().getGameTimeDeltaPartialTick(false));
+        if (opacity < 0.02f) return;
         var g = event.getGuiGraphics();
         var slots = snapshot.getList("slots", Tag.TAG_COMPOUND);
-        int x = g.guiWidth() - 96;
+        int x = g.guiWidth() - 108;
         int y = Math.max(12, g.guiHeight() - 160);
         int selected = snapshot.getInt("selected");
         if (selected == RegionalMeals.AUTO) {
-            g.drawString(client.font, Component.translatable("food.regional_diets.auto"), x + 3, y - 10, 0xffcbd3bd, true);
+            g.drawString(client.font, Component.translatable("food.regional_diets.auto"), x + 3, y - 10,
+                faded(0xffcbd3bd, opacity), true);
         }
         for (int i = 0; i < slots.size(); i++) {
             var slot = slots.getCompound(i);
-            drawSlot(client, g, x, y, i, slot.getString("item"), slot.getBoolean("bonus"), i == selected);
+            drawSlot(client, g, x, y, i, slot.getString("item"), slot.getBoolean("bonus"), i == selected, opacity);
+            if (i == 2) {
+                var history = snapshot.getList("variety_meals", Tag.TAG_STRING);
+                for (int index = 0; index < 2; index++) {
+                    int iconX = x + 63 + 18 * index;
+                    g.fill(iconX, y + 1, iconX + 16, y + 17, faded(0x8837342a, opacity));
+                    if (index < history.size()) {
+                        drawItem(g, history.getString(index), iconX, y + 1, opacity);
+                    }
+                }
+            }
             y += 20;
         }
-        drawSlot(client, g, x, y, 3, snapshot.getString("exotic"), snapshot.getInt("exotic_seconds") > 0, selected == RegionalMeals.EXOTIC);
+        drawSlot(client, g, x, y, 3, snapshot.getString("exotic"), snapshot.getInt("exotic_seconds") > 0,
+            selected == RegionalMeals.EXOTIC, opacity);
         int time = snapshot.getInt("exotic_seconds");
         if (time > 0) {
             g.drawString(client.font, (time / 60) + ":" + String.format(java.util.Locale.ROOT, "%02d", time % 60),
-                x + 58, y + 6, 0xffffe8b8, true);
+                x + 58, y + 6, faded(0xffffe8b8, opacity), true);
         }
     }
 
     private static void drawSlot(Minecraft client, net.minecraft.client.gui.GuiGraphics g, int x, int y, int role,
-                                 String id, boolean bonus, boolean selected) {
+                                 String id, boolean bonus, boolean selected, float opacity) {
         int fill = bonus ? 0xb35a4126 : 0x950e1814;
-        g.fill(x, y, x + 88, y + 19, fill);
-        g.fill(x, y, x + 2, y + 19, bonus ? 0xffd5a856 : 0xff657957);
+        g.fill(x, y, x + 100, y + 19, faded(fill, opacity));
+        g.fill(x, y, x + 2, y + 19, faded(bonus ? 0xffd5a856 : 0xff657957, opacity));
         if (selected) {
-            g.renderOutline(x, y, 88, 19, 0xfff9e9a1);
+            g.renderOutline(x, y, 100, 19, faded(0xfff9e9a1, opacity));
         }
-        if (!id.isEmpty()) {
-            var key = ResourceLocation.tryParse(id);
-            if (key != null) {
-                BuiltInRegistries.ITEM.getOptional(key).ifPresent(item -> g.renderItem(item.getDefaultInstance(), x + 3, y + 1));
-            }
-        }
+        drawItem(g, id, x + 3, y + 1, opacity);
         g.drawString(client.font, Component.translatable("food.regional_diets.role." + role),
-            x + 22, y + 6, bonus ? 0xffffe8b8 : 0xffcbd3bd, true);
+            x + 22, y + 6, faded(bonus ? 0xffffe8b8 : 0xffcbd3bd, opacity), true);
+    }
+
+    private static void drawItem(net.minecraft.client.gui.GuiGraphics g, String id, int x, int y, float opacity) {
+        if (id.isEmpty()) return;
+        var key = ResourceLocation.tryParse(id);
+        if (key == null) return;
+        BuiltInRegistries.ITEM.getOptional(key).ifPresent(item -> {
+            if (opacity == 1) {
+                g.renderItem(item.getDefaultInstance(), x, y);
+            } else {
+                g.setColor(1, 1, 1, opacity);
+                try {
+                    g.renderItem(item.getDefaultInstance(), x, y);
+                } finally {
+                    g.setColor(1, 1, 1, 1);
+                }
+            }
+        });
+    }
+
+    private static int faded(int argb, float opacity) {
+        return (argb & 0x00ffffff) | (Math.round((argb >>> 24) * opacity) << 24);
     }
 }

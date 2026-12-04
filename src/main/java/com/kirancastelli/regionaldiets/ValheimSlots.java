@@ -16,8 +16,7 @@ final class ValheimSlots {
     private final Field[] durations = new Field[3];
     private final Field[] health = new Field[3];
     private final Field[] regeneration = new Field[3];
-    private final Field regenPeriod;
-    private final Supplier<?> baseRegen;
+    private final Field regenCooldown;
     private final Method sync;
     private final Method healthCheck;
 
@@ -35,9 +34,7 @@ final class ValheimSlots {
             health[i] = type.getField("health_boost_slot_" + slot);
             regeneration[i] = type.getField("regen_factor_slot_" + slot);
         }
-        regenPeriod = type.getField("regen_factor");
-        var config = Class.forName(prefix + "configuration.CommonConfiguration");
-        baseRegen = (Supplier<?>) config.getField("BASE_REGEN_RATE").get(null);
+        regenCooldown = type.getField("regen_cooldown");
         sync = type.getMethod("markSyncDirty");
         healthCheck = Class.forName(prefix + "procedures.HealthCheckProcedure").getMethod("execute", Entity.class);
     }
@@ -82,14 +79,15 @@ final class ValheimSlots {
         sync.invoke(variables);
     }
 
-    void setRegenerationPeriod(Entity player, Slot[] slots, boolean variety) throws ReflectiveOperationException {
+    void restoreRegenerationPeriod(Entity player) throws ReflectiveOperationException {
+        healthCheck.invoke(null, player);
+    }
+
+    void shortenDamageCooldown(Entity player) throws ReflectiveOperationException {
         var variables = player.getData(attachment.get());
-        // Valheim subtracts the three slots' regeneration points from its configured interval.
-        double interval = Math.clamp(((Number) baseRegen.get()).doubleValue(), 20, 200);
-        double nativePeriod = Math.max(10, interval - slots[0].regen() - slots[1].regen() - slots[2].regen());
-        double desired = MealBonuses.regenerationPeriod(nativePeriod, variety);
-        if (regenPeriod.getDouble(variables) != desired) {
-            regenPeriod.setDouble(variables, desired);
+        double cooldown = regenCooldown.getDouble(variables);
+        if (cooldown > 0) {
+            regenCooldown.setDouble(variables, MealBonuses.varietyDamageDelay(cooldown));
             sync.invoke(variables);
         }
     }

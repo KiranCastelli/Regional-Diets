@@ -50,6 +50,7 @@ public final class RegionalDiets {
         NeoForge.EVENT_BUS.addListener(NaturalWaterHabitat::check);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, RegionalMeals::beforeFinish);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::afterFinish);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::onDamage);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::tick);
 
         LOGGER.info("Regional Diets initialized");
