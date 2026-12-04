@@ -30,3 +30,5 @@ Once per second the mod checks already loaded chunks in a 3 × 3 chunk area arou
 Phases 4–6 add [regional ecology composition, natural animal distribution, and canonical wild crops](docs/phases-4-to-6.md).
 
 [Spawn balance in 0.6.1](docs/spawn-balance.md) details the expanded animal rules, current crop habitats, and how the profile ZIP works alongside the Still Life Animal Garden overlay.
+
+[Ecology diet planning](docs/ecology-diet-planning.md) maps current ingredients, four candidate foods per ecology, and priorities for a future spawn balance pass.
