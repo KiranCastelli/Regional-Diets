@@ -91,5 +91,9 @@
   "food.regional_diets.exotic.local": "This food is already local to the current region.",
   "food.regional_diets.exotic.unconfirmed": "Survey more of this cell before declaring the food exotic.",
   "food.regional_diets.exotic.exotic_active": "The Exotic slot is already active.",
-  "food.regional_diets.exotic.busy": "Finish using your current item first."
+  "food.regional_diets.exotic.busy": "Finish using your current item first.",
+  "key.categories.regional_diets": "Regional Diets",
+  "key.regional_diets.cycle_meal_slot": "Cycle meal slot",
+  "food.regional_diets.auto": "Auto",
+  "food.regional_diets.selected": "Meal slot: %s"
 }

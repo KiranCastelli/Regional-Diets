@@ -20,7 +20,7 @@ final class GuideNetwork {
     private static final Map<ServerPlayer, Integer> LAST_REQUEST = new WeakHashMap<>();
 
     static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("3");
+        var registrar = event.registrar("4");
         MealNetwork.register(registrar);
         registrar.playToServer(Request.TYPE, Request.CODEC, (request, context) -> {
             if (context.player() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {

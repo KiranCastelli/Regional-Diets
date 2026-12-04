@@ -10,6 +10,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -35,6 +36,9 @@ public final class RegionalDiets {
         GuideItems.ITEMS.register(modBus);
         modBus.addListener(GuideItems::creativeTab);
         modBus.addListener(GuideNetwork::register);
+        if (FMLLoader.getDist().isClient()) {
+            modBus.addListener(MealClient::registerKeys);
+        }
 
         container.registerConfig(ModConfig.Type.COMMON, RegionalDietsConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, RegionalDietsConfig.REGION_SPEC);
@@ -46,7 +50,7 @@ public final class RegionalDiets {
         NeoForge.EVENT_BUS.addListener(NaturalWaterHabitat::check);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, RegionalMeals::beforeFinish);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::afterFinish);
-        NeoForge.EVENT_BUS.addListener(RegionalMeals::tick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegionalMeals::tick);
 
         LOGGER.info("Regional Diets initialized");
     }

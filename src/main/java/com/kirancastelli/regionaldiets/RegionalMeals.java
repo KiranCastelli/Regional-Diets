@@ -23,6 +23,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 final class RegionalMeals {
+    static final int AUTO = -1;
+    static final int EXOTIC = 3;
+    private static final Map<ServerPlayer, Integer> SELECTED = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> LAST_INPUT = new WeakHashMap<>();
     private static final int EXOTIC_TICKS = 6 * 60 * 20;
     private static final ResourceLocation EXOTIC_SPEED = ResourceLocation.fromNamespaceAndPath(RegionalDiets.MOD_ID, "exotic_travel");
     private static final List<String> EXCLUDED = List.of("not_food", "not_food_compat", "spoiled_food", "spoiled_food_compat");
@@ -41,7 +45,9 @@ final class RegionalMeals {
     static void beforeFinish(LivingEntityUseItemEvent.Finish event) {
         if (valheim != null && event.getEntity() instanceof ServerPlayer player && allowed(event.getItem())) {
             try {
-                BEFORE.put(player, valheim.read(player));
+                var slots = valheim.read(player);
+                reconcile(player, slots, false);
+                BEFORE.put(player, slots);
             } catch (ReflectiveOperationException error) {
                 disable(error);
             }
@@ -70,35 +76,41 @@ final class RegionalMeals {
                 return;
             }
             var state = state(player);
-            var active = state.getCompound("active");
-            active.remove(Integer.toString(accepted));
-            state.put("active", active);
+            MealBonuses.clear(state, accepted);
             var meal = current(player);
+            int chosen = SELECTED.getOrDefault(player, AUTO);
+            if (chosen != AUTO) SELECTED.remove(player);
             if (meal != null) {
                 var item = itemId(event.getItem());
                 var roles = meal.roles();
                 var family = roles.family(item);
                 var history = state.getList("variety", Tag.TAG_STRING);
-                boolean varied = history.stream().noneMatch(value -> value.getAsString().equals(family.toString()));
-                int target = target(accepted, after, roles.delicacies().contains(item), roles.staples().contains(item),
-                    varied && roles.menu().available().containsKey(item));
-                if (target >= 0) {
+                boolean local = roles.menu().available().containsKey(item);
+                boolean varied = local && history.stream().noneMatch(value -> value.getAsString().equals(family.toString()));
+                boolean[] eligible = { roles.delicacies().contains(item), roles.staples().contains(item), varied };
+                int reserved = target(accepted, after, chosen, eligible);
+                int destination = reserved < 0 ? accepted : reserved;
+                boolean qualified = reserved >= 0 && eligible[reserved];
+                if (destination != accepted) {
                     var food = after[accepted];
-                    after[accepted] = after[target];
-                    after[target] = boost(target, food);
-                    valheim.update(player, after);
-                    active.putString(Integer.toString(target), item.toString());
-                    if (target == 2) {
+                    after[accepted] = after[destination];
+                    after[destination] = food;
+                    MealBonuses.clear(state, destination);
+                }
+                MealBonuses.record(state, destination, after[destination], local, qualified);
+                if (qualified) {
+                    if (destination == 2) {
                         var next = new ListTag();
                         next.add(StringTag.valueOf(family.toString()));
-                        if (!history.isEmpty()) {
-                            next.add(history.getFirst());
-                        }
+                        if (!history.isEmpty()) next.add(history.getFirst());
                         state.put("variety", next);
                     }
                     player.displayClientMessage(Component.translatable("food.regional_diets.earned",
-                        Component.translatable("food.regional_diets.role." + target)).withStyle(ChatFormatting.GOLD), true);
+                        Component.translatable("food.regional_diets.role." + destination)).withStyle(ChatFormatting.GOLD), true);
                 }
+                reconcile(player, after, destination != accepted);
+            } else {
+                reconcile(player, after, false);
             }
             sync(player);
         } catch (ReflectiveOperationException error) {
@@ -106,23 +118,74 @@ final class RegionalMeals {
         }
     }
 
-    static int target(int accepted, ValheimSlots.Slot[] slots, boolean delicacy, boolean staple, boolean variety) {
-        if (delicacy && (accepted == 0 || slots[0].empty())) return 0;
-        if (staple && (accepted == 1 || slots[1].empty())) return 1;
-        if (variety && (accepted == 2 || slots[2].empty())) return 2;
+    static int target(int accepted, ValheimSlots.Slot[] slots, int chosen, boolean[] eligible) {
+        if (chosen >= 0 && chosen < EXOTIC) {
+            return chosen == accepted || slots[chosen].empty() ? chosen : -1;
+        }
+        for (int i = 0; i < eligible.length; i++) {
+            if (eligible[i] && (i == accepted || slots[i].empty())) return i;
+        }
         return -1;
     }
 
-    static ValheimSlots.Slot boost(int target, ValheimSlots.Slot slot) {
-        return new ValheimSlots.Slot(slot.item(), slot.ticks() * (target == 1 ? 1.15 : 1),
-            slot.health() * (target == 0 ? 1.20 : 1), slot.regen() * (target == 0 ? 1.20 : target == 2 ? 1.10 : 1));
+    static int nextSlot(int selected, boolean[] available) {
+        for (int next = selected + 1; next <= EXOTIC; next++) {
+            if (available[next]) return next;
+        }
+        return AUTO;
+    }
+
+    static void input(ServerPlayer player, java.util.Optional<ResourceLocation> exoticItem) {
+        if (valheim == null || !player.isAlive() || player.isSpectator() || player.isUsingItem()) return;
+        int tick = player.tickCount;
+        if (LAST_INPUT.getOrDefault(player, tick - 1) == tick) return;
+        LAST_INPUT.put(player, tick);
+        int selected = SELECTED.getOrDefault(player, AUTO);
+        if (exoticItem.isPresent()) {
+            if (selected == EXOTIC && itemId(player.getMainHandItem()).equals(exoticItem.get())) {
+                exotic(player);
+            }
+            return;
+        }
+        try {
+            var slots = valheim.read(player);
+            var held = player.getMainHandItem();
+            boolean[] available = new boolean[4];
+            for (int i = 0; i < slots.length; i++) {
+                available[i] = slots[i].empty() || slots[i].item().is(held.getItem());
+            }
+            var meal = current(player);
+            available[EXOTIC] = meal != null && !meal.context().partial() && allowed(held)
+                && state(player).getInt("exotic_ticks") <= 0 && !meal.roles().menu().available().containsKey(itemId(held));
+            int next = nextSlot(selected, available);
+            if (next == AUTO) SELECTED.remove(player);
+            else SELECTED.put(player, next);
+            player.displayClientMessage(Component.translatable("food.regional_diets.selected",
+                Component.translatable(next == AUTO ? "food.regional_diets.auto" : "food.regional_diets.role." + next)), true);
+            sync(player);
+        } catch (ReflectiveOperationException error) {
+            disable(error);
+        }
+    }
+
+    private static void reconcile(ServerPlayer player, ValheimSlots.Slot[] slots, boolean moved)
+            throws ReflectiveOperationException {
+        var state = state(player);
+        if (MealBonuses.reconcile(state, slots) || moved) {
+            valheim.update(player, slots);
+        }
+        boolean variety = MealBonuses.active(state, slots, 2);
+        if (variety || state.getBoolean("accelerated")) {
+            valheim.setRegenerationPeriod(player, slots, variety);
+        }
+        state.putBoolean("accelerated", variety);
     }
 
     static int exotic(ServerPlayer player) {
         if (valheim == null) return reject(player, "integration_disabled");
         var meal = current(player);
         if (meal == null) return reject(player, "overworld");
-        if (player.isUsingItem()) return reject(player, "busy");
+        if (player.isUsingItem() || !player.isAlive() || player.isSpectator()) return reject(player, "busy");
         var item = player.getMainHandItem();
         var properties = item.getFoodProperties(player);
         if (properties == null || !allowed(item)) return reject(player, "hold_food");
@@ -142,6 +205,7 @@ final class RegionalMeals {
         state(player).putString("exotic_item", id.toString());
         applySpeed(player, true);
         player.displayClientMessage(Component.translatable("food.regional_diets.exotic_earned").withStyle(ChatFormatting.GOLD), true);
+        SELECTED.remove(player);
         sync(player);
         return 1;
     }
@@ -156,6 +220,13 @@ final class RegionalMeals {
             if (ticks == 1) {
                 applySpeed(player, false);
                 state.remove("exotic_item");
+            }
+        }
+        if (valheim != null) {
+            try {
+                reconcile(player, valheim.read(player), false);
+            } catch (ReflectiveOperationException error) {
+                disable(error);
             }
         }
         if (player.tickCount % 40 == 0) {
@@ -204,6 +275,7 @@ final class RegionalMeals {
                     items.add(tag);
                 }
                 packet.put("slots", items);
+                packet.putInt("selected", SELECTED.getOrDefault(player, AUTO));
                 var state = state(player);
                 packet.putString("exotic", state.getString("exotic_item"));
                 packet.putInt("exotic_seconds", Math.ceilDiv(state.getInt("exotic_ticks"), 20));

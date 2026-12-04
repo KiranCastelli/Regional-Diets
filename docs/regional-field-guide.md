@@ -24,17 +24,19 @@ Open **Map** from a region tab. North is up and the frame is the fixed cell boun
 
 ## Regional meals with Valheim Reforged
 
-Regional Diets 0.9.1 supports Spice of Life: Valheim Reforged **1.1.7**. The four labels near the HUD show the three native meals and the separate Exotic effect. Highlighted slots have earned a bonus. Food tooltips show local availability and distinguish staples and delicacies for the current Overworld cell. Existing meals retain the bonus earned when served even when you travel. The Field Guide and tooltip classifications also work with the standalone mod.
+Regional Diets 0.9.2 supports Spice of Life: Valheim Reforged **1.1.7**. The four HUD labels show the three native meals and the separate Exotic effect. Gold indicates an active bonus, and a pale outline marks the currently selected slot. Food tooltips show local availability and distinguish staples and delicacies for the current Overworld cell.
+
+Press **V** (rebind **Cycle meal slot** under **Regional Diets**) to cycle through available slots. Use the food normally to fill the selected slot. **Auto** picks the first available qualifying role in Delicacy, Staple, Variety order. An ordinary meal can fill an available normal slot and keep its usual Valheim stats. An occupied slot holding a different item stays occupied until Valheim clears it. Manual selection resets to Auto after a serving.
 
 | Slot | Bonus | Qualification |
 | --- | --- | --- |
-| Delicacy | 20% more Valheim health and regeneration | One of the current surveyed cell's shortlisted delicacies |
-| Staple | 15% longer Valheim food duration | One of the current cell's staples |
-| Variety | 10% more Valheim regeneration | Local food from a family different from both of the last two foods that earned Variety |
-| Exotic | 10% movement speed for six minutes | Use `/regionaldiet exotic` with an eligible food held in the main hand |
+| Delicacy | Local meals last 50% longer while active | One of the current surveyed cell's shortlisted delicacies |
+| Staple | +12 Valheim regeneration points for each active local meal | One of the current cell's staples |
+| Variety | Valheim regeneration ticks 50% more often while active, rounded to the nearest whole tick interval | Local food from a family different from both of the last two foods that earned Variety |
+| Exotic | 10% movement speed for six minutes | Select Exotic and use a qualifying main-hand food |
 
-When Valheim accepts a normal meal, the addon prefers Delicacy, then Staple, then Variety when the corresponding slot is available. If no bonus slot can take it, the meal keeps normal Valheim placement and stats. A serving earns at most one bonus. A single-ingredient preparation follows its ingredient chain for Variety, so two recipes that turn the same egg into a fried egg share a family.
+Delicacy and Staple apply to all active meals that were local when served, including meals already in a slot and foods served without a role bonus. They apply and expire with their source slot. Variety also helps when the other meals are imported and respects Valheim's damage cooldown and regeneration settings. A single-ingredient preparation follows its ingredient chain for Variety, so two recipes that turn the same egg into a fried egg share a family. When upgrading an existing save, qualifying meals already marked in a role keep their roles and switch to the new bonuses. A meal already in an ordinary slot becomes eligible for the shared boosts upon its next serving from a local source.
 
-The Exotic command consumes one serving, can run with all three normal slots occupied, and grants the movement effect alone. The current cell must be sufficiently surveyed (at least one quarter of its sample positions), with no known local route for that exact item. Food acquired through trades, chests, or other players can qualify. A quarter survey is the eligibility threshold, so later discoveries can change a future serving's qualification. Travel does not invalidate an effect already earned.
+Exotic consumes one serving and grants the movement effect alone, even with all three normal slots occupied. Hold an eligible main-hand food to include Exotic in the cycle. The current cell must be sufficiently surveyed (at least one quarter of its sample positions), with no known local route for that exact item. Food acquired through trades, chests, or other players can qualify. Later discoveries can change a future serving's qualification.
 
-To test, hover a known staple and a delicacy in your inventory. Eat each with an open role slot and check the highlighted label. Rotate three different local food families through Variety, then try repeating one of the last two. For Exotic, hold a food acquired from a trade or chest and run the command in a sufficiently surveyed cell where the pantry cannot supply it.
+To test, eat a plain local food before a delicacy and a staple, then compare the local meal's timer and regeneration with imported food. Press **V** while holding food and check the highlighted slot before serving. For Exotic, hold a traded or looted food in a sufficiently surveyed cell where the pantry cannot supply it, select **Exotic**, and right-click.

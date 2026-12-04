@@ -40,7 +40,6 @@ final class DietCommands {
         }
         dispatcher.register(Commands.literal("regionaldiet")
             .then(Commands.literal("guide").executes(context -> GuideNetwork.open(context.getSource().getPlayerOrException())))
-            .then(Commands.literal("exotic").executes(context -> RegionalMeals.exotic(context.getSource().getPlayerOrException())))
             .then(Commands.literal("status").executes(context -> commands.status(context.getSource())))
             .then(Commands.literal("pantry").executes(context -> commands.list(context.getSource(), 1, true))
                 .then(Commands.argument("page", IntegerArgumentType.integer(1))
