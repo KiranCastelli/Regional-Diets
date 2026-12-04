@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "#regional_ecology:ocean/arctic_deep",
+    "#regional_ecology:ocean/arctic_shallow",
+    "#regional_ecology:ocean/cold_deep",
+    "#regional_ecology:ocean/cold_shallow",
+    "#regional_ecology:ocean/temperate_deep",
+    "#regional_ecology:ocean/temperate_shallow",
+    "#regional_ecology:ocean/tropical_deep",
+    "#regional_ecology:ocean/tropical_shallow",
+    "#regional_ecology:ocean/warm_deep",
+    "#regional_ecology:ocean/warm_shallow",
+    "#regional_ecology:river/arctic",
+    "#regional_ecology:river/arid",
+    "#regional_ecology:river/boreal",
+    "#regional_ecology:river/temperate",
+    "#regional_ecology:river/tropical",
+    "#regional_ecology:river/warm",
+    "#regional_ecology:shore/arctic",
+    "#regional_ecology:shore/arid",
+    "#regional_ecology:shore/temperate",
+    "#regional_ecology:shore/tropical",
+    "#regional_ecology:shore/warm",
+    "#regional_ecology:wetland/arid",
+    "#regional_ecology:wetland/bog_fen",
+    "#regional_ecology:wetland/cold",
+    "#regional_ecology:wetland/mangrove",
+    "#regional_ecology:wetland/marsh_floodplain",
+    "#regional_ecology:wetland/tropical",
+    "#regional_ecology:wetland/wooded"
+  ]
+}

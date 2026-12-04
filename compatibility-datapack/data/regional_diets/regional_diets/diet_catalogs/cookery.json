@@ -1,0 +1,108 @@
+{
+  "recipe_serializers": [
+    "minecraft:crafting_shaped",
+    "minecraft:crafting_shapeless",
+    "minecraft:smelting",
+    "minecraft:smoking",
+    "minecraft:campfire_cooking",
+    "farmersdelight:cooking",
+    "farmersdelight:cutting",
+    "kaleidoscope_cookery:pot",
+    "kaleidoscope_cookery:flex_pot",
+    "kaleidoscope_cookery:stockpot",
+    "kaleidoscope_cookery:flex_stockpot",
+    "kaleidoscope_cookery:chopping_board",
+    "kaleidoscope_cookery:steamer",
+    "kaleidoscope_cookery:bamboo_tray",
+    "kaleidoscope_cookery:rice_bowl",
+    "youkaisfeasts:steaming",
+    "youkaisfeasts:drying_rack",
+    "youkaisfeasts:unordered_cooking",
+    "youkaisfeasts:cuisine_ordered"
+  ],
+  "distinct_ingredients": [
+    "kaleidoscope_cookery:flex_pot",
+    "kaleidoscope_cookery:flex_stockpot"
+  ],
+  "stockpots": [
+    "kaleidoscope_cookery:stockpot",
+    "kaleidoscope_cookery:flex_stockpot"
+  ],
+  "serving_items": [
+    "minecraft:bowl",
+    "minecraft:bucket",
+    "minecraft:glass_bottle",
+    "minecraft:flower_pot"
+  ],
+  "dishes": [
+    "farmersdelight:stuffed_pumpkin_block",
+    "farmersdelight:roast_chicken_block",
+    "farmersdelight:shepherds_pie_block",
+    "farmersdelight:rice_roll_medley_block",
+    "culturaldelights:eggplant_parmesan_block",
+    "youkaisfeasts:pot_of_tofu_crab_stew"
+  ],
+  "intermediates": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:pumpkin",
+    "minecraft:sugar",
+    "minecraft:wheat",
+    "minecraft:egg",
+    "minecraft:kelp",
+    "minecraft:ink_sac",
+    "minecraft:bone_meal",
+    "farmersdelight:rice",
+    "farmersdelight:raw_pasta",
+    "farmersdelight:wheat_dough",
+    "farmersdelight:salmon_slice",
+    "farmersdelight:cod_slice",
+    "farmersdelight:minced_beef",
+    "farmersdelight:chicken_cuts",
+    "farmersdelight:mutton_chops",
+    "farmersdelight:bacon",
+    "farmersdelight:cabbage_leaf",
+    "farmersdelight:pumpkin_slice",
+    "farmersdelight:pie_crust",
+    "farmersdelight:tomato_sauce",
+    "culturaldelights:corn_dough",
+    "culturaldelights:corn_kernels",
+    "culturaldelights:cut_eggplant",
+    "crabbersdelight:raw_clam_meat",
+    "crabbersdelight:coconut_halve",
+    "crabbersdelight:bucket_of_crab_chum",
+    "crabbersdelight:bucket_of_clam_chum",
+    "crabbersdelight:bucket_of_clawster_chum",
+    "crabbersdelight:bucket_of_shrimp_chum",
+    "kaleidoscope_cookery:flour",
+    "kaleidoscope_cookery:raw_dough",
+    "kaleidoscope_cookery:raw_cut_small_meats",
+    "youkaisfeasts:soybean",
+    "youkaisfeasts:tofu",
+    "youkaisfeasts:raw_lamprey_fillet",
+    "youkaisfeasts:raw_boarchop_bits",
+    "youkaisfeasts:raw_venison_slice",
+    "youkaisfeasts:raw_tuna_slice",
+    "youkaisfeasts:crab_meat"
+  ],
+  "rod_registries": [
+    "starcatcher:fish"
+  ],
+  "recipe_projections": {
+    "youkaisfeasts:unordered_cooking": {
+      "inputs": "input"
+    },
+    "youkaisfeasts:cuisine_ordered": {
+      "inputs": "input",
+      "bases": {
+        "youkaisfeasts:sushi": [
+          "#youkaisfeasts:cuisine/cooked_rice"
+        ],
+        "youkaisfeasts:gunkan": [
+          "#youkaisfeasts:cuisine/cooked_rice",
+          "#youkaisfeasts:cuisine/dried_kelp"
+        ]
+      }
+    }
+  }
+}

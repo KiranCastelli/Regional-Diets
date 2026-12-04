@@ -48,6 +48,7 @@ public final class RegionalDiets {
         var ecology = new EcologyDataReloadListener(event.getRegistryAccess().registryOrThrow(Registries.BIOME));
         EcologyCommands.register(event.getServerResources().getCommands().getDispatcher(), ecology::snapshot);
         RegionCommands.register(event.getServerResources().getCommands().getDispatcher(), ecology::snapshot);
+        DietCommands.register(event.getServerResources().getCommands().getDispatcher(), ecology);
         event.addListener(ecology);
     }
 

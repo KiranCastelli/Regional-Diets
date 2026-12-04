@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {"item": "minecraft:beef", "method": "mob", "targets": ["minecraft:cow"], "loot_table": "minecraft:entities/cow", "evidence": "Harvest from wild cow; uses the effective natural spawn list."},
+    {"item": "minecraft:beef", "method": "mob", "targets": ["minecraft:mooshroom"], "loot_table": "minecraft:entities/mooshroom", "evidence": "Harvest from wild mooshroom; uses the effective natural spawn list."},
+    {"item": "minecraft:porkchop", "method": "mob", "targets": ["minecraft:pig"], "loot_table": "minecraft:entities/pig", "evidence": "Harvest from wild pig; uses the effective natural spawn list."},
+    {"item": "minecraft:mutton", "method": "mob", "targets": ["minecraft:sheep"], "loot_table": "minecraft:entities/sheep", "evidence": "Harvest from wild sheep; uses the effective natural spawn list."},
+    {"item": "minecraft:chicken", "method": "mob", "targets": ["minecraft:chicken"], "loot_table": "minecraft:entities/chicken", "evidence": "Harvest from wild chicken; uses the effective natural spawn list."},
+    {"item": "minecraft:rabbit", "method": "mob", "targets": ["minecraft:rabbit"], "loot_table": "minecraft:entities/rabbit", "evidence": "Harvest from wild rabbit; uses the effective natural spawn list."},
+    {"item": "minecraft:cod", "method": "mob", "targets": ["minecraft:cod"], "loot_table": "minecraft:entities/cod", "evidence": "Harvest from wild cod; uses the effective natural spawn list."},
+    {"item": "minecraft:salmon", "method": "mob", "targets": ["minecraft:salmon"], "loot_table": "minecraft:entities/salmon", "evidence": "Harvest from wild salmon; uses the effective natural spawn list."},
+    {"item": "minecraft:tropical_fish", "method": "mob", "targets": ["minecraft:tropical_fish"], "loot_table": "minecraft:entities/tropical_fish", "evidence": "Harvest from wild tropical fish; uses the effective natural spawn list."},
+    {"item": "minecraft:pufferfish", "method": "mob", "targets": ["minecraft:pufferfish"], "loot_table": "minecraft:entities/pufferfish", "evidence": "Pufferfish from the natural spawn list. Useful as bait; unsafe to eat.", "specialist": true},
+    {"item": "youkaisfeasts:raw_venison", "method": "mob", "targets": ["youkaisfeasts:deer"], "loot_table": "youkaisfeasts:entities/deer", "evidence": "Youkais’ Feasts deer drop."},
+    {"item": "youkaisfeasts:raw_boarchop", "method": "mob", "targets": ["youkaisfeasts:boar"], "loot_table": "youkaisfeasts:entities/boar", "evidence": "Youkais’ Feasts boar drop."},
+    {"item": "youkaisfeasts:raw_tuna", "method": "mob", "targets": ["youkaisfeasts:tuna"], "loot_table": "youkaisfeasts:entities/tuna", "evidence": "Youkais’ Feasts tuna drop."},
+    {"item": "youkaisfeasts:raw_lamprey", "method": "mob", "targets": ["youkaisfeasts:lamprey"], "loot_table": "youkaisfeasts:entities/lamprey", "evidence": "Youkais’ Feasts lamprey drop."},
+    {"item": "youkaisfeasts:crab", "method": "mob", "targets": ["youkaisfeasts:crab"], "loot_table": "youkaisfeasts:entities/crab", "evidence": "Youkais’ Feasts crab drop."},
+    {"item": "youkaisfeasts:crab_roe", "method": "mob", "targets": ["youkaisfeasts:crab"], "loot_table": "youkaisfeasts:entities/crab", "specialist": true, "evidence": "Youkais’ Feasts crab drop."},
+    {"item": "youkaisfeasts:otoro", "method": "mob", "targets": ["youkaisfeasts:tuna"], "loot_table": "youkaisfeasts:entities/tuna", "specialist": true, "evidence": "Youkais’ Feasts tuna drop."},
+    {"item": "kaleidoscope_chinesefood:yellow_croaker", "method": "mob", "targets": ["kaleidoscope_chinesefood:yellow_croaker"], "loot_table": "kaleidoscope_chinesefood:entities/yellow_croaker", "evidence": "Yellow croaker caught from the natural mob."},
+    {"item": "crabbersdelight:crab", "method": "mob", "targets": ["crabbersdelight:crab"], "loot_table": "crabbersdelight:entities/crab", "evidence": "Harvest from the Crabber’s Delight crab."},
+    {"item": "crabbersdelight:crab_claw", "method": "mob", "targets": ["crabbersdelight:crab"], "loot_table": "crabbersdelight:entities/crab", "specialist": true, "evidence": "Claw from the Crabber’s Delight crab."},
+    {"item": "minecraft:bone_meal", "method": "mob", "targets": ["youkaisfeasts:tuna"], "loot_table": "youkaisfeasts:entities/tuna", "specialist": true, "evidence": "Youkais’ Feasts tuna sometimes drops bone meal."},
+    {"item": "minecraft:bone_meal", "method": "mob", "targets": ["youkaisfeasts:lamprey"], "loot_table": "youkaisfeasts:entities/lamprey", "specialist": true, "evidence": "Youkais’ Feasts lamprey sometimes drops bone meal."},
+    {"item": "minecraft:ink_sac", "method": "mob", "targets": ["minecraft:squid"], "loot_table": "minecraft:entities/squid", "evidence": "Squid ink from the effective natural squid spawn list."},
+    {"item": "minecraft:egg", "method": "animal_product", "targets": ["minecraft:chicken"], "evidence": "Wait for an egg from a local adult chicken."},
+    {"item": "minecraft:milk_bucket", "method": "animal_product", "targets": ["minecraft:cow", "minecraft:mooshroom"], "evidence": "Milk a local adult cow or mooshroom with a bucket."},
+    {"item": "culturaldelights:squid", "method": "mob", "targets": ["minecraft:squid"], "loot_table": "minecraft:entities/squid", "evidence": "Cultural Delights food drop from the installed squid loot table."},
+    {"item": "culturaldelights:glow_squid", "method": "mob", "targets": ["minecraft:glow_squid"], "loot_table": "minecraft:entities/glow_squid", "evidence": "Cultural Delights glow squid food drop, counted here only in observed underground habitats with a live spawn route. Look for suitable underground water.", "biome_tag": "regional_ecology:cave/underground", "specialist": true}
+  ]
+}

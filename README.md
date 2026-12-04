@@ -34,3 +34,5 @@ Phases 4–6 add [regional ecology composition, natural animal distribution, and
 [Ecology diet planning](docs/ecology-diet-planning.md) maps current ingredients, four candidate foods per ecology, and priorities for a future spawn balance pass.
 
 [Animal balance in 0.6.5](docs/animal-balance-0.6.5.md) records the spawn review and food-source decisions for every ecology group.
+
+[Regional pantry and menu in 0.7.0](docs/phase-7-regional-pantry.md) documents the food resolver and its commands.

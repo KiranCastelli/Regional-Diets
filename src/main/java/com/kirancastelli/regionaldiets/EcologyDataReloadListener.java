@@ -34,8 +34,12 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
     private static final FileToIdConverter ANIMAL_FILES = FileToIdConverter.json("regional_diets/animal_rules");
     private static final FileToIdConverter CROP_FILES = FileToIdConverter.json("regional_diets/crop_rules");
 
+    private static final FileToIdConverter DIET_FILES = FileToIdConverter.json("regional_diets/diet_catalogs");
+
     private final Registry<Biome> biomes;
     private EcologySnapshot snapshot = EcologySnapshot.EMPTY;
+    private List<DietCatalog> dietCatalogs = List.of();
+    private RodSources.Result rodSources = RodSources.Result.EMPTY;
 
     EcologyDataReloadListener(Registry<Biome> biomes) {
         this.biomes = biomes;
@@ -45,14 +49,23 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
         return snapshot;
     }
 
+    List<DietCatalog> dietCatalogs() {
+        return dietCatalogs;
+    }
+
+    RodSources.Result rodSources() {
+        return rodSources;
+    }
+
     @Override
     protected Definitions prepare(ResourceManager resources, ProfilerFiller profiler) {
+        var catalogs = readAll(resources, DIET_FILES, DietCatalog.CODEC).values().stream().map(Sourced::value).toList();
         return new Definitions(readAll(resources, GROUP_FILES, EcologyGroup.CODEC),
             readAll(resources, EXCLUSION_FILES, EcologyGroup.Exclusions.CODEC),
             new PackRuleDiagnostics(
                 readAll(resources, ANIMAL_FILES, PackRuleDiagnostics.Animal.CODEC).values().stream().map(Sourced::value).toList(),
                 readAll(resources, CROP_FILES, PackRuleDiagnostics.Crop.CODEC).values().stream().map(Sourced::value).toList()
-            ));
+            ), catalogs, RodSources.read(resources, catalogs));
     }
 
     @Override
@@ -103,6 +116,8 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
 
         // This snapshot belongs to the new command dispatcher. Failed reloads discard it with that dispatcher.
         snapshot = new EcologySnapshot(List.copyOf(groups), Set.copyOf(scopeExclusions), List.copyOf(warnings), definitions.rules());
+        dietCatalogs = definitions.dietCatalogs();
+        rodSources = definitions.rodSources();
         warnings.forEach(message -> RegionalDiets.LOGGER.warn("Regional Diets ecology: {}", message));
         if (RegionalDietsConfig.logDataReloads()) {
             RegionalDiets.LOGGER.info("Regional Diets ecology loaded ({} groups, {} warnings)", groups.size(), warnings.size());
@@ -199,13 +214,13 @@ final class EcologyDataReloadListener extends SimplePreparableReloadListener<Eco
         try (var reader = resource.openAsReader()) {
             return codec.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader)).getOrThrow();
         } catch (IOException | RuntimeException exception) {
-            throw new IllegalStateException("Could not load ecology JSON " + source + ": " + exception.getMessage(), exception);
+            throw new IllegalStateException("Could not load Regional Diets JSON " + source + ": " + exception.getMessage(), exception);
         }
     }
 
     record Definitions(Map<ResourceLocation, Sourced<EcologyGroup>> groups,
                        Map<ResourceLocation, Sourced<EcologyGroup.Exclusions>> exclusions,
-                       PackRuleDiagnostics rules) {
+                       PackRuleDiagnostics rules, List<DietCatalog> dietCatalogs, RodSources.Result rodSources) {
     }
 
     private record Sourced<T>(T value, String source) {
