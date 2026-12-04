@@ -90,6 +90,21 @@ The resource column describes the shipped habitat rules, known native routes, or
 | `special/youkai` | Grilled venison · Grilled boarchop† · Tofu† · Honey glazed cucumber† | The Youkai sakura group overlaps other ecology groups. Deer was observed in testing. Boar and soybean have narrower habitats, and cucumber and honey come from adjacent or farmed supplies. |
 | `special/other` | Bread† · Baked potato† · Cooked salmon† · Mushroom stew† | A provisioning example for the catch-all definition, which has no mapped members in the current profile. |
 
+## Biomes to prioritize in the balance pass
+
+The ground-animal column reflects the 0.6.2 habitat audit and the identical animal data in 0.6.3. It describes positive managed spawn entries, so actual encounters still depend on placement and population checks.
+
+| Exact biome | Current managed ground animals | Intended food supply and neighboring habitat |
+| --- | --- | --- |
+| `still_life:boreal_fields`, `still_life:cold_steppe` | Rabbit alone in each. | Keep rabbit as the dependable meat. Boreal fields can also grow potatoes. Look for berries in cold conifer and salmon in a nearby cold or boreal river. |
+| `still_life:coniferous_woodlands` | Porcupine, fox, and wolf. The last two retain native weights 3 and 1. | The forest should feel inhabited, with berries as its broad food source. Check actual predator encounters and plan a dependable edible route from the forest or adjacent woodland. |
+| `still_life:coastal_temperate_rainforest`, `still_life:old_growth_coastal_temperate_rainforest`, `still_life:sparse_temperate_rainforest` | None. The original chicken, fox, and wolf entries were removed. | Give suitable members a food-bearing ground route and wildlife. The playtest logs show these forest types in cells alongside humid beach, river, or shallow ocean, which can add crab, sand crops, and fish. |
+| `still_life:temperate_rainforest` | Himalayan red panda alone. | A specialist sighting helps wildlife variety. Reliable food still needs a ground or plant route here, or access to wet woodland and river. |
+| `still_life:montane_meadows`, `still_life:blooming_montane_meadows` | Sheep alone in each. | Mutton, onions, and carrots already give a local identity. Check sheep encounter rates first, then consider the original rabbit route at suitable meadow edges. |
+| `still_life:mediterranean_shrubland`, `still_life:warm_shrubland` | None. Both originally had positive rabbit entries. | Tomato is a local crop. Rabbit is a candidate common food source, with fish from shore or river and additional ingredients from warm woodland. |
+| `still_life:wooded_tundra` | None. It originally included fox and rabbit. | Cold pockets can stay sparse while a rabbit route across wooded and open tundra makes food more predictable. Cold water supplies fish. |
+| `still_life:glacial_basin`, `still_life:cold_desert`, `still_life:salt_lake` | None in the audited managed ground rules. | Keep these harsh. Plan food around the transition into cold steppe, a river, or another productive neighboring ecology. |
+
 ## Next spawn balance pass
 
 - **Food-staple coverage.** Check actual rabbit encounters across cold steppe, boreal fields, and open tundra, including neighboring cold conifer and rivers. Keep rabbit as the sole dependable ground protein in the harshest useful areas. If encounter rates are too low, review its native placement and the shared creature cap before changing its per-habitat weight.
