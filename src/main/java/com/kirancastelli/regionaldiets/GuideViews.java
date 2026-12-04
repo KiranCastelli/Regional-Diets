@@ -18,7 +18,7 @@ final class GuideViews {
         var recent = visits.recent(owner, grid);
         result.put("recent", tags(recent.stream().filter(region -> !region.equals(current)).limit(6).toList(),
             region -> region(region, visits.visit(owner, grid, region))));
-        int view = Math.clamp(request.view(), GuideNetwork.GATHER, GuideNetwork.NEARBY);
+        int view = Math.clamp(request.view(), GuideNetwork.GATHER, GuideNetwork.DELICACIES);
         result.putInt("view", view);
         var source = player.createCommandSourceStack();
         var context = diet.context(source, cell);
@@ -51,9 +51,32 @@ final class GuideViews {
                     return row;
                 }));
             }
+            case GuideNetwork.MAP -> map(result, player, grid, cell, current, context, diet, request);
             default -> foods(result, diet, source, context, request, view);
         }
         return result;
+    }
+
+    private static void map(CompoundTag result, ServerPlayer player, RegionGrid grid, RegionGrid.Cell cell,
+                            RegionGrid.Cell current, DietCommands.Context context, DietCommands diet,
+                            GuideNetwork.Request request) {
+        var survey = RegionCoverageData.get(player.serverLevel()).surveyMap(grid, cell);
+        var bounds = grid.bounds(cell);
+        result.putInt("size", survey.size());
+        result.putIntArray("pixels", survey.pixels());
+        result.put("palette", tags(survey.palette(), GuideViews::id));
+        result.putLongArray("bounds", new long[] {bounds.minX(), bounds.minZ(), bounds.maxXExclusive(), bounds.maxZExclusive()});
+        if (cell.equals(current)) {
+            result.putDouble("player_x", (player.getX() - bounds.minX()) / grid.size());
+            result.putDouble("player_z", (player.getZ() - bounds.minZ()) / grid.size());
+        }
+        var selected = ResourceLocation.tryParse(request.item());
+        if (selected != null && context.composition().biomes().containsKey(selected)) {
+            result.putString("selected_biome", selected.toString());
+            var biomeMenu = DietAvailability.resolve(diet.index(player.createCommandSourceStack()), Map.of(selected, 1L));
+            var sources = DietCommands.entries(biomeMenu, entry -> entry.steps() == 0);
+            result.put("rows", tags(page(result, sources, request.page(), 8), GuideViews::food));
+        }
     }
 
     private static void foods(CompoundTag result, DietCommands diet, net.minecraft.commands.CommandSourceStack source,
@@ -69,7 +92,14 @@ final class GuideViews {
 
         // One food can have several routes. A direct route wins; otherwise the resolver gives the
         // locally supported preparation chain. Keep processing intermediates accessible through details.
+        var delicacies = List.<RegionalDelicacies.Selection>of();
+        if (view == GuideNetwork.DELICACIES) {
+            var surveyedMenu = context.currentBiome() == null || context.composition().biomes().containsKey(context.currentBiome())
+                ? menu : DietAvailability.resolve(diet.index(source), context.composition().biomes());
+            delicacies = RegionalDelicacies.select(diet.preparedFoods(surveyedMenu), context.composition().observed());
+        }
         var entries = switch (view) {
+            case GuideNetwork.DELICACIES -> delicacies.stream().map(RegionalDelicacies.Selection::entry).toList();
             case GuideNetwork.NEARBY -> nearby == null ? List.<DietAvailability.Entry>of()
                 : DietCommands.entries(nearby, entry -> entry.steps() == 0);
             case GuideNetwork.GATHER -> DietCommands.entries(menu, entry -> entry.steps() == 0);
@@ -80,7 +110,15 @@ final class GuideViews {
         result.put("rows", tags(page(result, entries, request.page(), 16), GuideViews::food));
         var selected = ResourceLocation.tryParse(request.item());
         if (selected != null && menu.available().containsKey(selected)) {
-            result.put("detail", detail(menu, menu.available().get(selected)));
+            var description = detail(menu, menu.available().get(selected));
+            for (var delicacy : delicacies) {
+                if (delicacy.entry().item().equals(selected)) {
+                    description = detail(menu, delicacy.entry());
+                    description.putString("distinction", delicacy.reason());
+                    break;
+                }
+            }
+            result.put("detail", description);
         }
     }
 

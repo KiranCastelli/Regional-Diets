@@ -233,7 +233,7 @@ final class DietCommands {
         return 1;
     }
 
-    private List<DietAvailability.Entry> preparedFoods(DietAvailability menu) {
+    List<DietAvailability.Entry> preparedFoods(DietAvailability menu) {
         return entries(menu, entry -> entry.steps() > 0 && index.foods().contains(entry.item())
             && !index.intermediates().contains(entry.item()));
     }

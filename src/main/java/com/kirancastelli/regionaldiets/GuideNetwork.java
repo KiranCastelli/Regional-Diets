@@ -16,11 +16,11 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 final class GuideNetwork {
-    static final int GATHER = 0, PREPARE = 1, COOK = 2, INDEX = 3, SURVEY = 4, NEARBY = 5;
+    static final int GATHER = 0, PREPARE = 1, COOK = 2, INDEX = 3, SURVEY = 4, NEARBY = 5, MAP = 6, DELICACIES = 7;
     private static final Map<ServerPlayer, Integer> LAST_REQUEST = new WeakHashMap<>();
 
     static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+        var registrar = event.registrar("2");
         registrar.playToServer(Request.TYPE, Request.CODEC, (request, context) -> {
             if (context.player() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {
                 int tick = player.getServer().getTickCount();

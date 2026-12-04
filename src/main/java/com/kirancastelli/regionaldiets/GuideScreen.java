@@ -21,6 +21,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 final class GuideScreen extends Screen {
+    private static final int MAP_X = 136;
+    private static final int MAP_Y = 58;
+    private static final int MAP_SIZE = 148;
     private static final int WIDTH = 452;
     private static final int HEIGHT = 238;
     private static final int INK = 0xff30271f;
@@ -84,7 +87,7 @@ final class GuideScreen extends Screen {
             waiting--;
         }
         if (++elapsed >= 100 && edit == null && waiting == 0) {
-            send(cell(data), view(), page(), detailId(), false, "", false);
+            send(cell(data), view(), page(), selection(), false, "", false);
         }
     }
 
@@ -105,11 +108,17 @@ final class GuideScreen extends Screen {
             renderIndex(graphics);
         } else if (view() == GuideNetwork.SURVEY) {
             renderSurvey(graphics);
+        } else if (view() == GuideNetwork.MAP) {
+            renderMap(graphics);
         } else {
             renderFoods(graphics);
         }
         renderPager(graphics);
-        renderDetails(graphics, delta);
+        if (view() == GuideNetwork.MAP) {
+            renderMapDetails(graphics);
+        } else {
+            renderDetails(graphics, delta);
+        }
         graphics.pose().popPose();
         if (hoverTip != null) {
             graphics.renderTooltip(font, font.split(hoverTip, Math.min(185, width - 18)), mouseX, mouseY);
@@ -134,11 +143,13 @@ final class GuideScreen extends Screen {
 
     private void renderHeader(GuiGraphics g) {
         var heading = view() == GuideNetwork.INDEX ? label("regions") : regionName(data);
-        write(g, heading, 107, 15, 142, INK);
+        write(g, heading, 107, 15, 103, INK);
         if (view() == GuideNetwork.INDEX) {
             write(g, label("visited"), 107, 32, 200, MUTED);
             return;
         }
+        tab(g, 214, 10, 36, label("map"), view() == GuideNetwork.MAP, false,
+            () -> navigate(cell(data), view() == GuideNetwork.MAP ? GuideNetwork.GATHER : GuideNetwork.MAP));
         tab(g, 254, 10, 55, label("survey"), view() == GuideNetwork.SURVEY, false,
             () -> navigate(cell(data), view() == GuideNetwork.SURVEY ? GuideNetwork.GATHER : GuideNetwork.SURVEY));
         long count = data.getLong("observed");
@@ -151,7 +162,8 @@ final class GuideScreen extends Screen {
     }
 
     private void renderFoods(GuiGraphics g) {
-        var id = ResourceLocation.tryParse(data.getString("biome"));
+        String currentBiome = data.getString("biome");
+        var id = currentBiome.isEmpty() ? null : ResourceLocation.tryParse(currentBiome);
         write(g, id == null ? label("gather_here") : label("gather_in", biome(id)), 107, 57, 159, GREEN);
         if (data.getInt("here_total") > 8 || view() == GuideNetwork.NEARBY) {
             tab(g, 267, 52, 42, label("nearby"), view() == GuideNetwork.NEARBY, false,
@@ -168,12 +180,20 @@ final class GuideScreen extends Screen {
         }
         write(g, staples, 107, 101, 204, GREEN);
         icons(g, data.getList("staples", Tag.TAG_COMPOUND), 115, true);
-        String[] tabs = { "gather", "prepare", "cook" };
-        for (int i = 0; i < tabs.length; i++) {
-            int target = i;
-            tab(g, 107 + i * 69, 143, 64, label(tabs[i]), view() == i, false, () -> navigate(cell(data), target));
+        tab(g, 107, 140, 44, label("gather"), view() == GuideNetwork.GATHER,
+            false, () -> navigate(cell(data), GuideNetwork.GATHER));
+        tab(g, 154, 140, 57, label("prepare"), view() == GuideNetwork.PREPARE,
+            false, () -> navigate(cell(data), GuideNetwork.PREPARE));
+        tab(g, 214, 140, 34, label("cook"), view() == GuideNetwork.COOK,
+            false, () -> navigate(cell(data), GuideNetwork.COOK));
+        tab(g, 251, 140, 59, label("delicacies"), view() == GuideNetwork.DELICACIES,
+            false, () -> navigate(cell(data), GuideNetwork.DELICACIES));
+        if (view() == GuideNetwork.DELICACIES) {
+            write(g, label("regional_delicacies"), 107, 163, 201, GREEN);
+            icons(g, data.getList("rows", Tag.TAG_COMPOUND), 180, false);
+        } else {
+            icons(g, data.getList("rows", Tag.TAG_COMPOUND), 160, false);
         }
-        icons(g, data.getList("rows", Tag.TAG_COMPOUND), 168, false);
     }
 
     private void icons(GuiGraphics g, ListTag rows, int y, boolean compact) {
@@ -188,21 +208,121 @@ final class GuideScreen extends Screen {
                 continue;
             }
             int x = 107 + 25 * (i % 8);
-            int yy = y + 23 * (i / 8);
+            boolean staged = !compact && (view() == GuideNetwork.PREPARE || view() == GuideNetwork.COOK
+                || view() == GuideNetwork.DELICACIES);
+            int yy = y + (staged ? 26 : 23) * (i / 8);
+            int height = staged ? 25 : 21;
             var tip = item.getHoverName().copy().append(" (" + ResourceLocation.parse(id).getNamespace() + ")");
-            if (!compact && (view() == GuideNetwork.PREPARE || view() == GuideNetwork.COOK)) {
+            if (staged) {
                 tip.append(" · ").append(label("stage", row.getInt("steps") + 1));
             }
-            boolean active = control(x, yy, 22, 21, tip, () -> inspect(id));
-            frame(g, x, yy, 22, 21, active || id.equals(detailId()) ? BRASS : 0xffac9068,
+            boolean active = control(x, yy, 22, height, tip, () -> inspect(id));
+            frame(g, x, yy, 22, height, active || id.equals(detailId()) ? BRASS : 0xffac9068,
                 id.equals(detailId()) ? 0xfffce5a4 : 0xffe6ce9e);
-            g.renderItem(item, x + 3, yy + 2);
-            if (!compact && (view() == GuideNetwork.PREPARE || view() == GuideNetwork.COOK)) {
+            g.renderItem(item, x + 3, yy + (staged ? 1 : 2));
+            if (staged) {
                 String stage = Integer.toString(row.getInt("steps") + 1);
                 int numberWidth = font.width(stage);
-                g.fill(x + 21 - numberWidth, yy + 11, x + 22, yy + 21, GREEN);
-                g.drawString(font, stage, x + 21 - numberWidth, yy + 12, CREAM, false);
+                g.pose().pushPose();
+                g.pose().translate(x + 11 - numberWidth * 0.375f, yy + 17, 0);
+                g.pose().scale(0.75f, 0.75f, 1);
+                g.drawString(font, stage, 0, 0, GREEN, false);
+                g.pose().popPose();
             }
+        }
+    }
+
+    private void renderMap(GuiGraphics g) {
+        frame(g, MAP_X - 1, MAP_Y - 1, MAP_SIZE + 2, MAP_SIZE + 2, BRASS, 0xffc7b695);
+        int size = data.getInt("size");
+        var pixels = data.getIntArray("pixels");
+        if (size <= 0 || pixels.length != size * size) {
+            return;
+        }
+        var palette = data.getList("palette", Tag.TAG_COMPOUND);
+        var colors = new int[palette.size() + 1];
+        int selected = 0;
+        for (int i = 1; i < colors.length; i++) {
+            String id = palette.getCompound(i - 1).getString("id");
+            colors[i] = 0xff000000 | java.awt.Color.HSBtoRGB(Math.floorMod(id.hashCode(), 360) / 360f, 0.46f, 0.72f);
+            if (id.equals(selection())) {
+                selected = i;
+            }
+        }
+        for (int z = 0; z < size; z++) {
+            int start = 0;
+            while (start < size) {
+                int index = pixels[z * size + start];
+                int end = start + 1;
+                while (end < size && pixels[z * size + end] == index) {
+                    end++;
+                }
+                if (index > 0 && index < colors.length) {
+                    g.fill(MAP_X + start * MAP_SIZE / size, MAP_Y + z * MAP_SIZE / size,
+                        MAP_X + end * MAP_SIZE / size, MAP_Y + (z + 1) * MAP_SIZE / size,
+                        index == selected ? colors[index] | 0x00303030 : colors[index]);
+                }
+                start = end;
+            }
+        }
+        write(g, Component.literal("N"), 119, 60, 12, GREEN);
+        if (data.contains("player_x")) {
+            int x = MAP_X + Math.clamp((int) (data.getDouble("player_x") * MAP_SIZE), 1, MAP_SIZE - 2);
+            int z = MAP_Y + Math.clamp((int) (data.getDouble("player_z") * MAP_SIZE), 1, MAP_SIZE - 2);
+            g.fill(x - 2, z - 2, x + 3, z + 3, INK);
+            g.fill(x - 1, z - 1, x + 2, z + 2, CREAM);
+        }
+        if (insideMap(pointerX, pointerY)) {
+            var id = mapBiomeAt(pointerX, pointerY);
+            var bounds = data.getLongArray("bounds");
+            long blockX = bounds[0] + (pointerX - MAP_X) * (bounds[2] - bounds[0]) / MAP_SIZE;
+            long blockZ = bounds[1] + (pointerY - MAP_Y) * (bounds[3] - bounds[1]) / MAP_SIZE;
+            var caption = id.isEmpty() ? label("unsurveyed") : biome(ResourceLocation.parse(id));
+            hoverTip = caption.copy().append(" · " + blockX + ", " + blockZ);
+        }
+    }
+
+    private boolean insideMap(int x, int z) {
+        return x >= MAP_X && x < MAP_X + MAP_SIZE && z >= MAP_Y && z < MAP_Y + MAP_SIZE;
+    }
+
+    private String mapBiomeAt(int mouseX, int mouseY) {
+        int size = data.getInt("size");
+        var pixels = data.getIntArray("pixels");
+        if (size <= 0 || pixels.length != size * size) {
+            return "";
+        }
+        int x = ((mouseX - MAP_X + 1) * size - 1) / MAP_SIZE;
+        int z = ((mouseY - MAP_Y + 1) * size - 1) / MAP_SIZE;
+        int index = pixels[z * size + x];
+        var palette = data.getList("palette", Tag.TAG_COMPOUND);
+        return index > 0 && index <= palette.size() ? palette.getCompound(index - 1).getString("id") : "";
+    }
+
+    private void renderMapDetails(GuiGraphics g) {
+        write(g, label("map_title"), 326, 16, 110, GREEN);
+        var selected = selection().isEmpty() ? null : ResourceLocation.tryParse(selection());
+        if (selected == null) {
+            note(g, label("map_hint"), 326, 36, 108, 8);
+            note(g, label("map_marker"), 326, 110, 108, 6);
+            return;
+        }
+        note(g, biome(selected), 326, 35, 108, 3);
+        write(g, label("gather"), 326, 72, 110, GREEN);
+        int y = 87;
+        for (var raw : data.getList("rows", Tag.TAG_COMPOUND)) {
+            var id = ((CompoundTag) raw).getString("id");
+            var stack = item(id);
+            if (!stack.isEmpty()) {
+                tab(g, 326, y, 109, stack.getHoverName(), false, false, () -> {
+                    detailHistory.clear();
+                    send(cell(data), GuideNetwork.GATHER, 0, id, false, "", false);
+                });
+                y += 16;
+            }
+        }
+        if (y == 87) {
+            note(g, label("empty"), 326, y, 108, 4);
         }
     }
 
@@ -288,6 +408,10 @@ final class GuideScreen extends Screen {
                 lines.add(new DetailLine(biome(ResourceLocation.parse(((CompoundTag) habitat).getString("id"))), MUTED, ""));
             }
             addInputs(lines, source.getList("inputs", Tag.TAG_COMPOUND));
+        }
+        String distinction = detail.getString("distinction");
+        if (!distinction.isEmpty()) {
+            lines.addFirst(new DetailLine(label("delicacy." + distinction), GREEN, ""));
         }
         String recipe = detail.getString("recipe");
         if (!recipe.isEmpty()) {
@@ -420,7 +544,7 @@ final class GuideScreen extends Screen {
     private void changePage(int by) {
         int target = page() + by;
         if (target >= 0 && target < data.getInt("pages")) {
-            send(cell(data), view(), target, detailId(), false, "", false);
+            send(cell(data), view(), target, selection(), false, "", false);
         }
     }
 
@@ -441,6 +565,10 @@ final class GuideScreen extends Screen {
         int localX = localX(x);
         int localY = localY(y);
         if (button == 0) {
+            if (view() == GuideNetwork.MAP && insideMap(localX, localY)) {
+                send(cell(data), GuideNetwork.MAP, 0, mapBiomeAt(localX, localY), false, "", false);
+                return true;
+            }
             if (edit != null && edit.mouseClicked(localX, localY, button)) {
                 return true;
             }
@@ -520,6 +648,10 @@ final class GuideScreen extends Screen {
     private int localY(double y) { return (int) Math.floor((y - top) / scale); }
     private int view() { return data.getInt("view"); }
     private int page() { return data.getInt("page"); }
+    private String selection() {
+        return view() == GuideNetwork.MAP ? data.getString("selected_biome") : detailId();
+    }
+
     private String detailId() { return data.getCompound("detail").getString("id"); }
 
     private static Component label(String key, Object... args) {

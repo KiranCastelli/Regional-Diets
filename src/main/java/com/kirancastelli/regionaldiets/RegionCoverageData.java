@@ -2,6 +2,8 @@ package com.kirancastelli.regionaldiets;
 
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,7 @@ final class RegionCoverageData extends SavedData {
     private final Map<RegionGrid.Cell, RegionComposition> compositions = new HashMap<>();
     private EcologySnapshot indexedEcology;
     private final Map<RegionGrid.Cell, Map<ResourceLocation, Long>> counts = new HashMap<>();
+    private final Map<RegionGrid.Cell, LongOpenHashSet> cellChunks = new HashMap<>();
     private RegionGrid indexedGrid;
 
     static RegionCoverageData get(ServerLevel overworld) {
@@ -51,6 +54,7 @@ final class RegionCoverageData extends SavedData {
         if (!grid.equals(indexedGrid)) {
             indexedGrid = grid;
             counts.clear();
+            cellChunks.clear();
             compositions.clear();
             samples(grid.spacing()).long2ObjectEntrySet().fastForEach(entry -> index(entry.getLongKey(), entry.getValue()));
         }
@@ -79,9 +83,58 @@ final class RegionCoverageData extends SavedData {
         for (int i = 0; i < biomes.size(); i++) {
             var cell = indexedGrid.cellAt(pos.getBlockX(RegionGrid.sampleX(i, indexedGrid.spacing())), pos.getBlockZ(RegionGrid.sampleZ(i, indexedGrid.spacing())));
             compositions.remove(cell);
+            cellChunks.computeIfAbsent(cell, key -> new LongOpenHashSet()).add(chunk);
             counts.computeIfAbsent(cell, key -> new HashMap<>()).merge(biomes.get(i), 1L, Long::sum);
         }
     }
+
+    SurveyMap surveyMap(RegionGrid grid, RegionGrid.Cell cell) {
+        if (!grid.equals(indexedGrid)) {
+            coverage(grid, cell);
+        }
+        var bounds = grid.bounds(cell);
+        int size = Math.min(128, Math.ceilDiv(grid.size(), grid.spacing()));
+        var ids = new int[size * size];
+        var distances = new double[ids.length];
+        java.util.Arrays.fill(distances, Double.POSITIVE_INFINITY);
+        var palette = new ArrayList<ResourceLocation>();
+        var indices = new HashMap<ResourceLocation, Integer>();
+        var chunks = cellChunks.get(cell);
+        if (chunks != null) {
+            var iterator = chunks.iterator();
+            var observations = samples(grid.spacing());
+            while (iterator.hasNext()) {
+                long chunk = iterator.nextLong();
+                var pos = new ChunkPos(chunk);
+                var biomes = observations.get(chunk);
+                for (int i = 0; i < biomes.size(); i++) {
+                    int x = pos.getBlockX(RegionGrid.sampleX(i, grid.spacing()));
+                    int z = pos.getBlockZ(RegionGrid.sampleZ(i, grid.spacing()));
+                    if (!grid.cellAt(x, z).equals(cell)) {
+                        continue;
+                    }
+                    double px = (x - bounds.minX() + 0.5) * size / grid.size();
+                    double pz = (z - bounds.minZ() + 0.5) * size / grid.size();
+                    int pixel = (int) pz * size + (int) px;
+                    double dx = px - Math.floor(px) - 0.5;
+                    double dz = pz - Math.floor(pz) - 0.5;
+                    double distance = dx * dx + dz * dz;
+                    var biome = biomes.get(i);
+                    if (distance < distances[pixel] || (distance == distances[pixel]
+                        && biome.compareTo(palette.get(ids[pixel] - 1)) < 0)) {
+                        distances[pixel] = distance;
+                        ids[pixel] = indices.computeIfAbsent(biome, id -> {
+                            palette.add(id);
+                            return palette.size();
+                        });
+                    }
+                }
+            }
+        }
+        return new SurveyMap(size, ids, List.copyOf(palette));
+    }
+
+    record SurveyMap(int size, int[] pixels, List<ResourceLocation> palette) { }
 
     static RegionCoverageData load(CompoundTag tag, HolderLookup.Provider registries) {
         var data = new RegionCoverageData();

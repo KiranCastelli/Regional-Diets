@@ -64,5 +64,15 @@
   "guide.regional_diets.station.kaleidoscope_cookery.rice_bowl": "Rice Bowl",
   "guide.regional_diets.station.youkaisfeasts.steaming": "Steaming",
   "guide.regional_diets.station.youkaisfeasts.drying_rack": "Drying Rack",
-  "guide.regional_diets.station.youkaisfeasts.cuisine_ordered": "Youkai Cuisine"
+  "guide.regional_diets.station.youkaisfeasts.cuisine_ordered": "Youkai Cuisine",
+  "guide.regional_diets.map": "Map",
+  "guide.regional_diets.map_title": "Survey map",
+  "guide.regional_diets.unsurveyed": "Unsurveyed",
+  "guide.regional_diets.map_hint": "Select a surveyed spot to see what you can gather in that biome.",
+  "guide.regional_diets.map_marker": "Blank areas are unsurveyed. The white marker shows your position.",
+  "guide.regional_diets.delicacies": "Delicacies",
+  "guide.regional_diets.regional_delicacies": "Regional delicacies",
+  "guide.regional_diets.delicacy.complex": "Distinctive preparation",
+  "guide.regional_diets.delicacy.scarce": "Scarce local source",
+  "guide.regional_diets.delicacy.both": "Scarce source and distinctive preparation"
 }

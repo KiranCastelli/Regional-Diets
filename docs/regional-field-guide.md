@@ -15,3 +15,9 @@ Select an item to see its known habitats and acquisition methods or the cooking 
 3. Walk or teleport over a cell boundary and reopen the book. Check the current tab and region index. Name and pin the first cell, save, reopen, and check its saved name and pin.
 4. Survey more of the same cell and check the counts and menu again. Recipes should only appear when all required food ingredients are available from the region.
 5. On a profile that enables Starcatcher’s bundled Tide compatibility, run `/regionaldiet food_audit`. Tide catches expressed as plain item IDs should no longer trigger JSON casting warnings. A qualifying catch such as anchovy still needs a surveyed biome accepted by its loaded fishing rule.
+
+## Survey map and regional delicacies
+
+Open **Map** from a region tab. North is up and the frame is the fixed cell boundary. The map shows saved surface observations, including in archived regions. Blank areas have no sample. The marker appears when you are in the selected cell. Hover for block coordinates and click a surveyed tile to see direct sources in its biome. Large cells use representative samples to fit the map; the underlying survey retains all observations.
+
+**Delicacies** shows up to three prepared foods the surveyed cell can already supply. The shortlist favors complex recipes (at least three distinct local ingredients, or a multi-ingredient recipe with an extra preparation stage) and foods with scarce or specialist local routes. Scarcity is relative to the observations so far. The shortlist can change as you survey more habitat. Clicking its entries explains why they qualify. Delicacies have no gameplay bonus in this version.
