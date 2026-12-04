@@ -1,6 +1,5 @@
 package com.kirancastelli.regionaldiets;
 
-import java.util.List;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 final class RegionalDietsConfig {
@@ -26,7 +25,8 @@ final class RegionalDietsConfig {
         ORIGIN_X = serverBuilder.defineInRange("originX", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         ORIGIN_Z = serverBuilder.defineInRange("originZ", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         SAMPLING_SPACING = serverBuilder.comment("Surface sample spacing in blocks.")
-            .defineInList("samplingSpacing", RegionGrid.DEFAULT_SPACING, List.of(4, 8, 16));
+            .define("samplingSpacing", RegionGrid.DEFAULT_SPACING,
+                value -> value instanceof Integer spacing && (spacing == 4 || spacing == 8 || spacing == 16));
         serverBuilder.pop();
         REGION_SPEC = serverBuilder.build();
     }
